@@ -1,0 +1,17 @@
+{
+  "style": "H",
+  "demo": true,
+  "title": "Which document moved to the top?",
+  "context": "One library query",
+  "item": "Document",
+  "before": "Original query",
+  "after": "With synonyms",
+  "score_label": "Relevance score",
+  "entries": [
+    {"id": "hours", "label": "Desk hours", "before": 0.87, "after": 0.87},
+    {"id": "loan", "label": "Loan periods", "before": 0.71, "after": 0.76},
+    {"id": "drop", "label": "Book drop guide", "before": 0.59, "after": 0.94},
+    {"id": "fees", "label": "Late fees", "before": 0.34, "after": 0.34}
+  ],
+  "focus": "drop"
+}

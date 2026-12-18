@@ -1,0 +1,17 @@
+{
+  "style": "I",
+  "demo": true,
+  "title": "How does a second lookup change retrieval?",
+  "context": "Library search",
+  "input": ["Reader query", "after closing"],
+  "paths": [
+    ["Original lookup", "reader terms"],
+    ["Expanded lookup", "catalog terms"]
+  ],
+  "merge": ["Merge lists", "unique IDs"],
+  "output": ["Rank results", "best score first"],
+  "insets": [
+    {"target": "lower", "title": "Catalog synonym", "steps": ["after closing", "book drop"], "note": "Only matched queries trigger a second lookup."},
+    {"target": "merge", "title": "Duplicate document", "steps": ["0.59 and 0.94", "keep 0.94"], "note": "Keep the higher score for each document ID."}
+  ]
+}

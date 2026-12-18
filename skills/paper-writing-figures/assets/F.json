@@ -1,0 +1,19 @@
+{
+  "style": "F",
+  "demo": true,
+  "title": "Where does query expansion help?",
+  "context": "Library search",
+  "population": 50,
+  "subset": 20,
+  "subset_label": "Queries missed at rank 1",
+  "unit": "queries",
+  "cases": 7,
+  "hit_label": "Recovered",
+  "other_label": "Still missed",
+  "example_label": "One recovered query",
+  "example": "Where can I return books after closing?",
+  "branches": [
+    ["Original query", "Desk hours", "Miss"],
+    ["With synonyms", "Book drop guide", "Hit"]
+  ]
+}
