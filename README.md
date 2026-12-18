@@ -1,5 +1,21 @@
 # Paper Writing & Figures
 
+## 单独安装论文写作 Skill
+
+[**Paper Writing**](skills/paper-writing/SKILL.md) 可以独立使用。适合讨论论文主线、逐段中英文改稿、核对文献和实验、同步 LaTeX。需要绘图时仍可使用 [Paper Writing & Figures](skills/paper-writing-figures/SKILL.md)。
+
+```text
+$skill-installer 请安装 https://github.com/LiziY0801/paper-writing-figures/tree/main/skills/paper-writing
+```
+
+```text
+$paper-writing 只改这一段，先给我看。按完整英文、自然中文、与旧稿的差别、证据位置和下段衔接来写。
+```
+
+[双语改稿示例](skills/paper-writing/references/worked-example.md) · [11 个写作提示词](skills/paper-writing/references/prompts.md) · [文献与证据模板](skills/paper-writing/assets)
+
+## 写作与绘图综合 Skill
+
 **用同一份证据写论文、画图、检查结论。** 一个用于机器学习与自然语言处理论文的 Codex skill，支持中文讨论、英文正文和逐段中文对照。
 
 [English guide](README.en.md) · [15 条可复制提示词](skills/paper-writing-figures/references/prompts.md) · [94 篇读图笔记](skills/paper-writing-figures/references/atlas.csv) · [可编辑插图](examples)

@@ -1,5 +1,21 @@
 # Paper Writing & Figures
 
+## Standalone writing skill
+
+[**Paper Writing**](skills/paper-writing/SKILL.md) works independently for drafting, bilingual revision, citation checks and LaTeX updates. The [combined skill](skills/paper-writing-figures/SKILL.md) remains available for work with figures.
+
+```text
+$skill-installer Install https://github.com/LiziY0801/paper-writing-figures/tree/main/skills/paper-writing
+```
+
+```text
+$paper-writing Revise this paragraph in English and Chinese. Compare it with the earlier draft, point to the evidence, and show how the next paragraph follows. Preview only.
+```
+
+[Worked example](skills/paper-writing/references/worked-example.md) · [11 writing prompts](skills/paper-writing/references/prompts.md) · [Source and evidence templates](skills/paper-writing/assets)
+
+## Combined writing and figure skill
+
 [中文说明](README.md) · [Skill entry point](skills/paper-writing-figures/SKILL.md) · [Figure atlas](skills/paper-writing-figures/references/atlas.csv)
 
 A Codex skill for writing ML and NLP papers from evidence. Discuss a paper in Chinese, draft in English and compare the two versions paragraph by paragraph, or ask for English only. The detailed editorial guides and prompts are in Chinese. The scripts accept English labels and the atlas supports English search terms.
