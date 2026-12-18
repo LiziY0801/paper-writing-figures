@@ -1,0 +1,161 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="486pt" height="112pt" viewBox="0 0 972 224" role="img" aria-labelledby="title description" data-palette="pine">
+  <title id="title">CLIP zero-shot image classification</title>
+  <desc id="description">Synthetic example. Original vector scene and illustrative eight-dimensional projected features. Cosine similarities are calculated from synthetic inputs. Radford et al. (2021), Learning Transferable Visual Models From Natural Language Supervision, Figs. 1 and 3. https://proceedings.mlr.press/v139/radford21a/radford21a.pdf#page=2</desc>
+  <g id="heading">
+    <rect x="0" y="0" width="972" height="224" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.4" />
+  </g>
+  <g id="labels">
+    <text x="6" y="18.78" fill="#192934" font-family="Arial, Helvetica, sans-serif" font-size="17" text-anchor="start" font-weight="bold">Image</text>
+    <text x="6" y="115.44" fill="#192934" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="start" font-weight="bold">Class prompts</text>
+    <text x="340" y="18.78" fill="#192934" font-family="Arial, Helvetica, sans-serif" font-size="17" text-anchor="start" font-weight="bold">Projected features</text>
+    <text x="573" y="53.44" fill="#426888" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="normal">+</text>
+    <text x="573" y="79.44" fill="#9D5033" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="normal">−</text>
+    <text x="966" y="18.27" fill="#465A69" font-family="Arial, Helvetica, sans-serif" font-size="15.5" text-anchor="end" font-weight="normal">Synthetic example</text>
+  </g>
+  <g id="sailboat" transform="translate(0 -2) scale(1 .845)">
+    <rect x="6" y="29" width="170" height="86" rx="0" fill="#E3EFF4" stroke="none" stroke-width="1.4" />
+    <circle cx="142" cy="47" r="12" fill="#EEC284" stroke="none" stroke-width="1.6" transform="translate(0 -8.62) scale(1 1.1834)" />
+    <path d="M6 78L6 56L27 63L50 54L83 70L117 59L144 68L176 54V85H6Z" fill="#BECECF" />
+    <path d="M6 60L53 72L83 71L134 71L176 64V88H6Z" fill="#849FA0" />
+    <path d="M6 66L59 78L115 77L176 71V87H6Z" fill="#486C74" />
+    <rect x="6" y="81" width="170" height="34" rx="0" fill="#77A1B3" stroke="none" stroke-width="1.4" />
+    <path d="M6 88Q36 84 78 90T176 86V115H6Z" fill="#54869F" />
+    <path d="M6 104Q45 97 88 103T176 98V115H6Z" fill="#37657D" />
+    <line x1="9" y1="86" x2="27" y2="86" stroke="#BFDEE6" stroke-width="1.15" stroke-dasharray="none" />
+    <line x1="28" y1="92" x2="39" y2="92" stroke="#BFDEE6" stroke-width="1.15" stroke-dasharray="none" />
+    <line x1="16" y1="103" x2="33" y2="103" stroke="#BFDEE6" stroke-width="1.15" stroke-dasharray="none" />
+    <line x1="48" y1="106" x2="91" y2="106" stroke="#BFDEE6" stroke-width="1.15" stroke-dasharray="none" />
+    <line x1="118" y1="107" x2="135" y2="107" stroke="#BFDEE6" stroke-width="1.15" stroke-dasharray="none" />
+    <line x1="146" y1="111" x2="166" y2="111" stroke="#BFDEE6" stroke-width="1.15" stroke-dasharray="none" />
+    <line x1="124" y1="90" x2="155" y2="90" stroke="#BFDEE6" stroke-width="1.15" stroke-dasharray="none" />
+    <line x1="159" y1="84" x2="173" y2="84" stroke="#BFDEE6" stroke-width="1.15" stroke-dasharray="none" />
+    <line x1="140" y1="95" x2="166" y2="95" stroke="#BFDEE6" stroke-width="1.15" stroke-dasharray="none" />
+    <line x1="56" y1="111" x2="74" y2="111" stroke="#BFDEE6" stroke-width="1.15" stroke-dasharray="none" />
+    <line x1="13" y1="112" x2="27" y2="112" stroke="#BFDEE6" stroke-width="1.15" stroke-dasharray="none" />
+    <path d="M21 47q3 -2 6 1q2 -3 6 -2" stroke="#426888" stroke-width="1.45" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M40 41q3 -2 6 1q2 -3 6 -2" stroke="#426888" stroke-width="1.45" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M50 52q3 -2 6 1q2 -3 6 -2" stroke="#426888" stroke-width="1.45" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+    <line x1="92" y1="33" x2="92" y2="94" stroke="#192934" stroke-width="1.85" stroke-dasharray="none" />
+    <path d="M93 33H110L93 40Z" fill="#C86741" />
+    <path d="M89 39Q77 65 47 85H89Z" fill="#FFFFFF" />
+    <path d="M96 42Q117 60 133 84H96Z" fill="#FFF4DB" />
+    <path d="M96 44L108 77H128L133 84H96Z" fill="#CF7F49" />
+    <path d="M38 90H139L125 98Q87 102 58 98Z" fill="#163C51" />
+    <path d="M38 90H139M66 89L72 85H105L110 89M45 100Q68 102 93 100T134 100" stroke="#FFFFFF" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+  <g id="image-encoder">
+    <polygon points="207,25 306,36 306,86 207,97" fill="#E6EBF0" stroke="#426888" stroke-width="1.5" stroke-linejoin="round" />
+    <text x="255" y="56.44" fill="#192934" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold">Image</text>
+    <text x="255" y="76.44" fill="#465A69" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="normal">encoder</text>
+  </g>
+  <g id="text-encoder">
+    <polygon points="207,118 306,129 306,211 207,222" fill="#E6EBF0" stroke="#426888" stroke-width="1.5" stroke-linejoin="round" />
+    <text x="255" y="165.44" fill="#192934" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold">Text</text>
+    <text x="255" y="185.44" fill="#465A69" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="normal">encoder</text>
+  </g>
+  <g id="image-features">
+    <line x1="180" y1="61" x2="196" y2="61" stroke="#465A69" stroke-width="2" stroke-dasharray="none" />
+    <polygon points="203,61 195,56.7 195,65.3" fill="#465A69" />
+    <line x1="310" y1="61" x2="327" y2="61" stroke="#465A69" stroke-width="2" stroke-dasharray="none" />
+    <polygon points="334,61 326,56.7 326,65.3" fill="#465A69" />
+    <line x1="340" y1="61" x2="562" y2="61" stroke="#A8BAC8" stroke-width="1.2" stroke-dasharray="none" />
+    <rect x="345" y="50.66666666666667" width="17" height="10.333333333333332" rx="0" fill="#5E7F9A" stroke="none" stroke-width="1.4" data-component="2" />
+    <rect x="372" y="61" width="17" height="5.166666666666666" rx="0" fill="#B8816C" stroke="none" stroke-width="1.4" data-component="-1" />
+    <rect x="399" y="61" width="17" height="15.5" rx="0" fill="#B8816C" stroke="none" stroke-width="1.4" data-component="-3" />
+    <rect x="426" y="55.833333333333336" width="17" height="5.166666666666666" rx="0" fill="#5E7F9A" stroke="none" stroke-width="1.4" data-component="1" />
+    <rect x="453" y="45.5" width="17" height="15.5" rx="0" fill="#5E7F9A" stroke="none" stroke-width="1.4" data-component="3" />
+    <rect x="480" y="61" width="17" height="5.166666666666666" rx="0" fill="#B8816C" stroke="none" stroke-width="1.4" data-component="-1" />
+    <rect x="507" y="50.66666666666667" width="17" height="10.333333333333332" rx="0" fill="#5E7F9A" stroke="none" stroke-width="1.4" data-component="2" />
+    <rect x="534" y="55.833333333333336" width="17" height="5.166666666666666" rx="0" fill="#5E7F9A" stroke="none" stroke-width="1.4" data-component="1" />
+  </g>
+  <g id="comparison">
+    <path d="M567 61H614V107" stroke="#465A69" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+    <polygon points="610,105 618,105 614,113" fill="#465A69" />
+    <rect x="590" y="116" width="48" height="106" rx="4" fill="#E6EBF0" stroke="#426888" stroke-width="1.4" />
+    <text x="614" y="174.78" fill="#192934" font-family="Arial, Helvetica, sans-serif" font-size="17" text-anchor="middle" font-weight="bold">cos</text>
+  </g>
+  <g id="prediction">
+    <text x="682" y="59.44" fill="#465A69" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="start" font-weight="normal">Top match</text>
+    <text x="783" y="60.8" fill="#00685F" font-family="Arial, Helvetica, sans-serif" font-size="20" text-anchor="start" font-weight="bold">sailboat</text>
+  </g>
+  <g id="scale">
+    <text x="682" y="18.78" fill="#192934" font-family="Arial, Helvetica, sans-serif" font-size="17" text-anchor="start" font-weight="bold">Cosine similarity</text>
+    <text x="682" y="104.27" fill="#465A69" font-family="Arial, Helvetica, sans-serif" font-size="15.5" text-anchor="middle" font-weight="normal">0</text>
+    <line x1="682" y1="114" x2="682" y2="220" stroke="#465A69" stroke-width="1.15" stroke-dasharray="none" />
+    <text x="789.0" y="104.27" fill="#465A69" font-family="Arial, Helvetica, sans-serif" font-size="15.5" text-anchor="middle" font-weight="normal">0.5</text>
+    <line x1="789.0" y1="114" x2="789.0" y2="220" stroke="#A8BAC8" stroke-width="1.15" stroke-dasharray="5 4" />
+    <text x="896" y="104.27" fill="#465A69" font-family="Arial, Helvetica, sans-serif" font-size="15.5" text-anchor="middle" font-weight="normal">1</text>
+    <line x1="896" y1="114" x2="896" y2="220" stroke="#A8BAC8" stroke-width="1.15" stroke-dasharray="5 4" />
+  </g>
+  <g id="prompt-1">
+    <text x="6" y="136.44" fill="#192934" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="start" font-weight="normal">A photo of a bicycle.</text>
+    <line x1="180" y1="131" x2="196" y2="131" stroke="#465A69" stroke-width="2" stroke-dasharray="none" />
+    <polygon points="203,131 195,126.7 195,135.3" fill="#465A69" />
+    <line x1="310" y1="131" x2="327" y2="131" stroke="#465A69" stroke-width="2" stroke-dasharray="none" />
+    <polygon points="334,131 326,126.7 326,135.3" fill="#465A69" />
+    <line x1="340" y1="131" x2="562" y2="131" stroke="#A8BAC8" stroke-width="1.2" stroke-dasharray="none" />
+    <rect x="345" y="115.5" width="17" height="15.5" rx="0" fill="#5E7F9A" stroke="none" stroke-width="1.4" data-component="3" />
+    <rect x="372" y="125.83333333333333" width="17" height="5.166666666666666" rx="0" fill="#5E7F9A" stroke="none" stroke-width="1.4" data-component="1" />
+    <rect x="399" y="120.66666666666667" width="17" height="10.333333333333332" rx="0" fill="#5E7F9A" stroke="none" stroke-width="1.4" data-component="2" />
+    <rect x="426" y="131" width="17" height="5.166666666666666" rx="0" fill="#B8816C" stroke="none" stroke-width="1.4" data-component="-1" />
+    <rect x="453" y="120.66666666666667" width="17" height="10.333333333333332" rx="0" fill="#5E7F9A" stroke="none" stroke-width="1.4" data-component="2" />
+    <rect x="480" y="125.83333333333333" width="17" height="5.166666666666666" rx="0" fill="#5E7F9A" stroke="none" stroke-width="1.4" data-component="1" />
+    <rect x="507" y="120.66666666666667" width="17" height="10.333333333333332" rx="0" fill="#5E7F9A" stroke="none" stroke-width="1.4" data-component="2" />
+    <rect x="534" y="131" width="17" height="10.333333333333332" rx="0" fill="#B8816C" stroke="none" stroke-width="1.4" data-component="-2" />
+    <line x1="566" y1="131" x2="579" y2="131" stroke="#465A69" stroke-width="2" stroke-dasharray="none" />
+    <polygon points="586,131 578,126.7 578,135.3" fill="#465A69" />
+    <line x1="642" y1="131" x2="663" y2="131" stroke="#465A69" stroke-width="2" stroke-dasharray="none" />
+    <polygon points="670,131 662,126.7 662,135.3" fill="#465A69" />
+  </g>
+  <g id="similarity-1">
+    <rect x="682" y="122" width="36.91850742481595" height="18" rx="0" fill="#AEBECC" stroke="none" stroke-width="1.4" data-cosine="0.17251638983558856" />
+  </g>
+  <g id="prompt-2">
+    <text x="6" y="175.44" fill="#192934" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="start" font-weight="normal">A photo of a sailboat.</text>
+    <line x1="180" y1="170" x2="196" y2="170" stroke="#465A69" stroke-width="2" stroke-dasharray="none" />
+    <polygon points="203,170 195,165.7 195,174.3" fill="#465A69" />
+    <line x1="310" y1="170" x2="327" y2="170" stroke="#465A69" stroke-width="2" stroke-dasharray="none" />
+    <polygon points="334,170 326,165.7 326,174.3" fill="#465A69" />
+    <line x1="340" y1="170" x2="562" y2="170" stroke="#A8BAC8" stroke-width="1.2" stroke-dasharray="none" />
+    <rect x="345" y="154.5" width="17" height="15.5" rx="0" fill="#5E7F9A" stroke="none" stroke-width="1.4" data-component="3" />
+    <rect x="372" y="170" width="17" height="5.166666666666666" rx="0" fill="#B8816C" stroke="none" stroke-width="1.4" data-component="-1" />
+    <rect x="399" y="170" width="17" height="10.333333333333332" rx="0" fill="#B8816C" stroke="none" stroke-width="1.4" data-component="-2" />
+    <rect x="426" y="164.83333333333334" width="17" height="5.166666666666666" rx="0" fill="#5E7F9A" stroke="none" stroke-width="1.4" data-component="1" />
+    <rect x="453" y="159.66666666666666" width="17" height="10.333333333333332" rx="0" fill="#5E7F9A" stroke="none" stroke-width="1.4" data-component="2" />
+    <rect x="480" y="170" width="17" height="10.333333333333332" rx="0" fill="#B8816C" stroke="none" stroke-width="1.4" data-component="-2" />
+    <rect x="507" y="164.83333333333334" width="17" height="5.166666666666666" rx="0" fill="#5E7F9A" stroke="none" stroke-width="1.4" data-component="1" />
+    <rect x="534" y="170" width="17" height="5.166666666666666" rx="0" fill="#B8816C" stroke="none" stroke-width="1.4" data-component="-1" />
+    <line x1="566" y1="170" x2="579" y2="170" stroke="#465A69" stroke-width="2" stroke-dasharray="none" />
+    <polygon points="586,170 578,165.7 578,174.3" fill="#465A69" />
+    <line x1="642" y1="170" x2="663" y2="170" stroke="#465A69" stroke-width="2" stroke-dasharray="none" />
+    <polygon points="670,170 662,165.7 662,174.3" fill="#465A69" />
+  </g>
+  <g id="similarity-2">
+    <rect x="682" y="161" width="179.72602853602854" height="18" rx="0" fill="#00685F" stroke="none" stroke-width="1.4" data-cosine="0.8398412548412548" />
+    <text x="966" y="175.44" fill="#00685F" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="end" font-weight="bold">0.840</text>
+  </g>
+  <g id="prompt-3">
+    <text x="6" y="214.44" fill="#192934" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="start" font-weight="normal">A photo of a train.</text>
+    <line x1="180" y1="209" x2="196" y2="209" stroke="#465A69" stroke-width="2" stroke-dasharray="none" />
+    <polygon points="203,209 195,204.7 195,213.3" fill="#465A69" />
+    <line x1="310" y1="209" x2="327" y2="209" stroke="#465A69" stroke-width="2" stroke-dasharray="none" />
+    <polygon points="334,209 326,204.7 326,213.3" fill="#465A69" />
+    <line x1="340" y1="209" x2="562" y2="209" stroke="#A8BAC8" stroke-width="1.2" stroke-dasharray="none" />
+    <rect x="345" y="209" width="17" height="5.166666666666666" rx="0" fill="#B8816C" stroke="none" stroke-width="1.4" data-component="-1" />
+    <rect x="372" y="209" width="17" height="10.333333333333332" rx="0" fill="#B8816C" stroke="none" stroke-width="1.4" data-component="-2" />
+    <rect x="399" y="203.83333333333334" width="17" height="5.166666666666666" rx="0" fill="#5E7F9A" stroke="none" stroke-width="1.4" data-component="1" />
+    <rect x="426" y="193.5" width="17" height="15.5" rx="0" fill="#5E7F9A" stroke="none" stroke-width="1.4" data-component="3" />
+    <rect x="453" y="203.83333333333334" width="17" height="5.166666666666666" rx="0" fill="#5E7F9A" stroke="none" stroke-width="1.4" data-component="1" />
+    <rect x="480" y="209" width="17" height="5.166666666666666" rx="0" fill="#B8816C" stroke="none" stroke-width="1.4" data-component="-1" />
+    <rect x="507" y="203.83333333333334" width="17" height="5.166666666666666" rx="0" fill="#5E7F9A" stroke="none" stroke-width="1.4" data-component="1" />
+    <rect x="534" y="198.66666666666666" width="17" height="10.333333333333332" rx="0" fill="#5E7F9A" stroke="none" stroke-width="1.4" data-component="2" />
+    <line x1="566" y1="209" x2="579" y2="209" stroke="#465A69" stroke-width="2" stroke-dasharray="none" />
+    <polygon points="586,209 578,204.7 578,213.3" fill="#465A69" />
+    <line x1="642" y1="209" x2="663" y2="209" stroke="#465A69" stroke-width="2" stroke-dasharray="none" />
+    <polygon points="670,209 662,204.7 662,213.3" fill="#465A69" />
+  </g>
+  <g id="similarity-3">
+    <rect x="682" y="200" width="66.63950962022638" height="18" rx="0" fill="#AEBECC" stroke="none" stroke-width="1.4" data-cosine="0.31139957766460924" />
+  </g>
+</svg>

@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="486pt" height="118pt" viewBox="0 0 972 236" role="img" aria-labelledby="title description" font-family="Arial, Helvetica, sans-serif" fill="#192934">
+  <title id="title">CLIP zero-shot image classification</title>
+  <desc id="description">Synthetic example. Original vector scene and illustrative eight-dimensional projected features. Cosine similarities are calculated from synthetic inputs. Radford et al. (2021), Learning Transferable Visual Models From Natural Language Supervision, Figs. 1 and 3. https://proceedings.mlr.press/v139/radford21a/radford21a.pdf#page=2</desc>
+  <rect width="972" height="236" fill="white"/>
+  <g id="sailboat-scene">
+  <rect x="6" y="29" width="170" height="86" fill="#E3EFF4" rx="0" stroke="none" stroke-width="1.2"/>
+  <circle cx="142" cy="47" r="12" stroke="none" stroke-width="1.4" fill="#EEC284"/>
+  <path d="M6 78L6 56L27 63L50 54L83 70L117 59L144 68L176 54V85H6Z" stroke="none" stroke-width="0" fill="#BECECF" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M6 60L53 72L83 71L134 71L176 64V88H6Z" stroke="none" stroke-width="0" fill="#849FA0" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M6 66L59 78L115 77L176 71V87H6Z" stroke="none" stroke-width="0" fill="#486C74" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="6" y="81" width="170" height="34" fill="#77A1B3" rx="0" stroke="none" stroke-width="1.2"/>
+  <path d="M6 88Q36 84 78 90T176 86V115H6Z" stroke="none" stroke-width="0" fill="#54869F" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M6 104Q45 97 88 103T176 98V115H6Z" stroke="none" stroke-width="0" fill="#37657D" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M9 86L27 86" stroke="#BFDEE6" stroke-width="1.15" fill="none" stroke-linecap="butt" stroke-linejoin="round"/>
+  <path d="M28 92L39 92" stroke="#BFDEE6" stroke-width="1.15" fill="none" stroke-linecap="butt" stroke-linejoin="round"/>
+  <path d="M16 103L33 103" stroke="#BFDEE6" stroke-width="1.15" fill="none" stroke-linecap="butt" stroke-linejoin="round"/>
+  <path d="M48 106L91 106" stroke="#BFDEE6" stroke-width="1.15" fill="none" stroke-linecap="butt" stroke-linejoin="round"/>
+  <path d="M118 107L135 107" stroke="#BFDEE6" stroke-width="1.15" fill="none" stroke-linecap="butt" stroke-linejoin="round"/>
+  <path d="M146 111L166 111" stroke="#BFDEE6" stroke-width="1.15" fill="none" stroke-linecap="butt" stroke-linejoin="round"/>
+  <path d="M124 90L155 90" stroke="#BFDEE6" stroke-width="1.15" fill="none" stroke-linecap="butt" stroke-linejoin="round"/>
+  <path d="M159 84L173 84" stroke="#BFDEE6" stroke-width="1.15" fill="none" stroke-linecap="butt" stroke-linejoin="round"/>
+  <path d="M140 95L166 95" stroke="#BFDEE6" stroke-width="1.15" fill="none" stroke-linecap="butt" stroke-linejoin="round"/>
+  <path d="M56 111L74 111" stroke="#BFDEE6" stroke-width="1.15" fill="none" stroke-linecap="butt" stroke-linejoin="round"/>
+  <path d="M13 112L27 112" stroke="#BFDEE6" stroke-width="1.15" fill="none" stroke-linecap="butt" stroke-linejoin="round"/>
+  <path d="M21 47q3 -2 6 1q2 -3 6 -2" stroke="#3D6278" stroke-width="1.45" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M40 41q3 -2 6 1q2 -3 6 -2" stroke="#3D6278" stroke-width="1.45" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M50 52q3 -2 6 1q2 -3 6 -2" stroke="#3D6278" stroke-width="1.45" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M92 33L92 94" stroke="#192934" stroke-width="1.85" fill="none" stroke-linecap="butt" stroke-linejoin="round"/>
+  <path d="M93 33H110L93 40Z" stroke="none" stroke-width="0" fill="#C86741" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M89 39Q77 65 47 85H89Z" stroke="none" stroke-width="0" fill="white" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M96 42Q117 60 133 84H96Z" stroke="none" stroke-width="0" fill="#FFF4DB" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M96 44L108 77H128L133 84H96Z" stroke="none" stroke-width="0" fill="#CF7F49" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M38 90H139L125 98Q87 102 58 98Z" stroke="none" stroke-width="0" fill="#163C51" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M38 90H139M66 89L72 85H105L110 89M45 100Q68 102 93 100T134 100" stroke="#F9FCFD" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g id="clip-encoders">
+  <text x="6" y="19" font-size="18" fill="#192934" text-anchor="start" font-weight="700">Input image</text>
+  <text x="6" y="133" font-size="16" fill="#192934" text-anchor="start" font-weight="700">Class prompts</text>
+  <text x="262" y="19" font-size="18" fill="#192934" text-anchor="middle" font-weight="700">CLIP encoders</text>
+  <path d="M206 36L318 49V96L206 109Z" stroke="#426888" stroke-width="1.45" fill="#E6EFF5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="260" y="68" font-size="17" fill="#426888" text-anchor="middle" font-weight="700">Image</text>
+  <text x="260" y="88" font-size="16" fill="#426888" text-anchor="middle" font-weight="400">encoder</text>
+  <path d="M206 128L318 137V221L206 230Z" stroke="#00685F" stroke-width="1.45" fill="#E1F2ED" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="260" y="175" font-size="17" fill="#00685F" text-anchor="middle" font-weight="700">Text</text>
+  <text x="260" y="195" font-size="16" fill="#00685F" text-anchor="middle" font-weight="400">encoder</text>
+  <path d="M181 73L196 73" stroke="#426888" stroke-width="1.7" fill="none" stroke-linecap="butt" stroke-linejoin="round"/>
+  <path d="M202 73 L195 76.8 L195 69.2Z" stroke="none" stroke-width="0" fill="#426888" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M321 73L340 73" stroke="#426888" stroke-width="1.7" fill="none" stroke-linecap="butt" stroke-linejoin="round"/>
+  <path d="M346 73 L339 76.8 L339 69.2Z" stroke="none" stroke-width="0" fill="#426888" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="6" y="152" font-size="16" fill="#192934" text-anchor="start" font-weight="400">A photo of a bicycle.</text>
+  <path d="M178 147L196 147" stroke="#465A69" stroke-width="1.7" fill="none" stroke-linecap="butt" stroke-linejoin="round"/>
+  <path d="M202 147 L195 150.8 L195 143.2Z" stroke="none" stroke-width="0" fill="#465A69" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M321 147L340 147" stroke="#465A69" stroke-width="1.7" fill="none" stroke-linecap="butt" stroke-linejoin="round"/>
+  <path d="M346 147 L339 150.8 L339 143.2Z" stroke="none" stroke-width="0" fill="#465A69" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="6" y="185" font-size="16" fill="#00685F" text-anchor="start" font-weight="700">A photo of a sailboat.</text>
+  <path d="M178 180L196 180" stroke="#00685F" stroke-width="1.7" fill="none" stroke-linecap="butt" stroke-linejoin="round"/>
+  <path d="M202 180 L195 183.8 L195 176.2Z" stroke="none" stroke-width="0" fill="#00685F" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M321 180L340 180" stroke="#00685F" stroke-width="1.7" fill="none" stroke-linecap="butt" stroke-linejoin="round"/>
+  <path d="M346 180 L339 183.8 L339 176.2Z" stroke="none" stroke-width="0" fill="#00685F" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="6" y="218" font-size="16" fill="#192934" text-anchor="start" font-weight="400">A photo of a train.</text>
+  <path d="M178 213L196 213" stroke="#465A69" stroke-width="1.7" fill="none" stroke-linecap="butt" stroke-linejoin="round"/>
+  <path d="M202 213 L195 216.8 L195 209.2Z" stroke="none" stroke-width="0" fill="#465A69" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M321 213L340 213" stroke="#465A69" stroke-width="1.7" fill="none" stroke-linecap="butt" stroke-linejoin="round"/>
+  <path d="M346 213 L339 216.8 L339 209.2Z" stroke="none" stroke-width="0" fill="#465A69" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g id="embeddings">
+  <text x="350" y="19" font-size="18" fill="#192934" text-anchor="start" font-weight="700">Projected features</text>
+  <text x="621" y="18" font-size="14" fill="#465A69" text-anchor="end" font-weight="400">8 dimensions</text>
+  <text x="351" y="45" font-size="15" fill="#426888" text-anchor="start" font-weight="700">Image vector  x</text>
+  <rect x="351" y="59" width="32.5" height="29" fill="#819db1" rx="0" stroke="none" stroke-width="1.2"/>
+  <text x="367.25" y="79" font-size="16" fill="#192934" text-anchor="middle" font-weight="400">2</text>
+  <rect x="385" y="59" width="32.5" height="29" fill="#e1c9bd" rx="0" stroke="none" stroke-width="1.2"/>
+  <text x="401.25" y="79" font-size="16" fill="#192934" text-anchor="middle" font-weight="400">−1</text>
+  <rect x="419" y="59" width="32.5" height="29" fill="#af6747" rx="0" stroke="none" stroke-width="1.2"/>
+  <text x="435.25" y="79" font-size="16" fill="#FFFFFF" text-anchor="middle" font-weight="700">−3</text>
+  <rect x="453" y="59" width="32.5" height="29" fill="#becbd5" rx="0" stroke="none" stroke-width="1.2"/>
+  <text x="469.25" y="79" font-size="16" fill="#192934" text-anchor="middle" font-weight="400">1</text>
+  <rect x="487" y="59" width="32.5" height="29" fill="#456e8e" rx="0" stroke="none" stroke-width="1.2"/>
+  <text x="503.25" y="79" font-size="16" fill="#FFFFFF" text-anchor="middle" font-weight="700">3</text>
+  <rect x="521" y="59" width="32.5" height="29" fill="#e1c9bd" rx="0" stroke="none" stroke-width="1.2"/>
+  <text x="537.25" y="79" font-size="16" fill="#192934" text-anchor="middle" font-weight="400">−1</text>
+  <rect x="555" y="59" width="32.5" height="29" fill="#819db1" rx="0" stroke="none" stroke-width="1.2"/>
+  <text x="571.25" y="79" font-size="16" fill="#192934" text-anchor="middle" font-weight="400">2</text>
+  <rect x="589" y="59" width="32.5" height="29" fill="#becbd5" rx="0" stroke="none" stroke-width="1.2"/>
+  <text x="605.25" y="79" font-size="16" fill="#192934" text-anchor="middle" font-weight="400">1</text>
+  <text x="351" y="119" font-size="15" fill="#00685F" text-anchor="start" font-weight="700">Text vectors  t</text>
+  <rect x="351" y="132" width="32.5" height="29" fill="#456e8e" rx="0" stroke="none" stroke-width="1.2"/>
+  <text x="367.25" y="152" font-size="16" fill="#FFFFFF" text-anchor="middle" font-weight="700">3</text>
+  <rect x="385" y="132" width="32.5" height="29" fill="#becbd5" rx="0" stroke="none" stroke-width="1.2"/>
+  <text x="401.25" y="152" font-size="16" fill="#192934" text-anchor="middle" font-weight="400">1</text>
+  <rect x="419" y="132" width="32.5" height="29" fill="#819db1" rx="0" stroke="none" stroke-width="1.2"/>
+  <text x="435.25" y="152" font-size="16" fill="#192934" text-anchor="middle" font-weight="400">2</text>
+  <rect x="453" y="132" width="32.5" height="29" fill="#e1c9bd" rx="0" stroke="none" stroke-width="1.2"/>
+  <text x="469.25" y="152" font-size="16" fill="#192934" text-anchor="middle" font-weight="400">−1</text>
+  <rect x="487" y="132" width="32.5" height="29" fill="#819db1" rx="0" stroke="none" stroke-width="1.2"/>
+  <text x="503.25" y="152" font-size="16" fill="#192934" text-anchor="middle" font-weight="400">2</text>
+  <rect x="521" y="132" width="32.5" height="29" fill="#becbd5" rx="0" stroke="none" stroke-width="1.2"/>
+  <text x="537.25" y="152" font-size="16" fill="#192934" text-anchor="middle" font-weight="400">1</text>
+  <rect x="555" y="132" width="32.5" height="29" fill="#819db1" rx="0" stroke="none" stroke-width="1.2"/>
+  <text x="571.25" y="152" font-size="16" fill="#192934" text-anchor="middle" font-weight="400">2</text>
+  <rect x="589" y="132" width="32.5" height="29" fill="#c89882" rx="0" stroke="none" stroke-width="1.2"/>
+  <text x="605.25" y="152" font-size="16" fill="#192934" text-anchor="middle" font-weight="400">−2</text>
+  <rect x="351" y="165" width="32.5" height="29" fill="#456e8e" rx="0" stroke="none" stroke-width="1.2"/>
+  <text x="367.25" y="185" font-size="16" fill="#FFFFFF" text-anchor="middle" font-weight="700">3</text>
+  <rect x="385" y="165" width="32.5" height="29" fill="#e1c9bd" rx="0" stroke="none" stroke-width="1.2"/>
+  <text x="401.25" y="185" font-size="16" fill="#192934" text-anchor="middle" font-weight="400">−1</text>
+  <rect x="419" y="165" width="32.5" height="29" fill="#c89882" rx="0" stroke="none" stroke-width="1.2"/>
+  <text x="435.25" y="185" font-size="16" fill="#192934" text-anchor="middle" font-weight="400">−2</text>
+  <rect x="453" y="165" width="32.5" height="29" fill="#becbd5" rx="0" stroke="none" stroke-width="1.2"/>
+  <text x="469.25" y="185" font-size="16" fill="#192934" text-anchor="middle" font-weight="400">1</text>
+  <rect x="487" y="165" width="32.5" height="29" fill="#819db1" rx="0" stroke="none" stroke-width="1.2"/>
+  <text x="503.25" y="185" font-size="16" fill="#192934" text-anchor="middle" font-weight="400">2</text>
+  <rect x="521" y="165" width="32.5" height="29" fill="#c89882" rx="0" stroke="none" stroke-width="1.2"/>
+  <text x="537.25" y="185" font-size="16" fill="#192934" text-anchor="middle" font-weight="400">−2</text>
+  <rect x="555" y="165" width="32.5" height="29" fill="#becbd5" rx="0" stroke="none" stroke-width="1.2"/>
+  <text x="571.25" y="185" font-size="16" fill="#192934" text-anchor="middle" font-weight="400">1</text>
+  <rect x="589" y="165" width="32.5" height="29" fill="#e1c9bd" rx="0" stroke="none" stroke-width="1.2"/>
+  <text x="605.25" y="185" font-size="16" fill="#192934" text-anchor="middle" font-weight="400">−1</text>
+  <rect x="348.6" y="162.9" width="275.2" height="33" fill="none" rx="0" stroke="#00685F" stroke-width="2.1"/>
+  <rect x="351" y="198" width="32.5" height="29" fill="#e1c9bd" rx="0" stroke="none" stroke-width="1.2"/>
+  <text x="367.25" y="218" font-size="16" fill="#192934" text-anchor="middle" font-weight="400">−1</text>
+  <rect x="385" y="198" width="32.5" height="29" fill="#c89882" rx="0" stroke="none" stroke-width="1.2"/>
+  <text x="401.25" y="218" font-size="16" fill="#192934" text-anchor="middle" font-weight="400">−2</text>
+  <rect x="419" y="198" width="32.5" height="29" fill="#becbd5" rx="0" stroke="none" stroke-width="1.2"/>
+  <text x="435.25" y="218" font-size="16" fill="#192934" text-anchor="middle" font-weight="400">1</text>
+  <rect x="453" y="198" width="32.5" height="29" fill="#456e8e" rx="0" stroke="none" stroke-width="1.2"/>
+  <text x="469.25" y="218" font-size="16" fill="#FFFFFF" text-anchor="middle" font-weight="700">3</text>
+  <rect x="487" y="198" width="32.5" height="29" fill="#becbd5" rx="0" stroke="none" stroke-width="1.2"/>
+  <text x="503.25" y="218" font-size="16" fill="#192934" text-anchor="middle" font-weight="400">1</text>
+  <rect x="521" y="198" width="32.5" height="29" fill="#e1c9bd" rx="0" stroke="none" stroke-width="1.2"/>
+  <text x="537.25" y="218" font-size="16" fill="#192934" text-anchor="middle" font-weight="400">−1</text>
+  <rect x="555" y="198" width="32.5" height="29" fill="#becbd5" rx="0" stroke="none" stroke-width="1.2"/>
+  <text x="571.25" y="218" font-size="16" fill="#192934" text-anchor="middle" font-weight="400">1</text>
+  <rect x="589" y="198" width="32.5" height="29" fill="#819db1" rx="0" stroke="none" stroke-width="1.2"/>
+  <text x="605.25" y="218" font-size="16" fill="#192934" text-anchor="middle" font-weight="400">2</text>
+  </g>
+  <g id="cosine-computation">
+  <text x="660" y="19" font-size="18" fill="#192934" text-anchor="start" font-weight="700">Cosine similarity</text>
+  <text x="966" y="18" font-size="14" fill="#465A69" text-anchor="end" font-weight="400">Synthetic example</text>
+  <path d="M627 73L648 73" stroke="#426888" stroke-width="1.7" fill="none" stroke-linecap="butt" stroke-linejoin="round"/>
+  <path d="M654 73 L647 76.8 L647 69.2Z" stroke="none" stroke-width="0" fill="#426888" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="668" y="78" font-size="18" fill="#192934" text-anchor="start" font-weight="400" font-family="Georgia, Times New Roman, serif">cos(x, t)</text>
+  <text x="746" y="78" font-size="19" fill="#465A69" text-anchor="middle" font-weight="400">=</text>
+  <text x="798" y="61" font-size="19" fill="#192934" text-anchor="middle" font-weight="400" font-family="Georgia, Times New Roman, serif">x · t</text>
+  <path d="M762 72L834 72" stroke="#465A69" stroke-width="1.4" fill="none" stroke-linecap="butt" stroke-linejoin="round"/>
+  <text x="798" y="93" font-size="17" fill="#192934" text-anchor="middle" font-weight="400">‖x‖ ‖t‖</text>
+  <path d="M848 34L848 101" stroke="#AFC1CB" stroke-width="1" fill="none" stroke-linecap="butt" stroke-linejoin="round"/>
+  <text x="907" y="45" font-size="15" fill="#00685F" text-anchor="middle" font-weight="700">sailboat</text>
+  <text x="907" y="68" font-size="17" fill="#00685F" text-anchor="middle" font-weight="700">23</text>
+  <path d="M857 75L957 75" stroke="#00685F" stroke-width="1.2" fill="none" stroke-linecap="butt" stroke-linejoin="round"/>
+  <text x="887" y="95" font-size="16" fill="#192934" text-anchor="middle" font-weight="400" font-family="Georgia, Times New Roman, serif">30</text>
+  <text x="907" y="95" font-size="16" fill="#192934" text-anchor="middle" font-weight="400" font-family="Georgia, Times New Roman, serif">×</text>
+  <text x="938" y="95" font-size="16" fill="#192934" text-anchor="middle" font-weight="400" font-family="Georgia, Times New Roman, serif">25</text>
+  <path d="M864 89l3 -1 4 9 5 -16H898M915 89l3 -1 4 9 5 -16H949" stroke="#192934" stroke-width="1.27" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g id="aligned-class-scores">
+  <text x="663" y="120" font-size="14" fill="#465A69" text-anchor="middle" font-weight="400">0.0</text>
+  <path d="M663 126L663 227" stroke="#465A69" stroke-width="1.3" fill="none" stroke-linecap="butt" stroke-linejoin="round"/>
+  <text x="773" y="120" font-size="14" fill="#465A69" text-anchor="middle" font-weight="400">0.5</text>
+  <path d="M773 126L773 227" stroke="#BFCED6" stroke-width="1" fill="none" stroke-linecap="butt" stroke-linejoin="round" stroke-dasharray="3 4"/>
+  <text x="883" y="120" font-size="14" fill="#465A69" text-anchor="middle" font-weight="400">1.0</text>
+  <path d="M883 126L883 227" stroke="#BFCED6" stroke-width="1" fill="none" stroke-linecap="butt" stroke-linejoin="round" stroke-dasharray="3 4"/>
+  <path d="M627 146L647 146" stroke="#465A69" stroke-width="1.6" fill="none" stroke-linecap="butt" stroke-linejoin="round"/>
+  <path d="M653 146 L646 149.8 L646 142.2Z" stroke="none" stroke-width="0" fill="#465A69" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="663" y="137" width="37.954" height="19" fill="#8FAABD" rx="0" stroke="none" stroke-width="1.2"/>
+  <text x="943" y="152" font-size="16" fill="#465A69" text-anchor="end" font-weight="400">0.173</text>
+  <path d="M627 179L647 179" stroke="#00685F" stroke-width="1.6" fill="none" stroke-linecap="butt" stroke-linejoin="round"/>
+  <path d="M653 179 L646 182.8 L646 175.2Z" stroke="none" stroke-width="0" fill="#00685F" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="663" y="170" width="184.765" height="19" fill="#00685F" rx="0" stroke="none" stroke-width="1.2"/>
+  <text x="943" y="185" font-size="16" fill="#00685F" text-anchor="end" font-weight="700">0.840</text>
+  <text x="673" y="185" font-size="15" fill="white" text-anchor="start" font-weight="700">Top match</text>
+  <path d="M952 179l4.26 4.199999999999999l8.16 -9.3" stroke="#00685F" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M627 212L647 212" stroke="#465A69" stroke-width="1.6" fill="none" stroke-linecap="butt" stroke-linejoin="round"/>
+  <path d="M653 212 L646 215.8 L646 208.2Z" stroke="none" stroke-width="0" fill="#465A69" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="663" y="203" width="68.508" height="19" fill="#8FAABD" rx="0" stroke="none" stroke-width="1.2"/>
+  <text x="943" y="218" font-size="16" fill="#465A69" text-anchor="end" font-weight="400">0.311</text>
+  </g>
+</svg>

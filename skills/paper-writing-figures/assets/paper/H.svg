@@ -1,0 +1,86 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="486pt" height="93pt" viewBox="0 0 972 186" role="img" aria-labelledby="title description" data-palette="pine">
+  <title id="title">Reciprocal Rank Fusion (RRF)</title>
+  <desc id="description">Synthetic example. SIGIR 2009 Cormack et al. (2009), Reciprocal Rank Fusion, section 1. Invented rankings. https://doi.org/10.1145/1571941.1572114</desc>
+  <g id="heading">
+    <rect x="0" y="0" width="972" height="186" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.4" />
+  </g>
+  <g id="inputs">
+    <text x="6" y="19.78" fill="#192934" font-family="Arial, Helvetica, sans-serif" font-size="17" text-anchor="start" font-weight="bold">Input rankings</text>
+    <text x="268" y="19.78" fill="#192934" font-family="Arial, Helvetica, sans-serif" font-size="17" text-anchor="start" font-weight="bold">Reciprocal rank fusion</text>
+    <text x="966" y="19.27" fill="#465A69" font-family="Arial, Helvetica, sans-serif" font-size="15.5" text-anchor="end" font-weight="normal">Synthetic example</text>
+    <text x="26" y="44.27" fill="#465A69" font-family="Arial, Helvetica, sans-serif" font-size="15.5" text-anchor="middle" font-weight="normal">Rank</text>
+    <text x="26" y="74.27" fill="#465A69" font-family="Arial, Helvetica, sans-serif" font-size="15.5" text-anchor="middle" font-weight="normal">1</text>
+    <text x="26" y="107.27" fill="#465A69" font-family="Arial, Helvetica, sans-serif" font-size="15.5" text-anchor="middle" font-weight="normal">2</text>
+    <text x="26" y="140.27" fill="#465A69" font-family="Arial, Helvetica, sans-serif" font-size="15.5" text-anchor="middle" font-weight="normal">3</text>
+    <text x="26" y="173.27" fill="#465A69" font-family="Arial, Helvetica, sans-serif" font-size="15.5" text-anchor="middle" font-weight="normal">4</text>
+  </g>
+  <g id="list-1">
+    <text x="85" y="44.27" fill="#465A69" font-family="Arial, Helvetica, sans-serif" font-size="15.5" text-anchor="middle" font-weight="normal">L1</text>
+    <text x="85" y="74.44" fill="#465A69" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="normal">A</text>
+    <text x="85" y="107.44" fill="#465A69" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="normal">B</text>
+    <text x="85" y="140.44" fill="#00685F" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold">C</text>
+    <line x1="74" y1="146" x2="96" y2="146" stroke="#00685F" stroke-width="2" stroke-dasharray="none" />
+    <text x="85" y="173.44" fill="#465A69" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="normal">D</text>
+  </g>
+  <g id="list-2">
+    <text x="139" y="44.27" fill="#465A69" font-family="Arial, Helvetica, sans-serif" font-size="15.5" text-anchor="middle" font-weight="normal">L2</text>
+    <text x="139" y="74.44" fill="#465A69" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="normal">B</text>
+    <text x="139" y="107.44" fill="#00685F" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold">C</text>
+    <line x1="128" y1="113" x2="150" y2="113" stroke="#00685F" stroke-width="2" stroke-dasharray="none" />
+    <text x="139" y="140.44" fill="#465A69" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="normal">A</text>
+    <text x="139" y="173.44" fill="#465A69" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="normal">D</text>
+  </g>
+  <g id="list-3">
+    <rect x="182" y="26" width="52" height="157" rx="2" fill="#E6EBF0" stroke="none" stroke-width="1.4" />
+    <text x="208" y="44.27" fill="#426888" font-family="Arial, Helvetica, sans-serif" font-size="15.5" text-anchor="middle" font-weight="bold">+ L3</text>
+    <text x="208" y="74.44" fill="#00685F" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold">C</text>
+    <line x1="197" y1="80" x2="219" y2="80" stroke="#00685F" stroke-width="2" stroke-dasharray="none" />
+    <text x="208" y="107.44" fill="#465A69" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="normal">D</text>
+    <text x="208" y="140.44" fill="#465A69" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="normal">A</text>
+    <text x="208" y="173.44" fill="#465A69" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="normal">B</text>
+  </g>
+  <g id="columns">
+    <text x="268" y="44.44" fill="#465A69" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="start" font-weight="normal">L1 + L2</text>
+    <text x="962" y="44.44" fill="#465A69" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="end" font-weight="normal">L1 + L2 + L3</text>
+    <line x1="6" y1="53" x2="234" y2="53" stroke="#A8BAC8" stroke-width="1.1" stroke-dasharray="none" />
+    <line x1="268" y1="53" x2="966" y2="53" stroke="#A8BAC8" stroke-width="1.1" stroke-dasharray="none" />
+  </g>
+  <g id="item-1">
+    <path d="M426 102 C584 102 643 135 806 135" stroke="#A8BAC8" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="415" cy="102" r="11" fill="#FFFFFF" stroke="#A8BAC8" stroke-width="1.6" />
+    <text x="415" y="107.27" fill="#465A69" font-family="Arial, Helvetica, sans-serif" font-size="15.5" text-anchor="middle" font-weight="normal">2</text>
+    <text x="268" y="107.44" fill="#465A69" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="start" font-weight="normal">Document A</text>
+    <circle cx="817" cy="135" r="11" fill="#FFFFFF" stroke="#A8BAC8" stroke-width="1.6" />
+    <text x="817" y="140.27" fill="#465A69" font-family="Arial, Helvetica, sans-serif" font-size="15.5" text-anchor="middle" font-weight="normal">3</text>
+    <text x="962" y="140.44" fill="#465A69" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="end" font-weight="normal">Document A</text>
+  </g>
+  <g id="item-2">
+    <path d="M426 69 C584 69 643 102 806 102" stroke="#A8BAC8" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="415" cy="69" r="11" fill="#FFFFFF" stroke="#A8BAC8" stroke-width="1.6" />
+    <text x="415" y="74.27" fill="#465A69" font-family="Arial, Helvetica, sans-serif" font-size="15.5" text-anchor="middle" font-weight="normal">1</text>
+    <text x="268" y="74.44" fill="#465A69" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="start" font-weight="normal">Document B</text>
+    <circle cx="817" cy="102" r="11" fill="#FFFFFF" stroke="#A8BAC8" stroke-width="1.6" />
+    <text x="817" y="107.27" fill="#465A69" font-family="Arial, Helvetica, sans-serif" font-size="15.5" text-anchor="middle" font-weight="normal">2</text>
+    <text x="962" y="107.44" fill="#465A69" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="end" font-weight="normal">Document B</text>
+  </g>
+  <g id="item-4">
+    <path d="M426 168 C584 168 643 168 806 168" stroke="#A8BAC8" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="415" cy="168" r="11" fill="#FFFFFF" stroke="#A8BAC8" stroke-width="1.6" />
+    <text x="415" y="173.27" fill="#465A69" font-family="Arial, Helvetica, sans-serif" font-size="15.5" text-anchor="middle" font-weight="normal">4</text>
+    <text x="268" y="173.44" fill="#465A69" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="start" font-weight="normal">Document D</text>
+    <circle cx="817" cy="168" r="11" fill="#FFFFFF" stroke="#A8BAC8" stroke-width="1.6" />
+    <text x="817" y="173.27" fill="#465A69" font-family="Arial, Helvetica, sans-serif" font-size="15.5" text-anchor="middle" font-weight="normal">4</text>
+    <text x="962" y="173.44" fill="#465A69" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="end" font-weight="normal">Document D</text>
+  </g>
+  <g id="item-3">
+    <path d="M426 135 C584 135 643 69 806 69" stroke="#FFFFFF" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M426 135 C584 135 643 69 806 69" stroke="#00685F" stroke-width="4.0" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="415" cy="135" r="11" fill="#00685F" stroke="#00685F" stroke-width="1.6" />
+    <text x="415" y="140.27" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="15.5" text-anchor="middle" font-weight="bold">3</text>
+    <text x="268" y="140.44" fill="#00685F" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="start" font-weight="bold">Document C</text>
+    <circle cx="817" cy="69" r="11" fill="#00685F" stroke="#00685F" stroke-width="1.6" />
+    <text x="817" y="74.27" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="15.5" text-anchor="middle" font-weight="bold">1</text>
+    <text x="962" y="74.44" fill="#00685F" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="end" font-weight="bold">Document C</text>
+  </g>
+</svg>

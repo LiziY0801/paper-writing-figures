@@ -1,0 +1,37 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="234pt" height="87pt" viewBox="0 0 468 174" role="img" aria-labelledby="title description" data-palette="pine">
+  <title id="title">Dense passage retrieval (DPR) and BM25</title>
+  <desc id="description">DPR · EMNLP 2020 Karpukhin et al. (2020), Dense Passage Retrieval for Open-Domain Question Answering. Short passage excerpts from Table 7 (https://aclanthology.org/2020.emnlp-main.550.pdf#page=13). Question and passage notes paraphrased. Independent NQ development rates from Table 5, Gold row (https://aclanthology.org/2020.emnlp-main.550.pdf#page=12).</desc>
+  <g id="heading">
+    <rect x="0" y="0" width="468" height="174" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.4" />
+  </g>
+  <g id="task">
+    <text x="5" y="19.12" fill="#192934" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="bold">Query</text>
+    <text x="463" y="18.44" fill="#465A69" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="end" font-weight="normal">Paraphrased question · Table 7</text>
+    <text x="5" y="46.12" fill="#192934" font-family="Georgia, Times New Roman, serif" font-size="18" text-anchor="start" font-weight="normal">What <tspan fill="#00685F" font-weight="bold">body of water</tspan> separates <tspan fill="#426888" font-weight="bold" text-decoration="underline">England</tspan> and <tspan fill="#426888" font-weight="bold" text-decoration="underline">Ireland</tspan>?</text>
+  </g>
+  <g id="query-branches">
+    <path d="M9 55V126Q9 132 15 132H21M9 74H21" stroke="#A8BAC8" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="9" cy="74" r="2.7" fill="#426888" stroke="none" stroke-width="1.6" />
+  </g>
+  <g id="bm25-passage">
+    <text x="28" y="79.44" fill="#192934" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="start" font-weight="bold">BM25</text>
+    <text x="83" y="79.44" fill="#465A69" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="start" font-weight="normal">lexical</text>
+    <line x1="139" y1="74" x2="150" y2="74" stroke="#465A69" stroke-width="2" stroke-dasharray="none" />
+    <polygon points="157,74 149,69.7 149,78.3" fill="#465A69" />
+    <text x="167" y="79.44" fill="#192934" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="start" font-weight="bold">British Cycling</text>
+    <path d="M331 69l9 9m0 -9l-9 9" stroke="#9D5033" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="350" y="79.27" fill="#9D5033" font-family="Arial, Helvetica, sans-serif" font-size="15.5" text-anchor="start" font-weight="normal">Answer absent</text>
+    <text x="25" y="103.44" fill="#192934" font-family="Georgia, Times New Roman, serif" font-size="16" text-anchor="start" font-weight="normal">“… the <tspan fill="#426888" font-weight="bold" text-decoration="underline">England</tspan> team … Cycling in Northern <tspan fill="#426888" font-weight="bold" text-decoration="underline">Ireland</tspan> …”</text>
+  </g>
+  <g id="dpr-passage">
+    <text x="28" y="137.44" fill="#192934" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="start" font-weight="bold">DPR</text>
+    <text x="70" y="137.44" fill="#465A69" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="start" font-weight="normal">dense</text>
+    <line x1="139" y1="132" x2="150" y2="132" stroke="#465A69" stroke-width="2" stroke-dasharray="none" />
+    <polygon points="157,132 149,127.7 149,136.3" fill="#465A69" />
+    <text x="167" y="137.44" fill="#192934" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="start" font-weight="bold">Irish Sea</text>
+    <path d="M330 132l4 4 8 -10" stroke="#00685F" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="350" y="137.27" fill="#00685F" font-family="Arial, Helvetica, sans-serif" font-size="15.5" text-anchor="start" font-weight="normal">Answer present</text>
+    <text x="25" y="161.44" fill="#192934" font-family="Georgia, Times New Roman, serif" font-size="16" text-anchor="start" font-weight="normal">“… The <tspan fill="#00685F" font-weight="bold">Irish Sea</tspan> is connected to the North Atlantic …”</text>
+  </g>
+</svg>

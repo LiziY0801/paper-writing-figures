@@ -75,6 +75,13 @@ def rate_rows(info):
     return rows
 
 
+def roles(d, key, n):
+    colors = {"neutral": (GREY, "#EEF4FA"), "positive": (PINE, MINT), "negative": (PLUM, ROSE)}
+    values = strings(d.get(key, ["neutral"]*n), n)
+    need(all(v in colors for v in values), "Choose neutral, positive or negative for each role")
+    return [colors[v] for v in values]
+
+
 def case(d):
     labels = strings(d["captions"], 3)
     letters = d.get("letters", True)
@@ -83,7 +90,11 @@ def case(d):
     need(isinstance(evidence, list) and 2 <= len(evidence) <= 4, "Use 2 to 4 evidence excerpts")
     choices = d["choices"]
     need(isinstance(choices, list) and len(choices) == 2, "Give two choices")
-    steps = strings(d["steps"], 3)
+    need(isinstance(d["steps"], list) and 1 <= len(d["steps"]) <= 4, "Use 1 to 4 steps")
+    steps = strings(d["steps"], len(d["steps"]))
+    step_colors = roles(d, "step_roles", len(steps))
+    choice_colors = roles(d, "choice_roles", len(choices))
+    evidence_colors = roles(d, "evidence_roles", len(evidence))
     endings = [key for key in ("rates", "coverage", "trace") if key in d]
     need(len(endings) == 1, "Supply exactly one of rates, coverage or trace")
     info = d[endings[0]]
@@ -124,12 +135,14 @@ def case(d):
     for i, line in enumerate(evidence):
         key, snippet = strings(line, 2)
         cy = 90+i*25
-        c.rect(left+9, cy-10, 137, 20, MINT if i == len(evidence)-1 else "#EEF4FA", r=1)
-        c.text(left+15, cy, key, 14, PINE if i == len(evidence)-1 else GREY, bold=True, width=125)
+        fg, bg = evidence_colors[i]
+        c.rect(left+9, cy-10, 137, 20, bg, r=1)
+        c.text(left+15, cy, key, 14, fg, bold=True, width=125)
         c.text(left+156, cy, snippet, 14.4, INK, width=299-left)
     for i, item in enumerate(choices):
         title, answer = strings(item, 2)
-        x, fg, bg = (251, PINE, MINT) if i else (5, PLUM, ROSE)
+        x = 251 if i else 5
+        fg, bg = choice_colors[i]
         c.group("choice-"+str(i+1))
         c.rect(x, y+13, 212, 51, bg, fg, 6)
         c.text(x+106, y+27, title, 14.5, fg, "middle", True, width=199)
@@ -140,12 +153,16 @@ def case(d):
     caption(0, y+86)
     c.group("mechanism")
     c.text(5, y+116, d["mechanism_label"], 15, INK, bold=True, width=457)
+    stride = 486 / len(steps)
     for i, step in enumerate(steps):
-        x = 5+162*i
-        c.rect(x, y+134, 134, 35, MINT if i == 2 else WHITE, PINE if i == 2 else RULE, 4)
-        c.text(x+67, y+151, step, 15, PINE if i == 2 else INK, "middle", i == 2, width=123)
-        if i < 2:
-            c.arrow(x+139, y+151, x+157)
+        x, w = 5+stride*i, stride-28
+        fg, bg = step_colors[i]
+        accent = fg != GREY
+        c.rect(x, y+134, w, 35, bg if accent else WHITE, fg if accent else RULE, 4)
+        c.text(x+w/2, y+151, step, 15, fg if accent else INK,
+               "middle", accent, width=w-11)
+        if i+1 < len(steps):
+            c.arrow(x+w+5, y+151, x+w+23)
     c.text(234, y+187, d["feedback"], 14.5, GREY, "middle", width=456)
     caption(1, y+210)
     if chart:
@@ -157,27 +174,26 @@ def case(d):
         c.text(462, foot+7, den, 14, GREY, "end", width=196)
         for i, (k, count) in enumerate(rows):
             cy = foot+34+i*23
-            last = i == len(rows)-1
             c.group(f"top-{k}")
-            c.text(57, cy, f"Top {k}", 14, PINE if last else INK, "end", last, width=56)
+            c.text(57, cy, f"Top {k}", 14, INK, "end", width=56)
             c.rect(68, cy-6.5, 294, 13, WHITE, RULE, 1)
             if count:
                 c.rect(68, cy-6.5, round(294*count/n, 6), 13,
-                       "#7DBFAF" if last else MINT, PINE, 1)
+                       "#7DBFAF", PINE, 1)
             value = f"{count}%" if rates else f"{count:,} / {n:,}"
-            c.text(462, cy, value, 14.5, PINE if last else GREY,
-                   "end", last, width=92)
+            c.text(462, cy, value, 14.5, GREY, "end", width=92)
     else:
         c.group("events")
         c.text(5, foot+7, info["label"], 14.5, INK, bold=True, width=456)
         c.line(15, foot+35, 15, foot+35+(len(rows)-1)*27, RULE, 1.35)
+        event_colors = roles(d, "event_roles", len(rows))
         for i, row in enumerate(rows):
             name, observed = strings(row, 2)
             cy = foot+35+i*27
-            last = i == len(rows)-1
+            color, _ = event_colors[i]
             c.group(f"event-{i+1}")
-            c.dot(15, cy, 4.7, PINE if last else WHITE, PINE if last else RULE)
-            c.text(34, cy, name, 14, PINE if last else GREY, bold=True, width=111)
+            c.dot(15, cy, 4.7, WHITE if color == GREY else color, color)
+            c.text(34, cy, name, 14, color, bold=True, width=111)
             c.text(152, cy, observed, 14.5, INK, width=309)
     c.group("outcome-caption")
     caption(2, bottom)

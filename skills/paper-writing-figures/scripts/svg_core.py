@@ -8,6 +8,44 @@ RUST, WARM = "#99512D", "#F7E9DF"
 WHITE = "#FFFFFF"
 
 
+def _rgb(value):
+    return tuple(int(value[j:j+2], 16) for j in (1, 3, 5))
+
+
+def luminance(color):
+    rgb = [v / 255 for v in _rgb(color)]
+    linear = [v / 12.92 if v <= .04045 else ((v + .055) / 1.055) ** 2.4 for v in rgb]
+    return sum(a * b for a, b in zip(linear, (.2126, .7152, .0722)))
+
+
+def contrast(a, b):
+    low, high = sorted([luminance(a), luminance(b)])
+    return (high + .05) / (low + .05)
+
+
+class _Ramp(str):
+    """Preserve the semantic endpoint of a shade when switching palettes."""
+
+
+def blend(color, factor):
+    need(0 <= factor <= 1, "A shade must be in [0, 1]")
+    factor = round(factor, 2)
+    shade = _Ramp("#" + "".join(f"{round(255 + (v-255) * factor):02X}" for v in _rgb(color)))
+    shade.endpoint, shade.factor = color, factor
+    return shade
+
+
+class _OnColor(str):
+    """The text color depends on the background of this cell."""
+
+
+def on_color(fill):
+    dark = INK if contrast(INK, fill) >= 4.5 else "#000000"
+    text = _OnColor(max((dark, WHITE), key=lambda v: contrast(v, fill)))
+    text.background = fill
+    return text
+
+
 def need(condition, message):
     if not condition:
         raise ValueError(message)
@@ -25,7 +63,9 @@ def strings(items, n):
 
 
 def element(parent, tag, **attributes):
-    return ET.SubElement(parent, tag, {k.replace("_", "-"): str(v) for k, v in attributes.items()})
+    # Retain str subclasses until the optional palette pass. XML contains plain hex values.
+    return ET.SubElement(parent, tag, {k.replace("_", "-"): v if isinstance(v, str) else str(v)
+                                       for k, v in attributes.items()})
 
 
 class Canvas:

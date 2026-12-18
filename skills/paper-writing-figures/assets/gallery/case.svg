@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="234pt" height="175.5pt" viewBox="0 0 468 351" role="img" aria-labelledby="title description" font-family="Arial, Helvetica, sans-serif" fill="#192934">
+  <title id="title">Dense passage retrieval (DPR) and BM25</title>
+  <desc id="description">Karpukhin et al. (2020), Dense Passage Retrieval for Open-Domain Question Answering. Short passage excerpts from Table 7 (https://aclanthology.org/2020.emnlp-main.550.pdf#page=13). Question and passage notes paraphrased. Independent NQ development rates from Table 5, Gold row (https://aclanthology.org/2020.emnlp-main.550.pdf#page=12).</desc>
+  <rect width="468" height="351" fill="white"/>
+  <g id="retrieval-query">
+<text x="5" y="19" font-size="18" fill="#192934" font-weight="700" text-anchor="start">Retrieval example</text>
+<text x="463" y="18" font-size="14" fill="#465A69" font-weight="400" text-anchor="end">Paraphrased question · Table 7</text>
+<text x="5" y="46" font-family="Georgia, 'Times New Roman', serif" font-size="18" fill="#192934">What <tspan font-weight="700" fill="#00685F">body of water</tspan> separates <tspan font-weight="700" fill="#8C365C">England</tspan> and <tspan font-weight="700" fill="#8C365C">Ireland</tspan>?</text>
+<path d="M5 58H463" fill="none" stroke="#AFC1CB" stroke-width="1"/>
+</g>
+<g id="passage-1">
+<text x="5" y="80" font-size="16" fill="#8C365C" font-weight="700" text-anchor="start">BM25</text>
+<path d="M62 74h15m-5 -4l5 4 -5 4" stroke="#465A69" stroke-width="1.5" stroke-linejoin="round" fill="none"/>
+<text x="87" y="80" font-size="17" fill="#192934" font-weight="700" text-anchor="start">British Cycling</text>
+<path transform="translate(0 80)" d="M335 -10l9 9m0 -9l-9 9" stroke="#8C365C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="354" y="80" font-size="14" fill="#8C365C" font-weight="700" text-anchor="start">Answer absent</text>
+<rect x="56" y="88" width="77" height="21" fill="#F8E9EF"/>
+<rect x="345" y="88" width="70" height="21" fill="#F8E9EF"/>
+<text x="5" y="104" font-family="Georgia, 'Times New Roman', serif" font-size="17" fill="#192934">“… the <tspan font-weight="700" fill="#8C365C">England</tspan> team … Cycling in Northern <tspan font-weight="700" fill="#8C365C">Ireland</tspan> …”</text>
+<path d="M5 116H463" fill="none" stroke="#D1DEE4" stroke-width="1"/>
+</g>
+<g id="passage-2">
+<text x="5" y="138" font-size="16" fill="#00685F" font-weight="700" text-anchor="start">DPR</text>
+<path d="M62 132h15m-5 -4l5 4 -5 4" stroke="#465A69" stroke-width="1.5" stroke-linejoin="round" fill="none"/>
+<text x="87" y="138" font-size="17" fill="#192934" font-weight="700" text-anchor="start">Irish Sea</text>
+<path transform="translate(0 138)" d="M334 -5l4 4 8 -10" stroke="#00685F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="354" y="138" font-size="14" fill="#00685F" font-weight="700" text-anchor="start">Answer present</text>
+<rect x="61" y="146" width="81" height="21" fill="#E1F2ED"/>
+<text x="5" y="162" font-family="Georgia, 'Times New Roman', serif" font-size="17" fill="#192934">“… The <tspan font-weight="700" fill="#00685F">Irish Sea</tspan> is connected to the North Atlantic …”</text>
+</g>
+<g id="nq-dpr-evaluation">
+<path d="M5 177H463" fill="none" stroke="#192934" stroke-width="1.6"/>
+<text x="5" y="201" font-size="18" fill="#192934" font-weight="700" text-anchor="start">DPR on Natural Questions</text>
+<text x="463" y="200" font-size="14" fill="#465A69" font-weight="400" text-anchor="end">Gold training · Table 5</text>
+<text x="5" y="222" font-size="14" fill="#465A69" font-weight="400" text-anchor="start">Dev set · 8,757 questions</text>
+<text x="463" y="222" font-size="14" fill="#465A69" font-weight="400" text-anchor="end">Answer in the top k passages</text>
+<g id="accuracy-scale">
+<text x="75" y="244" font-size="14" fill="#465A69" font-weight="400" text-anchor="middle">0%</text>
+<path d="M75 251V349" fill="none" stroke="#465A69" stroke-width="1"/>
+<text x="167.25" y="244" font-size="14" fill="#465A69" font-weight="400" text-anchor="middle">25%</text>
+<path d="M167.25 251V349" fill="none" stroke="#C6D5DD" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="259.5" y="244" font-size="14" fill="#465A69" font-weight="400" text-anchor="middle">50%</text>
+<path d="M259.5 251V349" fill="none" stroke="#C6D5DD" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="351.75" y="244" font-size="14" fill="#465A69" font-weight="400" text-anchor="middle">75%</text>
+<path d="M351.75 251V349" fill="none" stroke="#C6D5DD" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="444" y="244" font-size="14" fill="#465A69" font-weight="400" text-anchor="middle">100%</text>
+<path d="M444 251V349" fill="none" stroke="#C6D5DD" stroke-width="1" stroke-dasharray="3 3"/>
+</g>
+<g id="nq-top-1">
+<text x="64" y="272" font-size="15" fill="#192934" font-weight="400" text-anchor="end">Top 1</text>
+<rect x="75" y="260.5" width="165.681" height="13" fill="#00685F"/>
+<rect x="244.681" y="258" width="48" height="18" fill="#FFFFFF"/>
+<text x="247.681" y="272" font-size="15" fill="#00685F" font-weight="700" text-anchor="start">44.9%</text>
+</g>
+<g id="nq-top-5">
+<text x="64" y="296" font-size="15" fill="#192934" font-weight="400" text-anchor="end">Top 5</text>
+<rect x="75" y="284.5" width="246.492" height="13" fill="#00685F"/>
+<rect x="325.492" y="282" width="48" height="18" fill="#FFFFFF"/>
+<text x="328.492" y="296" font-size="15" fill="#00685F" font-weight="700" text-anchor="start">66.8%</text>
+</g>
+<g id="nq-top-20">
+<text x="64" y="320" font-size="15" fill="#192934" font-weight="400" text-anchor="end">Top 20</text>
+<rect x="75" y="308.5" width="288.189" height="13" fill="#00685F"/>
+<rect x="367.189" y="306" width="48" height="18" fill="#FFFFFF"/>
+<text x="370.189" y="320" font-size="15" fill="#00685F" font-weight="700" text-anchor="start">78.1%</text>
+</g>
+<g id="nq-top-100">
+<text x="64" y="344" font-size="15" fill="#192934" font-weight="400" text-anchor="end">Top 100</text>
+<rect x="75" y="332.5" width="313.650" height="13" fill="#00685F"/>
+<rect x="392.650" y="330" width="48" height="18" fill="#FFFFFF"/>
+<text x="395.650" y="344" font-size="15" fill="#00685F" font-weight="700" text-anchor="start">85.0%</text>
+</g>
+</g>
+</svg>

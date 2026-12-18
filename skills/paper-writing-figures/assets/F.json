@@ -4,18 +4,20 @@
   "demo": false,
   "title": "Chain-of-thought prompting across model sizes",
   "context": "Wei et al. · NeurIPS 2022",
+  "models": [
+    "PaLM 62B",
+    "PaLM 540B"
+  ],
+  "reviewed_model": "PaLM 62B",
+  "wire_operations": {
+    "PaLM 62B": "multiply_mixed",
+    "PaLM 540B": "convert_divide"
+  },
+  "operator": "wire",
   "population": 45,
   "subset": 20,
-  "subset_label": "Semantic errors",
-  "dot_label": "One dot per error",
-  "unit": "reviewed PaLM 62B errors",
+  "missedStep": 18,
   "cases": 6,
-  "hit_label": "Correct at 540B",
-  "other_label": "Still incorrect",
-  "example_label": "One problem solved at 540B",
-  "example": "How many 6-inch pieces can you cut from 4 feet of wire?",
-  "branches": [
-    ["PaLM 62B", "4 × 6", "24 pieces"],
-    ["PaLM 540B", "4 × 12 ÷ 6", "8 pieces"]
-  ]
+  "feet": 4,
+  "piece_inches": 6
 }

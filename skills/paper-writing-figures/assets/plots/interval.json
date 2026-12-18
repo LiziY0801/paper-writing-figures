@@ -1,0 +1,38 @@
+{
+  "style": "plot",
+  "demo": true,
+  "context": "Illustrative observations",
+  "width_pt": 234,
+  "palette": "graphite",
+  "operator": "interval",
+  "title": "Method B − method A",
+  "row_label": "Test set",
+  "unit": "Δ (pp)",
+  "interval_label": "95% interval",
+  "axis_note": "Positive values favor B. Intervals are illustrative.",
+  "rows": [
+    {
+      "label": "Overall",
+      "n": 100,
+      "estimate": 4,
+      "low": -3,
+      "high": 12
+    },
+    {
+      "label": "Short",
+      "n": 50,
+      "estimate": 10,
+      "low": 2,
+      "high": 20,
+      "subgroup": true
+    },
+    {
+      "label": "Long",
+      "n": 50,
+      "estimate": -2,
+      "low": -9,
+      "high": 8,
+      "subgroup": true
+    }
+  ]
+}

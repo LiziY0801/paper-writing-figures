@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="486pt" height="114.5pt" viewBox="0 0 972 229" role="img" aria-labelledby="title description" font-family="Arial, Helvetica, sans-serif" fill="#192934">
+  <title id="title">Reciprocal Rank Fusion (RRF)</title>
+  <desc id="description">Synthetic example. SIGIR 2009 Cormack et al. (2009), Reciprocal Rank Fusion, section 1. Invented rankings. https://doi.org/10.1145/1571941.1572114</desc>
+  <rect width="972" height="229" fill="white"/>
+  <g id="three-retrieval-lists">
+  <text x="6" y="19" font-size="18" fill="#192934" text-anchor="start" font-weight="700">Input rankings</text>
+  <text x="25" y="46" font-size="14" fill="#465A69" text-anchor="middle" font-weight="400">Rank</text>
+  <rect x="183" y="27" width="56" height="165" fill="#E6EFF5" rx="2" stroke="none" stroke-width="1.2"/>
+  <text x="92" y="46" font-size="16" fill="#465A69" text-anchor="middle" font-weight="700">L1</text>
+  <text x="92" y="76" font-size="17" fill="#192934" text-anchor="middle" font-weight="400">A</text>
+  <text x="92" y="111" font-size="17" fill="#192934" text-anchor="middle" font-weight="400">B</text>
+  <rect x="71" y="127" width="42" height="26" fill="#00685F" rx="2" stroke="none" stroke-width="1.2"/>
+  <text x="92" y="146" font-size="17" fill="#FFFFFF" text-anchor="middle" font-weight="700">C</text>
+  <text x="92" y="181" font-size="17" fill="#192934" text-anchor="middle" font-weight="400">D</text>
+  <text x="151" y="46" font-size="16" fill="#465A69" text-anchor="middle" font-weight="700">L2</text>
+  <text x="151" y="76" font-size="17" fill="#192934" text-anchor="middle" font-weight="400">B</text>
+  <rect x="130" y="92" width="42" height="26" fill="#00685F" rx="2" stroke="none" stroke-width="1.2"/>
+  <text x="151" y="111" font-size="17" fill="#FFFFFF" text-anchor="middle" font-weight="700">C</text>
+  <text x="151" y="146" font-size="17" fill="#192934" text-anchor="middle" font-weight="400">A</text>
+  <text x="151" y="181" font-size="17" fill="#192934" text-anchor="middle" font-weight="400">D</text>
+  <text x="211" y="46" font-size="16" fill="#426888" text-anchor="middle" font-weight="700">+ L3</text>
+  <rect x="190" y="57" width="42" height="26" fill="#00685F" rx="2" stroke="none" stroke-width="1.2"/>
+  <text x="211" y="76" font-size="17" fill="#FFFFFF" text-anchor="middle" font-weight="700">C</text>
+  <text x="211" y="111" font-size="17" fill="#192934" text-anchor="middle" font-weight="400">D</text>
+  <text x="211" y="146" font-size="17" fill="#192934" text-anchor="middle" font-weight="400">A</text>
+  <text x="211" y="181" font-size="17" fill="#192934" text-anchor="middle" font-weight="400">B</text>
+  <text x="25" y="75" font-size="15" fill="#465A69" text-anchor="middle" font-weight="400">1</text>
+  <text x="25" y="110" font-size="15" fill="#465A69" text-anchor="middle" font-weight="400">2</text>
+  <text x="25" y="145" font-size="15" fill="#465A69" text-anchor="middle" font-weight="400">3</text>
+  <text x="25" y="180" font-size="15" fill="#465A69" text-anchor="middle" font-weight="400">4</text>
+  <path d="M255 5L255 193" stroke="#AFC1CB" stroke-width="1.1" fill="none" stroke-linecap="butt" stroke-linejoin="round"/>
+  </g>
+  <g id="fusion-scores">
+  <text x="277" y="19" font-size="18" fill="#192934" text-anchor="start" font-weight="700">Reciprocal rank fusion</text>
+  <text x="966" y="18" font-size="14" fill="#465A69" text-anchor="end" font-weight="400">Synthetic example</text>
+  <text x="277" y="45" font-size="16" fill="#426888" text-anchor="start" font-weight="700">L1 + L2</text>
+  <text x="621.5" y="45" font-size="15" fill="#465A69" text-anchor="middle" font-weight="400">RRF × 1,000</text>
+  <text x="966" y="45" font-size="16" fill="#426888" text-anchor="end" font-weight="700">L1 + L2 + L3</text>
+  <text x="280" y="75.5" font-size="16" fill="#192934" text-anchor="start" font-weight="400">Document B</text>
+  <text x="435" y="75.5" font-size="16" fill="#465A69" text-anchor="end" font-weight="400">32.52</text>
+  <text x="280" y="110.5" font-size="16" fill="#192934" text-anchor="start" font-weight="400">Document A</text>
+  <text x="435" y="110.5" font-size="16" fill="#465A69" text-anchor="end" font-weight="400">32.27</text>
+  <rect x="274" y="127" width="169" height="26" fill="#E1F2ED" rx="2" stroke="none" stroke-width="1.2"/>
+  <text x="280" y="145.5" font-size="16" fill="#00685F" text-anchor="start" font-weight="700">Document C</text>
+  <text x="435" y="145.5" font-size="16" fill="#00685F" text-anchor="end" font-weight="700">32.00</text>
+  <text x="280" y="180.5" font-size="16" fill="#192934" text-anchor="start" font-weight="400">Document D</text>
+  <text x="435" y="180.5" font-size="16" fill="#465A69" text-anchor="end" font-weight="400">31.25</text>
+  <rect x="791" y="57" width="176" height="26" fill="#E1F2ED" rx="2" stroke="none" stroke-width="1.2"/>
+  <text x="961" y="75.5" font-size="16" fill="#00685F" text-anchor="end" font-weight="700">Document C</text>
+  <text x="798" y="75.5" font-size="16" fill="#00685F" text-anchor="start" font-weight="700">48.40</text>
+  <text x="961" y="110.5" font-size="16" fill="#192934" text-anchor="end" font-weight="400">Document B</text>
+  <text x="798" y="110.5" font-size="16" fill="#465A69" text-anchor="start" font-weight="400">48.15</text>
+  <text x="961" y="145.5" font-size="16" fill="#192934" text-anchor="end" font-weight="400">Document A</text>
+  <text x="798" y="145.5" font-size="16" fill="#465A69" text-anchor="start" font-weight="400">48.14</text>
+  <text x="961" y="180.5" font-size="16" fill="#192934" text-anchor="end" font-weight="400">Document D</text>
+  <text x="798" y="180.5" font-size="16" fill="#465A69" text-anchor="start" font-weight="400">47.38</text>
+  </g>
+  <g id="rank-changes">
+  <path d="M482 70C587 70,656 105,761 105" stroke="#9AB0C0" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="470" cy="70" r="12" stroke="#99AFBF" stroke-width="1.6" fill="#FFFFFF"/>
+  <text x="470" y="75" font-size="15" fill="#465A69" text-anchor="middle" font-weight="400">1</text>
+  <circle cx="773" cy="105" r="12" stroke="#99AFBF" stroke-width="1.6" fill="#FFFFFF"/>
+  <text x="773" y="110" font-size="15" fill="#465A69" text-anchor="middle" font-weight="400">2</text>
+  <path d="M482 105C587 105,656 140,761 140" stroke="#9AB0C0" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="470" cy="105" r="12" stroke="#99AFBF" stroke-width="1.6" fill="#FFFFFF"/>
+  <text x="470" y="110" font-size="15" fill="#465A69" text-anchor="middle" font-weight="400">2</text>
+  <circle cx="773" cy="140" r="12" stroke="#99AFBF" stroke-width="1.6" fill="#FFFFFF"/>
+  <text x="773" y="145" font-size="15" fill="#465A69" text-anchor="middle" font-weight="400">3</text>
+  <path d="M482 175C587 175,656 175,761 175" stroke="#9AB0C0" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="470" cy="175" r="12" stroke="#99AFBF" stroke-width="1.6" fill="#FFFFFF"/>
+  <text x="470" y="180" font-size="15" fill="#465A69" text-anchor="middle" font-weight="400">4</text>
+  <circle cx="773" cy="175" r="12" stroke="#99AFBF" stroke-width="1.6" fill="#FFFFFF"/>
+  <text x="773" y="180" font-size="15" fill="#465A69" text-anchor="middle" font-weight="400">4</text>
+  <path d="M482 140C587 140,656 70,761 70" stroke="#FFFFFF" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M482 140C587 140,656 70,761 70" stroke="#00685F" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="470" cy="140" r="12" stroke="#00685F" stroke-width="1.6" fill="#00685F"/>
+  <text x="470" y="145" font-size="15" fill="#FFFFFF" text-anchor="middle" font-weight="700">3</text>
+  <circle cx="773" cy="70" r="12" stroke="#00685F" stroke-width="1.6" fill="#00685F"/>
+  <text x="773" y="75" font-size="15" fill="#FFFFFF" text-anchor="middle" font-weight="700">1</text>
+  </g>
+  <g id="contributions-of-c">
+  <path d="M6 198L966 198" stroke="#AFC1CB" stroke-width="1.25" fill="none" stroke-linecap="butt" stroke-linejoin="round"/>
+  <text x="6" y="221" font-size="16" fill="#00685F" text-anchor="start" font-weight="700">Ranks of C</text>
+  <text x="236" y="221" font-size="16" fill="#192934" text-anchor="end" font-weight="700">(3, 2, 1)</text>
+  <text x="277" y="221" font-size="16" fill="#192934" text-anchor="start" font-weight="400">1,000 × (1/63 + 1/62</text>
+  <rect x="423" y="203" width="54" height="23" fill="#E1F2ED" rx="1" stroke="none" stroke-width="1.2"/>
+  <text x="450" y="221" font-size="16" fill="#00685F" text-anchor="middle" font-weight="700">+ 1/61</text>
+  <text x="480" y="221" font-size="16" fill="#192934" text-anchor="start" font-weight="700">)  ≈  48.40</text>
+  <text x="966" y="221" font-size="15" fill="#465A69" text-anchor="end" font-weight="400">Each list contributes 1 / (60 + rank).</text>
+  </g>
+</svg>

@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="486pt" height="115pt" viewBox="0 0 972 230" role="img" aria-labelledby="title description" font-family="Arial, Helvetica, sans-serif" fill="#192934">
+  <title id="title">Scaled dot-product self-attention</title>
+  <desc id="description">Synthetic example. One unmasked attention head. Rows of the projected matrices follow the same token sequence. The projected vectors are illustrative. Vaswani et al. (2017), Attention Is All You Need, section 3.2.1, Eq. 1. https://arxiv.org/pdf/1706.03762#page=4</desc>
+  <rect width="972" height="230" fill="white"/>
+  <g id="key-scores">
+  <text x="5" y="19" font-size="18" fill="#192934" text-anchor="start" font-weight="700">Query for “fly”</text>
+  <text x="5" y="43" font-size="16" fill="#426888" text-anchor="start" font-weight="700">q = [1, 1]</text>
+  <text x="116" y="43" font-size="15" fill="#465A69" text-anchor="start" font-weight="700">Scaled scores</text>
+  <path d="M5 55L225 55" stroke="#AFC1CB" stroke-width="1.25" fill="none" stroke-linecap="butt" stroke-linejoin="round"/>
+  <path d="M14 130C45 130, 46 87, 79 87" stroke="#00685F" stroke-width="17.35958330526017" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="93" y="85" font-size="16" fill="#00685F" text-anchor="start" font-weight="700">Birds</text>
+  <text x="93" y="102" font-size="14" fill="#465A69" text-anchor="start" font-weight="400">[1, 1]</text>
+  <text x="224" y="93" font-size="16" fill="#00685F" text-anchor="end" font-weight="700">1.414</text>
+  <path d="M14 130C45 130, 46 130, 79 130" stroke="#809CB4" stroke-width="2.0809496712485447" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="93" y="128" font-size="16" fill="#426888" text-anchor="start" font-weight="700">can</text>
+  <text x="93" y="145" font-size="14" fill="#465A69" text-anchor="start" font-weight="400">[−1, 0]</text>
+  <text x="224" y="136" font-size="16" fill="#426888" text-anchor="end" font-weight="400">−0.707</text>
+  <path d="M14 130C45 130, 46 173, 79 173" stroke="#426888" stroke-width="8.559467023491285" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="93" y="171" font-size="16" fill="#426888" text-anchor="start" font-weight="700">fly</text>
+  <text x="93" y="188" font-size="14" fill="#465A69" text-anchor="start" font-weight="400">[1, 0]</text>
+  <text x="224" y="179" font-size="16" fill="#426888" text-anchor="end" font-weight="400">0.707</text>
+  <circle cx="14" cy="130" r="7" stroke="#192934" stroke-width="2.3" fill="#FFFFFF"/>
+  <circle cx="14" cy="130" r="2.9" stroke="none" stroke-width="1.4" fill="#192934"/>
+  <path d="M5 202L225 202" stroke="#AFC1CB" stroke-width="1.25" fill="none" stroke-linecap="butt" stroke-linejoin="round"/>
+  <text x="5" y="222" font-size="14" fill="#465A69" text-anchor="start" font-weight="400">Key vectors</text>
+  <text x="224" y="222" font-size="15" fill="#465A69" text-anchor="end" font-weight="400">q · k / √2</text>
+  </g>
+  <g id="row-softmax">
+  <text x="261" y="19" font-size="18" fill="#192934" text-anchor="start" font-weight="700">Attention weights</text>
+  <text x="595" y="19" font-size="14" fill="#465A69" text-anchor="end" font-weight="400">Row-wise softmax</text>
+  <text x="318" y="50" font-size="15" fill="#465A69" text-anchor="end" font-weight="700">Query</text>
+  <text x="375" y="50" font-size="16" fill="#192934" text-anchor="middle" font-weight="700">Birds</text>
+  <text x="318" y="93" font-size="16" fill="#465A69" text-anchor="end" font-weight="400">Birds</text>
+  <rect x="332" y="67" width="86" height="40" fill="#c6d5de" rx="0" stroke="none" stroke-width="1.2"/>
+  <text x="375" y="93" font-size="18" fill="#192934" text-anchor="middle" font-weight="400">0.284</text>
+  <rect x="421" y="67" width="86" height="40" fill="#92afc0" rx="0" stroke="none" stroke-width="1.2"/>
+  <text x="464" y="93" font-size="18" fill="#192934" text-anchor="middle" font-weight="400">0.576</text>
+  <rect x="510" y="67" width="86" height="40" fill="#dfe8ed" rx="0" stroke="none" stroke-width="1.2"/>
+  <text x="553" y="93" font-size="18" fill="#192934" text-anchor="middle" font-weight="400">0.140</text>
+  <text x="464" y="50" font-size="16" fill="#192934" text-anchor="middle" font-weight="700">can</text>
+  <text x="318" y="136" font-size="16" fill="#465A69" text-anchor="end" font-weight="400">can</text>
+  <rect x="332" y="110" width="86" height="40" fill="#c6d5de" rx="0" stroke="none" stroke-width="1.2"/>
+  <text x="375" y="136" font-size="18" fill="#192934" text-anchor="middle" font-weight="400">0.284</text>
+  <rect x="421" y="110" width="86" height="40" fill="#dfe8ed" rx="0" stroke="none" stroke-width="1.2"/>
+  <text x="464" y="136" font-size="18" fill="#192934" text-anchor="middle" font-weight="400">0.140</text>
+  <rect x="510" y="110" width="86" height="40" fill="#92afc0" rx="0" stroke="none" stroke-width="1.2"/>
+  <text x="553" y="136" font-size="18" fill="#192934" text-anchor="middle" font-weight="400">0.576</text>
+  <text x="553" y="50" font-size="16" fill="#192934" text-anchor="middle" font-weight="700">fly</text>
+  <rect x="258" y="151" width="342" height="44" fill="#E1F2ED" rx="1" stroke="none" stroke-width="1.2"/>
+  <text x="318" y="179" font-size="16" fill="#00685F" text-anchor="end" font-weight="700">fly</text>
+  <rect x="332" y="153" width="86" height="40" fill="#00685f" rx="0" stroke="none" stroke-width="1.2"/>
+  <text x="375" y="179" font-size="18" fill="#FFFFFF" text-anchor="middle" font-weight="700">0.620</text>
+  <rect x="421" y="153" width="86" height="40" fill="#d6e8e6" rx="0" stroke="none" stroke-width="1.2"/>
+  <text x="464" y="179" font-size="18" fill="#192934" text-anchor="middle" font-weight="700">0.074</text>
+  <rect x="510" y="153" width="86" height="40" fill="#7bb2ad" rx="0" stroke="none" stroke-width="1.2"/>
+  <text x="553" y="179" font-size="18" fill="#192934" text-anchor="middle" font-weight="700">0.306</text>
+  <rect x="256" y="151" width="345" height="44" fill="none" rx="1" stroke="#00685F" stroke-width="2.2"/>
+  <path d="M228 68H235V191H228" stroke="#465A69" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M235 173L248 173" stroke="#00685F" stroke-width="1.9" fill="none" stroke-linecap="butt" stroke-linejoin="round"/>
+  <path d="M253 173 L247 176.6 L247 169.4Z" stroke="none" stroke-width="0" fill="#00685F" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="264" y="222" font-size="16" fill="#465A69" text-anchor="start" font-weight="400">A = softmax(QKᵀ / √2)</text>
+  <text x="596" y="222" font-size="14" fill="#465A69" text-anchor="end" font-weight="400">Keys by column</text>
+  </g>
+  <g id="value-projection">
+  <text x="630" y="19" font-size="18" fill="#192934" text-anchor="start" font-weight="700">Weighted sum</text>
+  <text x="966" y="18" font-size="14" fill="#465A69" text-anchor="end" font-weight="400">Synthetic example</text>
+  <text x="630" y="48" font-size="15" fill="#465A69" text-anchor="start" font-weight="700">Values</text>
+  <text x="966" y="48" font-size="15" fill="#465A69" text-anchor="end" font-weight="700">Vector addition</text>
+  <path d="M737 65L737 184" stroke="#AFC1CB" stroke-width="1.25" fill="none" stroke-linecap="butt" stroke-linejoin="round"/>
+  <path d="M729 173L965 173" stroke="#AFC1CB" stroke-width="1.25" fill="none" stroke-linecap="butt" stroke-linejoin="round"/>
+  <path d="M737 87.117L946.204 87.117" stroke="#AFC1CB" stroke-width="1.2" fill="none" stroke-linecap="butt" stroke-linejoin="round" stroke-dasharray="4 4"/>
+  <path d="M946.204 87.117L946.204 173" stroke="#AFC1CB" stroke-width="1.2" fill="none" stroke-linecap="butt" stroke-linejoin="round" stroke-dasharray="4 4"/>
+  <text x="743" y="80.117" font-size="14" fill="#465A69" text-anchor="start" font-weight="400">0.380</text>
+  <text x="946.204" y="194" font-size="14" fill="#465A69" text-anchor="middle" font-weight="400">0.926</text>
+  <path d="M629 80L645 80" stroke="#00685F" stroke-width="4.6" fill="none" stroke-linecap="butt" stroke-linejoin="round"/>
+  <text x="652" y="85" font-size="16" fill="#00685F" text-anchor="start" font-weight="700">Birds</text>
+  <text x="652" y="102" font-size="14" fill="#465A69" text-anchor="start" font-weight="400">[1, 0]</text>
+  <path d="M737 173L870.117 173" stroke="#00685F" stroke-width="4.5" fill="none" stroke-linecap="butt" stroke-linejoin="round"/>
+  <path d="M877.117 173 L869.117 178.4 L869.117 167.6Z" stroke="none" stroke-width="0" fill="#00685F" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M629 123L645 123" stroke="#809CB4" stroke-width="4.6" fill="none" stroke-linecap="butt" stroke-linejoin="round"/>
+  <text x="652" y="128" font-size="16" fill="#465A69" text-anchor="start" font-weight="700">can</text>
+  <text x="652" y="145" font-size="14" fill="#465A69" text-anchor="start" font-weight="400">[0, 1]</text>
+  <path d="M877.117 173L877.117 161.204" stroke="#809CB4" stroke-width="4.5" fill="none" stroke-linecap="butt" stroke-linejoin="round"/>
+  <path d="M877.117 156.204 L882.117 162.204 L872.117 162.204Z" stroke="none" stroke-width="0" fill="#809CB4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M629 166L645 166" stroke="#426888" stroke-width="4.6" fill="none" stroke-linecap="butt" stroke-linejoin="round"/>
+  <text x="652" y="171" font-size="16" fill="#465A69" text-anchor="start" font-weight="700">fly</text>
+  <text x="652" y="188" font-size="14" fill="#465A69" text-anchor="start" font-weight="400">[1, 1]</text>
+  <path d="M877.117 156.204L941.254 92.066" stroke="#426888" stroke-width="4.5" fill="none" stroke-linecap="butt" stroke-linejoin="round"/>
+  <path d="M946.204 87.117 L944.365 96.592 L936.729 88.955Z" stroke="none" stroke-width="0" fill="#426888" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M737 173L937.878 90.535" stroke="#192934" stroke-width="2.2" fill="none" stroke-linecap="butt" stroke-linejoin="round"/>
+  <path d="M946.204 87.117 L939.042 96.002 L934.864 85.826Z" stroke="none" stroke-width="0" fill="#192934" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="737" cy="173" r="3.9" stroke="none" stroke-width="1.4" fill="#192934"/>
+  <circle cx="946.204" cy="87.117" r="3.4" stroke="#192934" stroke-width="1.75" fill="#FFFFFF"/>
+  <path d="M621 68H615V192H621" stroke="#465A69" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M602 173L609.5 173" stroke="#00685F" stroke-width="1.9" fill="none" stroke-linecap="butt" stroke-linejoin="round"/>
+  <path d="M614 173 L608.5 176.5 L608.5 169.5Z" stroke="none" stroke-width="0" fill="#00685F" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M630 202L966 202" stroke="#AFC1CB" stroke-width="1.25" fill="none" stroke-linecap="butt" stroke-linejoin="round"/>
+  <text x="631" y="222" font-size="16" fill="#192934" text-anchor="start" font-weight="700">Output for fly</text>
+  <text x="966" y="222" font-size="18" fill="#00685F" text-anchor="end" font-weight="700">[0.926, 0.380]</text>
+  </g>
+</svg>

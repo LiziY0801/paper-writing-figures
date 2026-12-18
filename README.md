@@ -18,21 +18,29 @@ $paper-writing 只改这一段，先给我看。按完整英文、自然中文�
 
 **用同一份证据写论文、画图、检查结论。** 一个用于机器学习与自然语言处理论文的 Codex skill，支持中文讨论、英文正文和逐段中文对照。
 
-[English guide](README.en.md) · [15 条可复制提示词](skills/paper-writing-figures/references/prompts.md) · [94 篇读图笔记](skills/paper-writing-figures/references/atlas.csv) · [可编辑插图](examples)
+[English guide](README.en.md) · [16 条可复制提示词](skills/paper-writing-figures/references/prompts.md) · [94 篇读图笔记](skills/paper-writing-figures/references/atlas.csv) · [构图与复审](skills/paper-writing-figures/references/figure-review.md) · [参数化示例](examples)
 
-下面六张 SVG 根据五篇已发表论文重新绘制。DPR 和 CoT 展示论文中的实例或数据，CLIP 展示推理流程，排名融合和自注意力用自构输入演算。每张图都附有[论文出处、图表位置和数据说明](skills/paper-writing-figures/references/methods.md)。
+下面六张 SVG 根据五篇已发表论文重新绘制。DPR 和 CoT 展示论文中的实例或数据，CLIP、排名融合和自注意力三图用自构输入演算，均在图内标注。每张图都附有[论文出处、图表位置和数据说明](skills/paper-writing-figures/references/methods.md)。
+
+下方展示由同一套脚本生成的[六张正文图](examples)。安装包包含[可编辑的同版 SVG](skills/paper-writing-figures/assets/paper)，换数据时用 JSON 重新生成。[绘图引擎](skills/paper-writing-figures/references/engine.md)另提供五种配色、三种统计图、矢量 PDF 和灰度校样。
+
+要先判断插图哪里显空、哪些编码可能引起误读，可以这样提要求。
+
+~~~text
+$paper-writing-figures 按实际栏宽复审这张图。先不改文件，指出最容易误读的地方、需要保留的留白，以及最小的改法。
+~~~
 
 ## 单栏案例图
 
-左图用 [DPR 的检索案例](https://aclanthology.org/2020.emnlp-main.550.pdf#page=13)对比两种检索器返回的段落，底部单列 Natural Questions 开发集的[检索准确率](https://aclanthology.org/2020.emnlp-main.550.pdf#page=12)。右图沿着 [CoT 论文中的购物账单](https://proceedings.neurips.cc/paper_files/paper/2022/file/9d5609613524ecf4f15af0f7b31abca4-Supplemental-Conference.pdf#page=3)逐步核对两份答案，读者能看到两者相差的 4 美元是哪一笔费用。
+左图用 [DPR 的检索案例](https://aclanthology.org/2020.emnlp-main.550.pdf#page=13)对比两种检索器返回的段落，下划线标明重复地名。核数版另列 Natural Questions 开发集的[检索准确率](https://aclanthology.org/2020.emnlp-main.550.pdf#page=12)。右图沿着 [CoT 论文中的购物账单](https://proceedings.neurips.cc/paper_files/paper/2022/file/9d5609613524ecf4f15af0f7b31abca4-Supplemental-Conference.pdf#page=3)从同一小计分叉，虚线与计入 4 美元小费的操作对齐。
 
-| [DPR · 案例与总体统计](skills/paper-writing-figures/assets/case.json) | [CoT · 逐步核对一笔订单](skills/paper-writing-figures/assets/case-trace.json) |
+| [DPR · 地名匹配与答案命中](skills/paper-writing-figures/assets/case.json) | [CoT · 逐步核对一笔订单](skills/paper-writing-figures/assets/case-trace.json) |
 | --- | --- |
-| ![BM25 和 DPR 检索到的段落及开发集检索准确率](examples/case.svg) | ![两种规模的 PaLM 如何处理同一笔订单的小费](examples/case-trace.svg) |
+| ![BM25 和 DPR 检索到的段落与答案短语](examples/case.svg) | ![两种规模的 PaLM 如何处理同一笔订单的小费](examples/case-trace.svg) |
 
 ## 紧凑横版 I · 自注意力
 
-上方沿 [Transformer 的缩放点积注意力公式](https://arxiv.org/pdf/1706.03762#page=4)走完一次计算。下方选定 *fly*，左侧把点积换成权重，右侧沿用相同的词序展示每个值向量的贡献。输入向量为教学构造。
+从查询词 *fly* 出发，左侧是 softmax 前的分数。中间框出矩阵的同一行，右侧将加权向量首尾相接，黑色箭头指向输出。左侧的等宽线表示查询与键的对应关系，矩阵色深表示归一化后的权重。输入为教学构造，按[缩放点积注意力公式](https://arxiv.org/pdf/1706.03762#page=4)计算。
 
 ![以 fly 为查询的自注意力计算和加权求和](examples/I-compact.svg)
 
@@ -46,19 +54,19 @@ $paper-writing 只改这一段，先给我看。按完整英文、自然中文�
 
 **中文**　Wei 等人复核了 PaLM 62B 答错的 45 道题，其中 20 道属于语义理解错误。PaLM 540B 答对了这 20 道中的 6 道。
 
-每个点代表一道题。右侧取其中一例，展示单位换算怎样改变答案。分母限定为这 20 道题。[原文补充材料图 9–10](https://proceedings.neurips.cc/paper_files/paper/2022/file/9d5609613524ecf4f15af0f7b31abca4-Supplemental-Conference.pdf#page=2) · [F 输入](skills/paper-writing-figures/assets/F.json)
+每个点代表一道语义错误题。左侧用括号展开 20 道题，圆点按 540B 的作答结果分组。右侧展示一道涉及单位换算的题。[原文补充材料图 9–10](https://proceedings.neurips.cc/paper_files/paper/2022/file/9d5609613524ecf4f15af0f7b31abca4-Supplemental-Conference.pdf#page=2) · [F 输入](skills/paper-writing-figures/assets/F.json)
 
 ## H · 多融合一份排名，哪份文档升到了第一？
 
 ![用三份自构排名演算 RRF，文档 C 从第三升至第一](examples/H.svg)
 
-沿绿色曲线看文档 C。脚本按 [Reciprocal Rank Fusion](https://doi.org/10.1145/1571941.1572114) 计算两份和三份排名的融合结果，分数放大 1,000 倍显示。多加一份排名会让每份文档都多一项得分，跨列应看名次变化。[H 输入](skills/paper-writing-figures/assets/H.json)
+沿绿色曲线看文档 C。示例按 [Reciprocal Rank Fusion](https://doi.org/10.1145/1571941.1572114) 计算两份和三份排名的融合结果，核数版另将分数放大 1,000 倍显示。多加一份排名会让每份文档都多一项得分，跨列应看名次变化。[H 输入](skills/paper-writing-figures/assets/H.json)
 
 ## I · CLIP 如何从图像和类别名称得到预测？
 
-![CLIP 零样本图像分类及类别提示、余弦相似度两处细节](examples/I.svg)
+![帆船图和三条提示分别编码，再按余弦相似度选出类别](examples/I.svg)
 
-沿两条分支看图像和类别文本如何变成向量，再看模型如何按余弦相似度选出类别。下方展开类别提示与向量比较。[CLIP 原文图 1](https://proceedings.mlr.press/v139/radford21a/radford21a.pdf#page=2) · [I 输入](skills/paper-writing-figures/assets/I.json)
+原创帆船插图与三条类别提示分别进入两个编码器。沿着同一行读到向量和相似度，找到最高分的类别。短条在零线上下表示自构向量的正负分量，Top match 标出预测，脚本在计算余弦相似度时归一化。[CLIP 原文图 1](https://proceedings.mlr.press/v139/radford21a/radford21a.pdf#page=2) · [I 输入](skills/paper-writing-figures/assets/I.json)
 
 ## 安装
 
@@ -91,7 +99,7 @@ $paper-writing-figures 用我的检索记录画一张 H 图，按文档 ID 配�
 
 ## 无需安装即可运行的脚本
 
-下载或克隆本仓库后，在仓库根目录执行。脚本使用 Python 3.9+ 标准库，不需要 API 密钥。查图、计算统计量与生成 SVG 均可离线运行，打开论文原文需要联网。
+在仓库根目录执行。查图、配对统计和六张示例 SVG 使用 Python 3.9+ 标准库。统计图另需 Matplotlib 3.6+，可选的 PDF 和灰度校样使用 Node.js、Playwright 和本地 Chromium。可用 `--proof --final-width-pt 218.27` 按 77 mm 单栏试排。PyMuPDF 可进一步核对输出 PDF。详见[环境与检查范围](skills/paper-writing-figures/references/engine.md)。
 
 ```bash
 python skills/paper-writing-figures/scripts/find_figures.py --style H --venue ICML ranking
@@ -103,6 +111,13 @@ python skills/paper-writing-figures/scripts/draw.py skills/paper-writing-figures
 python skills/paper-writing-figures/scripts/draw.py skills/paper-writing-figures/assets/I.json out/I.svg
 python skills/paper-writing-figures/scripts/paired_outcomes.py skills/paper-writing-figures/assets/paired-demo.csv
 python -m unittest discover -s tests
+```
+
+需要核对区间、分母或印刷效果时，复制[统计图输入](skills/paper-writing-figures/assets/plots)，配置可选依赖后执行。
+
+```bash
+python skills/paper-writing-figures/scripts/draw.py skills/paper-writing-figures/assets/plots/interval.json out/interval.svg --palette graphite --proof
+python skills/paper-writing-figures/scripts/draw.py skills/paper-writing-figures/assets/plots/rate-pair.json out/breakdown.svg --proof
 ```
 
 六张 SVG 中的文字和图形可继续编辑。渲染器适合示例中的布局，真实计算若有不同的分支、平局或候选增删，请按指南调整结构。配对统计脚本另用一组 12 条查询、两个种子的虚构数据演示分层抽样，与上方六张图相互独立。

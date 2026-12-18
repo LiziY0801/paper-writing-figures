@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="234pt" height="146pt" viewBox="0 0 468 292" role="img" aria-labelledby="title description" font-family="Arial, Helvetica, sans-serif" fill="#192934">
+  <title id="title">Chain-of-thought prompting and a missed tip</title>
+  <desc id="description">CoT · NeurIPS 2022 Wei et al. (2022), Chain-of-Thought Prompting Elicits Reasoning in Large Language Models, supplementary Fig. 10, example 3. https://proceedings.neurips.cc/paper_files/paper/2022/file/9d5609613524ecf4f15af0f7b31abca4-Supplemental-Conference.pdf#page=3</desc>
+  <rect width="468" height="292" fill="white"/>
+  <g id="shared-grocery-order">
+  <text x="5" y="19" font-size="18" fill="#192934" text-anchor="start" font-weight="700">Grocery order</text>
+  <text x="463" y="18" font-size="14" fill="#465A69" text-anchor="end" font-weight="400">Reconstructed totals</text>
+  <text x="5" y="46" font-size="18" fill="#192934" text-anchor="start" font-weight="400" font-family="Georgia, Times New Roman, serif">How much did the order cost, including the tip?</text>
+  <path d="M5 58L463 58" stroke="#AFC1CB" stroke-width="1.25" fill="none" stroke-linecap="butt" stroke-linejoin="round"/>
+  <text x="6" y="80" font-size="16" fill="#426888" text-anchor="start" font-weight="700">Receipt</text>
+  <text x="283" y="80" font-size="16" fill="#192934" text-anchor="middle" font-weight="700">PaLM 62B</text>
+  <text x="406" y="80" font-size="16" fill="#192934" text-anchor="middle" font-weight="700">PaLM 540B</text>
+  <rect x="5" y="88" width="209" height="161" fill="#F1F5F7" rx="0" stroke="none" stroke-width="1.2"/>
+  <path d="M5 249l5.5 5l5.5 -5l5.5 5l5.5 -5l5.5 5l5.5 -5l5.5 5l5.5 -5l5.5 5l5.5 -5l5.5 5l5.5 -5l5.5 5l5.5 -5l5.5 5l5.5 -5l5.5 5l5.5 -5l5.5 5l5.5 -5l5.5 5l5.5 -5l5.5 5l5.5 -5l5.5 5l5.5 -5l5.5 5l5.5 -5l5.5 5l5.5 -5l5.5 5l5.5 -5l5.5 5l5.5 -5l5.5 5l5.5 -5l5.5 5l5.5 -5Z" stroke="none" stroke-width="0" fill="#F1F5F7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M5 88L214 88" stroke="#426888" stroke-width="2" fill="none" stroke-linecap="butt" stroke-linejoin="round"/>
+  <text x="13" y="117" font-size="16" fill="#192934" text-anchor="start" font-weight="400">Groceries</text>
+  <text x="204" y="117" font-size="17" fill="#192934" text-anchor="end" font-weight="700">$40</text>
+  <path d="M13 131L206 131" stroke="#AFC1CB" stroke-width="1" fill="none" stroke-linecap="butt" stroke-linejoin="round" stroke-dasharray="3 3"/>
+  <text x="13" y="156" font-size="16" fill="#192934" text-anchor="start" font-weight="400">Service fee (25%)</text>
+  <text x="204" y="156" font-size="17" fill="#192934" text-anchor="end" font-weight="700">$10</text>
+  <path d="M13 170L206 170" stroke="#AFC1CB" stroke-width="1" fill="none" stroke-linecap="butt" stroke-linejoin="round" stroke-dasharray="3 3"/>
+  <text x="13" y="195" font-size="16" fill="#192934" text-anchor="start" font-weight="400">Delivery</text>
+  <text x="204" y="195" font-size="17" fill="#192934" text-anchor="end" font-weight="700">$3</text>
+  <rect x="5" y="209" width="209" height="36" fill="#E1F2ED" rx="0" stroke="none" stroke-width="1.2"/>
+  <text x="13" y="234" font-size="16" fill="#00685F" text-anchor="start" font-weight="700">Driver tip</text>
+  <text x="204" y="234" font-size="17" fill="#00685F" text-anchor="end" font-weight="700">$4</text>
+  </g>
+  <g id="reconstructed-running-totals">
+  <text x="283" y="117" font-size="17" fill="#192934" text-anchor="middle" font-weight="400">$40</text>
+  <path d="M283 121L283 132.5" stroke="#7894A8" stroke-width="1.5" fill="none" stroke-linecap="butt" stroke-linejoin="round"/>
+  <path d="M283 137 L279.3 131.5 L286.7 131.5Z" stroke="none" stroke-width="0" fill="#7894A8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="283" y="156" font-size="17" fill="#192934" text-anchor="middle" font-weight="400">$50</text>
+  <path d="M283 160L283 171.5" stroke="#7894A8" stroke-width="1.5" fill="none" stroke-linecap="butt" stroke-linejoin="round"/>
+  <path d="M283 176 L279.3 170.5 L286.7 170.5Z" stroke="none" stroke-width="0" fill="#7894A8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="283" y="195" font-size="17" fill="#192934" text-anchor="middle" font-weight="400">$53</text>
+  <path d="M283 199L283 203.5" stroke="#8C365C" stroke-width="1.5" fill="none" stroke-linecap="butt" stroke-linejoin="round"/>
+  <path d="M283 208 L279.3 202.5 L286.7 202.5Z" stroke="none" stroke-width="0" fill="#8C365C" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="231" y="210" width="104" height="35" fill="#F8E9EF" rx="1" stroke="none" stroke-width="1.2"/>
+  <path d="M248 222L318 222" stroke="#8C365C" stroke-width="1.75" fill="none" stroke-linecap="butt" stroke-linejoin="round" stroke-dasharray="5 4"/>
+  <text x="283" y="239" font-size="14" fill="#8C365C" text-anchor="middle" font-weight="700">Tip omitted</text>
+  <path d="M283 246L283 257.5" stroke="#8C365C" stroke-width="1.5" fill="none" stroke-linecap="butt" stroke-linejoin="round"/>
+  <path d="M283 262 L279.3 256.5 L286.7 256.5Z" stroke="none" stroke-width="0" fill="#8C365C" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="275" y="284" font-size="21" fill="#8C365C" text-anchor="middle" font-weight="700">$53</text>
+  <path d="M301.5 270.5l11 11M301.5 281.5l11 -11" stroke="#8C365C" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="406" y="117" font-size="17" fill="#192934" text-anchor="middle" font-weight="400">$40</text>
+  <path d="M406 121L406 132.5" stroke="#7894A8" stroke-width="1.5" fill="none" stroke-linecap="butt" stroke-linejoin="round"/>
+  <path d="M406 137 L402.3 131.5 L409.7 131.5Z" stroke="none" stroke-width="0" fill="#7894A8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="406" y="156" font-size="17" fill="#192934" text-anchor="middle" font-weight="400">$50</text>
+  <path d="M406 160L406 171.5" stroke="#7894A8" stroke-width="1.5" fill="none" stroke-linecap="butt" stroke-linejoin="round"/>
+  <path d="M406 176 L402.3 170.5 L409.7 170.5Z" stroke="none" stroke-width="0" fill="#7894A8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="406" y="195" font-size="17" fill="#192934" text-anchor="middle" font-weight="400">$53</text>
+  <path d="M406 199L406 203.5" stroke="#00685F" stroke-width="1.5" fill="none" stroke-linecap="butt" stroke-linejoin="round"/>
+  <path d="M406 208 L402.3 202.5 L409.7 202.5Z" stroke="none" stroke-width="0" fill="#00685F" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="354" y="210" width="104" height="35" fill="#E1F2ED" rx="1" stroke="none" stroke-width="1.2"/>
+  <text x="406" y="234" font-size="18" fill="#00685F" text-anchor="middle" font-weight="700">+ $4</text>
+  <path d="M406 246L406 257.5" stroke="#00685F" stroke-width="1.5" fill="none" stroke-linecap="butt" stroke-linejoin="round"/>
+  <path d="M406 262 L402.3 256.5 L409.7 256.5Z" stroke="none" stroke-width="0" fill="#00685F" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="398" y="284" font-size="21" fill="#00685F" text-anchor="middle" font-weight="700">$57</text>
+  <path d="M424.5 276l3.905 3.8499999999999996l7.48 -8.525" stroke="#00685F" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M345 67L345 247" stroke="#D5E0E6" stroke-width="1" fill="none" stroke-linecap="butt" stroke-linejoin="round"/>
+  <text x="6" y="283" font-size="17" fill="#192934" text-anchor="start" font-weight="700">Order total</text>
+  </g>
+</svg>

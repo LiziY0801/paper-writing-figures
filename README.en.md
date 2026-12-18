@@ -16,7 +16,7 @@ $paper-writing Revise this paragraph in English and Chinese. Compare it with the
 
 ## Combined writing and figure skill
 
-[中文说明](README.md) · [Skill entry point](skills/paper-writing-figures/SKILL.md) · [Figure atlas](skills/paper-writing-figures/references/atlas.csv)
+[中文说明](README.md) · [Skill entry point](skills/paper-writing-figures/SKILL.md) · [Figure atlas](skills/paper-writing-figures/references/atlas.csv) · [Figure review](skills/paper-writing-figures/references/figure-review.md) · [16 prompts](skills/paper-writing-figures/references/prompts.md)
 
 A Codex skill for writing ML and NLP papers from evidence. Discuss a paper in Chinese, draft in English and compare the two versions paragraph by paragraph, or ask for English only. The detailed editorial guides and prompts are in Chinese. The scripts accept English labels and the atlas supports English search terms.
 
@@ -38,19 +38,21 @@ a Chinese counterpart and a short note on what the comparison cannot establish.
 
 ## Six editable figures from five published methods
 
-These original diagrams use published examples, a conceptual workflow and two worked calculations. The [source notes](skills/paper-writing-figures/references/methods.md) link each diagram to a specific table, figure or equation. Each SVG also carries its source in the description.
+Three drawings illustrate published examples. The other three use synthetic inputs to demonstrate the methods. The [source notes](skills/paper-writing-figures/references/methods.md) link each diagram to a specific table, figure or equation. Each SVG also carries its source in the description.
+
+Copy a file from the [editable gallery](skills/paper-writing-figures/assets/paper) to reuse the exact composition shown below. The Python scripts regenerate [the same six figures](examples) from JSON. For a critique without edits, ask for a column-width reading check, possible misinterpretations and the smallest useful changes.
 
 ### Single-column cases
 
-The [DPR example](https://aclanthology.org/2020.emnlp-main.550.pdf#page=13) compares two retrieved passages. The bars below it report a separate [Natural Questions development result](https://aclanthology.org/2020.emnlp-main.550.pdf#page=12). The [chain-of-thought example](https://proceedings.neurips.cc/paper_files/paper/2022/file/9d5609613524ecf4f15af0f7b31abca4-Supplemental-Conference.pdf#page=3) follows one grocery order to identify the missing tip.
+The [DPR example](https://aclanthology.org/2020.emnlp-main.550.pdf#page=13) compares two retrieved passages. Underlines mark matching words. An optional audit view includes a separate [Natural Questions development result](https://aclanthology.org/2020.emnlp-main.550.pdf#page=12). The [chain-of-thought example](https://proceedings.neurips.cc/paper_files/paper/2022/file/9d5609613524ecf4f15af0f7b31abca4-Supplemental-Conference.pdf#page=3) branches from a shared subtotal to show where the tip was missed.
 
-| [DPR · Retrieval and aggregate accuracy](skills/paper-writing-figures/assets/case.json) | [CoT · One order, two totals](skills/paper-writing-figures/assets/case-trace.json) |
+| [DPR · Word overlap and answer presence](skills/paper-writing-figures/assets/case.json) | [CoT · One order, two totals](skills/paper-writing-figures/assets/case-trace.json) |
 | --- | --- |
-| ![Passage titles and top-k retrieval accuracy](examples/case.svg) | ![A four-dollar difference between two PaLM answers](examples/case-trace.svg) |
+| ![Retrieved titles and answer spans](examples/case.svg) | ![A four-dollar difference between two PaLM answers](examples/case-trace.svg) |
 
 ### Compact I · Self-attention
 
-Follow the [scaled dot-product attention equation](https://arxiv.org/pdf/1706.03762#page=4) across the top. For the query *fly*, the lower half shows how each weight contributes to the output. The projected vectors are synthetic.
+For the query *fly*, the scores on the left precede softmax. The matrix uses a single scale for the resulting [attention weights](https://arxiv.org/pdf/1706.03762#page=4). Follow the outlined row across the matrix, then add the three weighted value vectors head to tail. The projected vectors are synthetic.
 
 ![One unmasked self-attention head with a numerical example](examples/I-compact.svg)
 
@@ -58,7 +60,7 @@ Follow the [scaled dot-product attention equation](https://arxiv.org/pdf/1706.03
 
 ### F · Which questions did the larger model answer correctly?
 
-Of 45 PaLM 62B errors reviewed by [Wei et al.](https://proceedings.neurips.cc/paper_files/paper/2022/file/9d5609613524ecf4f15af0f7b31abca4-Supplemental-Conference.pdf#page=2), 20 were semantic errors. PaLM 540B answered six of those 20 questions correctly. One example illustrates the unit conversion. [Edit the F input](skills/paper-writing-figures/assets/F.json).
+Of 45 PaLM 62B errors reviewed by [Wei et al.](https://proceedings.neurips.cc/paper_files/paper/2022/file/9d5609613524ecf4f15af0f7b31abca4-Supplemental-Conference.pdf#page=2), 20 were semantic errors. PaLM 540B answered six of those 20 questions correctly. A bracket identifies the subgroup. Dots show counts grouped by outcome. The wire example shows how converting units changes the answer. [Edit the F input](skills/paper-writing-figures/assets/F.json).
 
 ![Twenty semantic errors and one wire-cutting problem](examples/F.svg)
 
@@ -70,13 +72,15 @@ The [Reciprocal Rank Fusion](https://doi.org/10.1145/1571941.1572114) example us
 
 ### I · How does CLIP predict an image class?
 
-The [CLIP workflow](https://proceedings.mlr.press/v139/radford21a/radford21a.pdf#page=2) follows image and text features into the cosine similarity calculation. Two insets show how class names become prompts and how the model compares vectors. [Edit the I input](skills/paper-writing-figures/assets/I.json).
+The [CLIP workflow](https://proceedings.mlr.press/v139/radford21a/radford21a.pdf#page=2) follows image and text features into the cosine similarity calculation. A sailboat illustration and three text prompts take separate paths. Signed bars show the synthetic features before normalization. Top match identifies the prediction. The renderer normalizes them to compute cosine similarity. [Edit the I input](skills/paper-writing-figures/assets/I.json).
 
 ![Zero-shot image classification with CLIP](examples/I.svg)
 
+Use `--proof --final-width-pt 218.27` to check a 77 mm column. Optional PyMuPDF checks the printed PDF separately.
+
 ## Local tools
 
-From the repository root, use Python 3.9 or later. The scripts use only the standard library.
+From the repository root, use Python 3.9 or later. Search, paired statistics and the six diagrams below use only the standard library. The [current attention layout](examples/I-compact.svg) uses equal-width links for inputs and a shared weight scale for the matrix.
 
 ```bash
 python skills/paper-writing-figures/scripts/find_figures.py --style H --venue ICML ranking
@@ -90,7 +94,14 @@ python skills/paper-writing-figures/scripts/paired_outcomes.py skills/paper-writ
 python -m unittest discover -s tests
 ```
 
-Edit a copy of [F](skills/paper-writing-figures/assets/F.json), [H](skills/paper-writing-figures/assets/H.json) or [I](skills/paper-writing-figures/assets/I.json) and pass it to the renderer. Keep `demo` true for illustrative data. H expects the same items in both lists, higher scores first and no ties. I assumes a split and merge. Change the layout if these assumptions do not hold. SVGs retain live text and named groups. In a case, set `letters` or `icons` to false to hide panel letters or speaker icons. Supply exactly one of `rates` (reported percentages), `coverage` (counts) or `trace` (steps). The compact attention example requires three tokens and three 3 × 2 matrices. The renderer also accepts the earlier two-lookup format and direct H scores. Update `source` when adapting any example.
+The optional [statistical plots](skills/paper-writing-figures/assets/plots) require Matplotlib 3.6+. Use `--palette` to choose pine, graphite, navy, plum or violet. With Node.js 18+, Playwright and Chromium, `--proof` also writes a vector PDF, color and grayscale PNGs and a layout report. Inspect the final print size and verify source data independently. See the [engine guide](skills/paper-writing-figures/references/engine.md) for dependencies, schema changes and limitations.
+
+```bash
+python skills/paper-writing-figures/scripts/draw.py skills/paper-writing-figures/assets/plots/interval.json out/interval.svg --palette graphite --proof
+python skills/paper-writing-figures/scripts/draw.py skills/paper-writing-figures/assets/plots/rate-pair.json out/breakdown.svg --proof
+```
+
+Edit a copy of [F](skills/paper-writing-figures/assets/F.json), [H](skills/paper-writing-figures/assets/H.json) or [I](skills/paper-writing-figures/assets/I.json) and pass it to the renderer. Keep `demo` true for illustrative data. H pairs items by ID and requires unique scores within each ranking. Generic I accepts one to three paths and up to two optional insets. Change the layout if these assumptions do not hold. SVGs retain live text and named groups. In the generic case layout, set `letters` or `icons` to false to hide panel letters or speaker icons. Supply exactly one of `rates` (reported percentages), `coverage` (counts) or `trace` (steps). The DPR example uses `rates`. The receipt example takes four charges instead. The compact attention example requires three tokens and three 3 × 2 matrices. The renderer also accepts the earlier two-lookup format and direct H scores. Update `source` when adapting any example.
 
 The separate paired demo uses 12 synthetic queries and two seeds. Each row needs `unit,seed,baseline,method` and an optional `stratum`. Outcomes are binary first attempts. The script resamples paired units within strata while keeping the observed training seeds fixed. Confirm that the sampling unit and matching assumptions fit your data before interpreting the interval.
 

@@ -1,37 +1,20 @@
 {
   "source": "Wei et al. (2022), Chain-of-Thought Prompting Elicits Reasoning in Large Language Models, supplementary Fig. 10, example 3. https://proceedings.neurips.cc/paper_files/paper/2022/file/9d5609613524ecf4f15af0f7b31abca4-Supplemental-Conference.pdf#page=3",
   "style": "case",
+  "demo": false,
   "title": "Chain-of-thought prompting and a missed tip",
   "context": "CoT · NeurIPS 2022",
-  "demo": false,
-  "letters": false,
-  "icons": true,
-  "task_label": "Task",
-  "task": "How much did the groceries cost in total?",
-  "evidence_label": "Order details",
-  "excerpts": [
-    ["Groceries", "$40 plus a 25% service fee"],
-    ["Delivery", "$3 delivery charge"],
-    ["Tip", "$4 for the driver"]
+  "models": [
+    "PaLM 62B",
+    "PaLM 540B"
   ],
-  "choices": [
-    ["PaLM 62B", "$53"],
-    ["PaLM 540B", "$57"]
-  ],
-  "mechanism_label": "PaLM 62B",
-  "steps": ["$40 × 1.25", "$50 + $3", "$53"],
-  "feedback": "The calculation stops at delivery and leaves out the tip.",
-  "trace": {
-    "label": "PaLM 540B",
-    "events": [
-      ["Service fee", "25% of $40 = $10"],
-      ["Extra charges", "$3 delivery and $4 tip"],
-      ["Total", "$40 + $10 + $3 + $4 = $57"]
-    ]
+  "operator": "bill",
+  "tip_included": {
+    "PaLM 62B": false,
+    "PaLM 540B": true
   },
-  "captions": [
-    "Two totals for the same order",
-    "The missing charge",
-    "All four amounts enter the total"
-  ]
+  "groceries": 40,
+  "service_pct": 25,
+  "delivery": 3,
+  "tip": 4
 }

@@ -2,11 +2,11 @@
 name: paper-writing-figures
 description: >-
   Draft, revise, or review evidence-based ML/NLP papers and their figures.
-  Use for research storytelling, 中英文论文逐段改写、审稿、图表设计、双语 LaTeX,
+  Use for research storytelling, 中英文论文逐段改写、审稿、图表设计、插图复审、双语 LaTeX,
   paired binary outcome analysis, or editable SVG diagrams showing a population and example (F),
   rank changes (H), ACL-style single-column cases (竖版案例图), or compact two-column
-  pipelines (紧凑横版 I). Also use to search the annotated
-  2026 ACL/ICML/ICLR figure atlas. For general translation or unrelated slide decks
+  pipelines (紧凑横版 I), Matplotlib interval and rate plots, and column-width PDF proofs.
+  Includes scientific figure review, PDF checks and a 2026 ACL/ICML/ICLR figure atlas. For general translation or unrelated slide decks
   use the user's normal workflow.
 ---
 
@@ -24,22 +24,27 @@ Read only the relevant materials for the selected project. Identify the active d
 | Check claims, comparison protocols, citations, tables, or updated results | [Evidence guide](references/evidence.md) | Recomputed differences, scope and uncertainties, or a ranked list of unresolved issues |
 | Compare paired binary first attempts | [Paired analysis](references/paired.md) and [script](scripts/paired_outcomes.py) | Gains and losses, denominator, interval and limits of the sampling design |
 | Decide what to draw or find relevant figure precedents | [Annotated atlas](references/atlas.md) and [local search](scripts/find_figures.py) | A few suitable examples, exact figure/page links, and the specific design idea worth borrowing |
-| Produce or revise a figure | [Figure guide](references/figures.md) and [SVG renderer](scripts/draw.py) | Editable source, rendered check, captions and the intended callout |
-| Draw an ACL-style vertical case or compact horizontal I | [Composition, inputs and checks](references/layouts.md) | A single-column decision with evidence, or a full-width computation with two details |
-| Reproduce or adapt the six method examples | [Sources and scope](references/methods.md) | Published cases from DPR and CoT, the CLIP workflow, or labeled calculations for RRF and attention |
-| Provide a reusable prompt | [15 prompts](references/prompts.md) | Select and adapt only the relevant prompt |
+| Critique a figure, diagnose empty space, or check scientific meaning | [Figure review and six worked SVGs](references/figure-review.md) | Prioritized observations tied to visible details, what to keep and the smallest useful fixes. Leave the artwork unchanged for review-only requests. |
+| Produce or revise a figure | [Figure guide](references/figures.md), [composition examples](references/figure-review.md) and [SVG renderer](scripts/draw.py) | Editable source, rendered check, captions and the intended callout |
+| Plot paired estimates, grouped rates or event breakdowns, change colors or export proofs | [Python and Matplotlib engine](references/engine.md) | Verified inputs, editable SVG and, when requested, vector PDF, color and grayscale checks, and a layout report |
+| Draw an ACL-style vertical case or compact horizontal I | [Composition, inputs and checks](references/layouts.md) | A single-column decision with evidence, or a full-width computation with evidence aligned across steps |
+| Reuse a gallery drawing or compute a new example | [Gallery and scope](references/figure-review.md) and [sources](references/methods.md) | Copy the exact editable SVG for an unchanged drawing. For new data, recompute the values and check the layout. |
+| Provide a reusable prompt | [16 prompts](references/prompts.md) | Select and adapt only the relevant prompt |
 
 ## Put the claim, prose and figure in agreement
 
 - Start with the question a reader should be able to answer. Connect an observation to the design choice it motivates, the comparison that tests it and the strongest boundary on the answer. A concrete sample explains a mechanism. Its frequency needs a denominator.
 - For paragraph-by-paragraph review, give the whole passage, its translation, what changed from the supplied draft and why, verified references or data locations, and a natural bridge when useful. Preserve strong sentences. Do not slow a one-shot request with artificial approval rounds.
 - When evidence is incomplete, finish supported work and state the precise gap. Distinguish observed, replayed, simulated, hypothetical and proved statements. Keep adverse findings. Never fill a gap with a sample from this skill.
-- Choose **F** to connect a subset to one documented member, **H** to follow the same items across two orderings, **I** to reveal the actual computation and an inset. Prefer a direct table, a statistical plot or a different topology if the evidence calls for it. These are editable starting points.
-- For a **vertical case**, put the task and short source excerpts above two alternatives. Follow one decision to an observed outcome or a defined subset. For **compact I**, keep the computation horizontal and expand only the necessary details beneath it. See [worked layouts](references/layouts.md). Carry forward an approved layout when revising another one.
+- Decide whether a figure adds anything beyond a sentence or table. Choose [the layout](references/figures.md) from the claim. Align timing on a shared axis, parallel execution on separate tracks, and decisions at the first observed divergence. Use F for a subgroup and case, H for matched ranks, or I to expose an operation if those structures fit. Design a different layout when necessary.
+- For a **vertical case**, put the task and short source excerpts above two alternatives. Follow one decision to an observed outcome or a defined subset. For **compact I**, follow one object through the computation. Prefer an aligned example, matrix, curve or vector to a label that merely names the operation. Expand details only where they clarify a transformation. See [worked layouts](references/layouts.md). Carry forward an approved layout when revising another one.
+- Choose a visual form that exposes the relevant change. In a new figure, follow one object from its inputs through each operation. Reserve the strongest emphasis for the decisive comparison. Reuse an approved design only where the evidence and data flow fit. Check [encoding, scale and reading order](references/figure-review.md) at manuscript width and in grayscale.
+- Distinguish a prediction from a verified outcome. Never attach a checkmark just because an item has the highest score. Use aggregate marks for counts and join individual items only by verified identities. Check a changed input or reversed order before reusing a template.
 - For a public example, prefer an original rendering of a published method. Link the source table, figure or equation. Keep synthetic inputs labeled even when the formula comes from a paper. Check the SVG description and input files for stale attribution and private details.
 - The [atlas](references/atlas.csv) is a targeted set of 94 design precedents. Its IDs are internal lookup keys. Keep manuscript citations separate and verify a source before attributing scientific claims. Distinguish a local index search from opening an original paper.
+- In a manuscript, use geometry for the comparison or trend. Keep units, relevant thresholds, uncertainty and just the labels that aid interpretation. Place the population and protocol in the caption, exact values in a table when needed, and bookkeeping in the working files. Statistical plots default to `paper`. Use `--view audit` only for a separate detailed check.
 - Before delivery, read the prose, caption and plotted values against their common source. Check bilingual scope, units, comparison direction, panel letters, references, document width and legibility. State what was actually run and what remains unverified.
 
 ## Running the helpers
 
-Use paths relative to this SKILL.md, or resolve them to absolute paths from the user's working directory. The Python 3.9+ scripts use only the standard library and run locally. Copy inputs into a working directory, keep demo data marked as synthetic and save new results with project files. The scripts do not require credentials or external services. Keep unpublished material local unless the user requests a specific transfer.
+Current [paper examples](assets/paper/) are generated from the six JSON inputs. Use the archived gallery only for an explicit historical match. Use paths relative to this SKILL.md or resolve absolute paths from the user's working directory. Atlas search, paired analysis and six diagram types use the Python 3.9+ standard library. Numeric plots use Matplotlib 3.6+. Optional `--proof` uses Node.js, Playwright and a local Chromium browser. Use `--final-width-pt` to proof at placement size. With PyMuPDF the PDF is checked separately. Verify the report and visually review the grayscale print at scale. See [engine options and checks](references/engine.md). Keep synthetic examples labeled, work on project copies, and save inputs alongside the final plots. Keep unpublished material local unless the user requests a specific transfer.

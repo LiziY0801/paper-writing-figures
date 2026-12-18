@@ -2,14 +2,13 @@
 import math
 
 if __package__:
-    from .svg_core import Canvas, element, need, strings
+    from .svg_core import (Canvas, element, need, strings, blend, on_color,
+                           INK, GREY, BLUE, TEAL, WHITE, LINE)
 else:
-    from svg_core import Canvas, element, need, strings
+    from svg_core import (Canvas, element, need, strings, blend, on_color,
+                          INK, GREY, BLUE, TEAL, WHITE, LINE)
 
-
-INK, GREY, RULE = "#26272B", "#525259", "#BBC5C8"
-PINE, LIGHT, PLUM, WHITE = "#006761", "#E7F2EF", "#784061", "#FFFFFF"
-SERIF = "Times New Roman, Times, serif"
+ROWS = (74, 117, 160)
 
 
 def _dot(x, y):
@@ -51,129 +50,177 @@ def _vector(row):
     return "[" + ", ".join(str(int(v)).replace("-", "−") for v in row) + "]"
 
 
-def _operator(c, x, y):
-    c.dot(x, y, 12, WHITE, INK)
-    for j in (1, -1):
-        c.line(x-5, y-5*j, x+5, y+5*j, INK, 1.9)
+def _focus(c, d, tokens, i, scores):
+    # Equal widths before softmax. A signed logit is not an attention weight.
+    c.group("focus")
+    c.text(5, 13, "Query for", 17, INK, bold=True)
 
-
-def _tile_color(value, norm):
-    target = (0, 103, 97) if value >= 0 else (120, 64, 97)
-    ratio = abs(value)/norm if norm else 0
-    return "#" + "".join(f"{round(238+(v-238)*ratio):02x}" for v in target)
-
-
-def _grid(c, x, matrix, focus, norm, width=24):
-    for i, row in enumerate(matrix):
-        for j, v in enumerate(row):
-            c.rect(x+j*width, 49+16*i, width-2, 14, _tile_color(v, norm))
-    element(c.g, "rect", x=x-2, y=47+focus*16, width=len(matrix[0])*width+2, height=18,
-            stroke=INK, stroke_width=1.35, fill="none")
-
-
-def _flow(c, d, tokens, focus, scores, weights, outputs):
-    c.group("shared-sequence")
-    c.text(37, 12, "Sequence", 14, INK, "middle", True)
+    paper = d.get("view", "paper") == "paper"
+    peak = max(map(abs, scores)) or 1
     for j, token in enumerate(tokens):
-        y = 40+j*29
-        c.rect(4, y-11, 67, 22, LIGHT if j == focus else WHITE, PINE if j == focus else RULE)
-        c.text(37.5, y, token, 14, PINE if j == focus else GREY, "middle", j == focus, width=60)
-    c.line(71, 69, 91, 69, GREY)
-    c.line(91, 19, 91, 95, GREY)
-    c.dot(91, 69, 2.6, GREY)
-    for name, y in (("V", 19), ("K", 57), ("Q", 95)):
-        c.group("projection-" + name)
-        c.arrow(91, y, 115, GREY)
-        c.text(129, y, name, 17, INK, "middle", True, font=SERIF)
-        for j, vec in enumerate(d[name]):
-            x = 146+59*j
-            active = name == "Q" and j == focus
-            c.rect(x, y-12, 56, 24, LIGHT if active else WHITE, PINE if active else RULE)
-            c.text(x+28, y, _vector(vec), 14, PINE if active else GREY, "middle", active)
-    c.group("value-bypass")
-    c.line(325, 19, 458, 19, GREY)
-    c.text(536, 19, "Value vectors", 14, GREY, "middle", True)
-    c.path("M612 19 H768 V50", GREY, 1.5)
-    element(c.g, "polygon", points="768,58 764,50 772,50", fill=GREY)
-    c.group("query-key-product")
-    c.path("M325 57 H347 V46 H372 V58", GREY, 1.4)
-    element(c.g, "polygon", points="372,65 368,58 376,58", fill=GREY)
-    c.path("M325 95 H341 V78", PINE, 1.5)
-    c.arrow(341, 78, 358, PINE)
-    _operator(c, 372, 78)
-    c.text(372, 109, "QKᵀ", 15, INK, "middle", True)
-    c.arrow(387, 78, 438, GREY)
-    c.text(412, 59, "÷ √2", 14, INK, "middle")
-    c.group("scaled-scores")
-    _grid(c, 445, scores, focus, max(abs(v) for row in scores for v in row))
-    c.text(480, 110, "Scaled scores", 14, INK, "middle", True)
-    c.group("row-softmax")
-    c.arrow(523, 72, 636, PINE)
-    c.text(580, 55, "Softmax", 14, PINE, "middle", True)
-    c.text(580, 88, "by row", 14, GREY, "middle")
-    _grid(c, 643, weights, focus, 1)
-    c.text(678, 110, "Weights A", 14, PINE, "middle", True)
-    c.group("value-product")
-    c.arrow(720, 72, 754, PINE)
-    _operator(c, 768, 72)
-    c.text(768, 110, "AV", 15, INK, "middle", True)
-    c.arrow(784, 72, 816, PINE)
-    c.group("context-vectors")
-    c.text(899, 12, "Output vectors", 14, INK, "middle", True)
-    for j, (token, row) in enumerate(zip(tokens, outputs)):
-        y = 40+29*j
-        col = PINE if j == focus else GREY
-        if j == focus:
-            c.rect(820, y-12, 149, 24, LIGHT)
-        c.text(822, y, token, 14, col, bold=j == focus, width=44)
-        c.text(915, y, "[" + ", ".join(map(_fmt, row)) + "]", 14, col, "middle", j == focus)
-
-
-def _detail(c, d, tokens, i, dots, scores, weights):
-    c.group("detail-labels")
-    c.line(4, 125, 968, 125, RULE, 1.2)
-    c.line(486, 132, 486, 259, RULE, 1.2)
-    c.text(4, 142, "Scaled dot-product attention", 17, INK, bold=True, font=SERIF)
-    c.text(470, 142, f"Query   {tokens[i]}   {_vector(d['Q'][i])}", 14, PINE, "end", True, width=207)
-    c.text(501, 142, "Weighted sum of values", 17, INK, bold=True, font=SERIF)
-    if d["demo"]:
-        c.text(967, 142, "Synthetic example", 14, GREY, "end")
-    for x, name in ((4, "Token"), (501, "Token")):
-        c.text(x, 168, name, 14, GREY, bold=True)
-    for x, name in ((114, "Key"), (188, "Dot"), (262, "Scaled"), (393, "Weight"),
-                    (616, "Value"), (719, "Weight"), (840, "Contribution")):
-        c.text(x, 168, name, 14, GREY, "middle", True)
-    c.line(4, 180, 471, 180, RULE, 1.1)
-    c.line(501, 180, 968, 180, RULE, 1.1)
-    for j, (token, key, value, w) in enumerate(zip(tokens, d["K"], d["V"], weights[i])):
-        y = 194+25*j
-        top = w == max(weights[i])
-        col = PINE if top else GREY
+        y = ROWS[j]
         c.group(f"key-{j+1}")
-        c.text(4, y, token, 14, col, bold=top, width=70)
-        c.text(114, y, _vector(key), 14, INK, "middle")
-        c.text(188, y, str(int(dots[i][j])).replace("-", "−"), 14, INK, "middle")
-        c.text(262, y, _fmt(scores[i][j]), 14, PLUM if scores[i][j] < 0 else INK, "middle")
-        c.rect(314, y-4, 105, 8, "#EDF0F0")
-        c.rect(314, y-4, round(105*w, 4), 8, PINE if top else "#80B6AD")
-        c.text(470, y, _fmt(w), 14, col, "end", top)
+        c.path(f"M15 117 C44 117 45 {y} {62 if paper else 70} {y}", BLUE, 2.2)
+        c.text(72 if paper else 81, y if paper else y-7, token, 16, INK, width=61)
+        if not paper:
+            c.text(81, y+11, _vector(d["K"][j]), 14, GREY)
+    c.group("query")
+    c.dot(15, 117, 6, WHITE, BLUE)
+    c.dot(15, 117, 2.7, BLUE)
+    c.text(93, 13, tokens[i], 17, TEAL, bold=True, width=119)
+    c.text(72 if paper else 5, 40, "Keys" if paper else "q = "+_vector(d["Q"][i]), 15.5, GREY)
+    c.group("scaled-scores")
+    c.text(228, 40, "Scaled scores", 15.5, GREY, "end")
+    if paper:
+        c.line(183,54,183,179,GREY,1.15)
+        for y, score in zip(ROWS,scores):
+            x = 183 + score*39/peak
+            c.rect(min(183,x), y-8, abs(x-183), 16, BLUE if score>=0 else blend(BLUE,.45))
+            c.g[-1].set("data-score",repr(score))
+        c.text(146,204,"−",16,GREY,"middle")
+        c.text(183,204,"0",15.5,GREY,"middle")
+        c.text(219,204,"+",16,GREY,"middle")
+    else:
+        for y, score in zip(ROWS, scores):
+            c.text(226, y, _fmt(score), 16, INK, "end")
+    c.group("scaling")
+    if paper:
+        c.text(5,204,"q · k / √2",15.5,GREY)
+    else:
+        c.text(5, 204, "Key vectors", 14, GREY)
+        c.text(226, 204, "q · k / √2", 15.5, GREY, "end")
+
+
+def _weight(w, digits):
+    # Every weight in this finite, unmasked example is strictly between 0 and 1.
+    text = f"{w:.{digits}f}"
+    if float(text) == 0:
+        return "<" + f"{10**-digits:.{digits}f}"
+    if float(text) == 1:
+        return ">" + f"{1-10**-digits:.{digits}f}"
+    return text
+
+
+def _matrix(c, tokens, i, weights, paper=False):
+    c.group("attention-matrix")
+    c.text(259, 13, "Attention weights", 17, INK, bold=True)
+    c.text(595, 13, "Row-wise softmax", 15.5, GREY, "end")
+    c.text(320, 40, "Query", 15.5, GREY, "end")
+    for j, token in enumerate(tokens):
+        c.text(375+89*j, 40, token, 16, INK, "middle", False, width=79)
+        c.text(320, ROWS[j], token, 16, TEAL if j == i else GREY, "end", j == i, width=57)
+    for j, row in enumerate(weights):
+        c.group(f"row-{j+1}")
+        for k, w in enumerate(row):
+            x, y = 375+89*k, ROWS[j]
+            # Every row uses the same linear color ramp over [0, 1].
+            color = blend(BLUE, .055 + .945*w)
+            c.rect(x-43, y-19.5, 86, 39, color)
+            c.g[-1].set("data-weight",repr(w))
+            if not paper or j == i:
+                c.text(x, y, _weight(w,2 if paper else 3), 17, on_color(color), "middle", j == i)
+    c.group("selected-row")
+    y = ROWS[i]
+    element(c.g, "rect", x=255, y=y-21.5, width=346, height=43, fill="none",
+            stroke=TEAL, stroke_width=2.2)
+    c.path("M229 55H235V179H229", GREY, 1.3)
+    c.arrow(235, y, 253, TEAL)
+    c.arrow(602, y, 617, TEAL)
+    c.path("M624 55H618V179H624", GREY, 1.3)
+    if paper:
+        c.group("weight-scale")
+        c.text(260,204,"Weight",15.5,GREY)
+        c.text(351, 204, "0", 15.5, GREY, "end")
+        for k in range(30):
+            c.rect(360+6.7*k,199,6.85,10,blend(BLUE,.055+.945*k/29))
+        c.text(570, 204, "1", 15.5, GREY)
+    else:
+        c.text(260, 204, "A = softmax(QKᵀ / √2)", 16, GREY)
+        c.text(596, 204, "Keys by column", 14, GREY, "end")
+
+
+def _arrow(c, p, q, color, width):
+    x, y = p
+    a, b = q
+    length = math.hypot(a-x, b-y)
+    if length < 1:
+        return
+    vx, vy = (a-x)/length, (b-y)/length
+    size = min(9, length*.6)
+    ex, ey = a-vx*size, b-vy*size
+    u, v = -vy*size*.46, vx*size*.46
+    c.line(x, y, ex, ey, color, min(width, size*.7))
+    element(c.g, "polygon", points=f"{a},{b} {ex+u},{ey+v} {ex-u},{ey-v}", fill=color)
+
+
+def _values(c, d, tokens, i, weights, output):
+    """Preserve a single isotropic scale, including signed and cancelling vectors."""
+    c.group("weighted-values")
+    paper = d.get("view", "paper") == "paper"
+    c.text(632, 13, "Weighted sum", 17, INK, bold=True)
+    if d["demo"]:
+        c.text(966, 13, "Synthetic example", 15.5, GREY, "end")
+    c.text(638, 40, "Values", 15.5, GREY)
+    if not paper:
+        c.text(966, 40, "Vector addition", 15.5, GREY, "end")
+        c.line(632, 189, 966, 189, LINE, 1.1)
+
+    vertices = [(0, 0)]
+    for w, row in zip(weights, d["V"]):
+        x, y = vertices[-1]
+        vertices.append((x+w*row[0], y+w*row[1]))
+    vertices[-1] = output
+    xs, ys = zip(*vertices)
+    scale = min(210/max(max(xs)-min(xs), 1e-12), 104/max(max(ys)-min(ys), 1e-12))
+    px = 849 - scale*(min(xs)+max(xs))/2
+    py = 115 + scale*(min(ys)+max(ys))/2
+    points = [(round(px+x*scale, 4), round(py-y*scale, 4)) for x, y in vertices]
+    px, py = points[0]
+    end_x, end_y = points[-1]
+    c.line(735, py, 965, py, LINE, 1.15)
+    c.line(px, 52, px, 178, LINE, 1.15)
+    if not paper and abs(px-end_x) > 12 and abs(py-end_y) > 12:
+        c.line(px, end_y, end_x, end_y, LINE, 1.1, True)
+        c.line(end_x, end_y, end_x, py, LINE, 1.1, True)
+    # Endpoint labels only go outside the complete bounding box, never on the path.
+    if not paper and abs(px-end_x) >= 80 and abs(py-end_y) >= 34:
+        if px < end_x and min(ys) == 0 and min(xs) == 0 and max(ys) == output[1]:
+            c.text(px+6, end_y-11, _fmt(output[1]), 14, GREY)
+            c.text(end_x, py+12, _fmt(output[0]), 14, GREY, "end" if end_x > 938 else "middle")
+
+    # Token identity follows source order. Direction is also readable in grayscale.
+    colors = [TEAL, blend(BLUE,.58), BLUE]
+    span = max(abs(v) for row in d["V"] for v in row) or 1
+    for j, (token, row, color) in enumerate(zip(tokens, d["V"], colors)):
         c.group(f"value-{j+1}")
-        c.text(501, y, token, 14, col, bold=top, width=70)
-        c.text(616, y, _vector(value), 14, INK, "middle")
-        c.text(666, y, "×", 15, GREY, "middle")
-        c.text(719, y, _fmt(w), 14, col, "middle", top)
-        c.arrow(751, y, 778, GREY)
-        c.text(840, y, "[" + ", ".join(_fmt(v*w) for v in value) + "]", 14, col, "middle", top)
-    c.group("sum")
-    c.path("M903 194 H920 V244 H903", PINE, 1.5)
-    c.arrow(920, 219, 944, PINE)
-    c.dot(956, 219, 11, LIGHT, PINE)
-    c.text(956, 219, "Σ", 16, PINE, "middle", True, font=SERIF)
+        y = ROWS[j]
+        if paper:
+            c.text(638,y,token,16,GREY,width=59)
+            dx,dy=19*row[0]/span,-19*row[1]/span
+            a,b=711-dx/2,y-dy/2
+            _arrow(c,(a,b),(a+dx,b+dy),color,3.6)
+            c.dot(a,b,1.85,color)
+        else:
+            c.line(631,y-7,647,y-7,color,4.6)
+            c.text(653,y-7,token,16,GREY,width=61)
+            c.text(653,y+11,_vector(row),14,GREY)
+        _arrow(c, points[j], points[j+1], color, 4.5)
+    c.group("context-vectors")
+    _arrow(c, points[0], points[-1], INK, 2.0)
+    c.dot(*points[0], 3.5, INK)
+    c.dot(*points[-1], 3.0, WHITE, INK)
+    if paper:
+        c.arrow(772,204,805,INK)
+        c.text(817,204,"Output for "+tokens[i],16,INK,width=149)
+    else:
+        c.text(632, 204, "Output for "+tokens[i], 16, INK, bold=True, width=158)
+        c.text(966, 204, "[" + ", ".join(map(_fmt, output)) + "]", 18, TEAL, "end", True)
 
 
 def attention(d) -> Canvas:
-    tokens, i, dots, scores, weights, outputs = _compute(d)
-    c = Canvas(d, 264, heading=False)
-    _flow(c, d, tokens, i, scores, weights, outputs)
-    _detail(c, d, tokens, i, dots, scores, weights)
+    tokens, i, _, scores, weights, outputs = _compute(d)
+    c = Canvas(d, 217, heading=False)
+    _focus(c, d, tokens, i, scores[i])
+    _matrix(c, tokens, i, weights, paper=d.get("view", "paper") == "paper")
+    _values(c, d, tokens, i, weights[i], outputs[i])
     return c

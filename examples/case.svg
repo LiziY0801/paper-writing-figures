@@ -1,109 +1,37 @@
 <?xml version='1.0' encoding='utf-8'?>
-<svg xmlns="http://www.w3.org/2000/svg" width="234pt" height="256.5pt" viewBox="0 0 468 513" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" width="234pt" height="87pt" viewBox="0 0 468 174" role="img" aria-labelledby="title description" data-palette="pine">
   <title id="title">Dense passage retrieval (DPR) and BM25</title>
-  <desc id="description">DPR · EMNLP 2020 Karpukhin et al. (2020), Dense Passage Retrieval for Open-Domain Question Answering. Passage example from Table 7. Independent NQ development rates from Table 5, Gold row. https://aclanthology.org/2020.emnlp-main.550.pdf#page=12</desc>
+  <desc id="description">DPR · EMNLP 2020 Karpukhin et al. (2020), Dense Passage Retrieval for Open-Domain Question Answering. Short passage excerpts from Table 7 (https://aclanthology.org/2020.emnlp-main.550.pdf#page=13). Question and passage notes paraphrased. Independent NQ development rates from Table 5, Gold row (https://aclanthology.org/2020.emnlp-main.550.pdf#page=12).</desc>
   <g id="heading">
-    <rect x="0" y="0" width="468" height="513" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.4" />
-  </g>
-  <g id="requester" transform="translate(441 25)">
-    <path d="M-20 20 Q-20 12 -5 8 L-4 3 H4 L6 8 Q20 12 20 20 Z" fill="#B8D6EE" stroke="#171F2A" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" />
-    <path d="M-4 1 V7 Q0 14 4 7 V1 Z" fill="#F8CE9F" stroke="#171F2A" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" />
-    <path d="M-9 0 C-19 -8 -11 -22 -6 -19 C0 -28 17 -17 12 -4 L9 1 Z" fill="#88583E" stroke="#171F2A" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" />
-    <path d="M-10 -9 Q-5 -10 -4 -16 Q-1 -11 10 -9 C11 9 -11 9 -10 -9 Z" fill="#F8CE9F" stroke="#171F2A" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" />
-    <circle cx="-4" cy="-6" r="1.35" fill="#171F2A" stroke="none" stroke-width="1.6" />
-    <circle cx="4" cy="-6" r="1.35" fill="#171F2A" stroke="none" stroke-width="1.6" />
-    <path d="M-2.5 -1 Q0 2 2.5 -1" stroke="#171F2A" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
-  </g>
-  <g id="reader" transform="translate(28 99)">
-    <line x1="3" y1="-16" x2="3" y2="-26" stroke="#171F2A" stroke-width="1.5" stroke-dasharray="none" />
-    <circle cx="3" cy="-27" r="2.45" fill="#D59171" stroke="#171F2A" stroke-width="1.6" />
-    <rect x="-20" y="-8" width="40" height="11" rx="3" fill="#B8D6EE" stroke="#171F2A" stroke-width="1.4" />
-    <rect x="-16" y="-18" width="32" height="29" rx="8" fill="#E7F2FA" stroke="#171F2A" stroke-width="1.4" />
-    <rect x="-12" y="-13" width="24" height="16" rx="5" fill="#344456" stroke="#171F2A" stroke-width="1.4" />
-    <rect x="-6.7" y="-8" width="3.4" height="5.5" rx="1.6" fill="#A3F0DB" stroke="none" stroke-width="1.4" />
-    <rect x="3.3" y="-8" width="3.4" height="5.5" rx="1.6" fill="#A3F0DB" stroke="none" stroke-width="1.4" />
-    <path d="M-16 19 V1 L0 10 L16 1 V19 L0 28 Z" fill="#FFFFFF" stroke="#171F2A" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" />
-    <path d="M0 13 L-18 4 V21 L0 30 L18 21 V4 Z" fill="#EDB754" stroke="#171F2A" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" />
-    <line x1="0" y1="13" x2="0" y2="29" stroke="#171F2A" stroke-width="1.5" stroke-dasharray="none" />
-    <line x1="3" y1="14" x2="3" y2="27" stroke="#171F2A" stroke-width="1.1" stroke-dasharray="none" />
-    <line x1="-14" y1="10" x2="-6" y2="14" stroke="#171F2A" stroke-width="1.15" stroke-dasharray="none" />
-    <line x1="-14" y1="14" x2="-6" y2="18" stroke="#171F2A" stroke-width="1.15" stroke-dasharray="none" />
+    <rect x="0" y="0" width="468" height="174" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.4" />
   </g>
   <g id="task">
-    <rect x="5" y="7" width="406" height="35" rx="6" fill="#FFFFFF" stroke="#748298" stroke-width="1.4" />
-    <text x="14" y="29.1" fill="#404D5D" font-family="Arial, Helvetica, sans-serif" font-size="15" text-anchor="start" font-weight="bold">Q</text>
-    <line x1="36" y1="14" x2="36" y2="35" stroke="#748298" stroke-width="1.1" stroke-dasharray="none" />
-    <text x="46" y="28.76" fill="#171F2A" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="start" font-weight="bold">What body of water separates England and Ireland?</text>
+    <text x="5" y="19.12" fill="#192934" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="start" font-weight="bold">Query</text>
+    <text x="463" y="18.44" fill="#465A69" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="end" font-weight="normal">Paraphrased question · Table 7</text>
+    <text x="5" y="46.12" fill="#192934" font-family="Georgia, Times New Roman, serif" font-size="18" text-anchor="start" font-weight="normal">What <tspan fill="#00685F" font-weight="bold">body of water</tspan> separates <tspan fill="#426888" font-weight="bold" text-decoration="underline">England</tspan> and <tspan fill="#426888" font-weight="bold" text-decoration="underline">Ireland</tspan>?</text>
   </g>
-  <g id="evidence">
-    <text x="55" y="62.93" fill="#171F2A" font-family="Arial, Helvetica, sans-serif" font-size="14.5" text-anchor="start" font-weight="bold">Retrieved passages</text>
-    <text x="459" y="62.76" fill="#404D5D" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="end" font-weight="normal">DPR · EMNLP 2020</text>
-    <rect x="55" y="71" width="406" height="62" rx="4" fill="#FFFFFF" stroke="#748298" stroke-width="1.4" />
-    <rect x="64" y="80" width="137" height="20" rx="1" fill="#EEF4FA" stroke="none" stroke-width="1.4" />
-    <text x="70" y="94.76" fill="#404D5D" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="start" font-weight="bold">BM25</text>
-    <text x="211" y="94.9" fill="#171F2A" font-family="Arial, Helvetica, sans-serif" font-size="14.4" text-anchor="start" font-weight="normal">Cycling teams in both countries</text>
-    <rect x="64" y="105" width="137" height="20" rx="1" fill="#E0F4ED" stroke="none" stroke-width="1.4" />
-    <text x="70" y="119.76" fill="#005F56" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="start" font-weight="bold">DPR</text>
-    <text x="211" y="119.9" fill="#171F2A" font-family="Arial, Helvetica, sans-serif" font-size="14.4" text-anchor="start" font-weight="normal">The Irish Sea and its channels</text>
+  <g id="query-branches">
+    <path d="M9 55V126Q9 132 15 132H21M9 74H21" stroke="#A8BAC8" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="9" cy="74" r="2.7" fill="#426888" stroke="none" stroke-width="1.6" />
   </g>
-  <g id="choice-1">
-    <rect x="5" y="146" width="212" height="51" rx="6" fill="#F9E9F1" stroke="#83375C" stroke-width="1.4" />
-    <text x="111" y="164.93" fill="#83375C" font-family="Arial, Helvetica, sans-serif" font-size="14.5" text-anchor="middle" font-weight="bold">BM25 passage title</text>
-    <text x="111" y="187.44" fill="#83375C" font-family="Consolas, Liberation Mono, monospace" font-size="16" text-anchor="middle" font-weight="bold">British Cycling</text>
+  <g id="bm25-passage">
+    <text x="28" y="79.44" fill="#192934" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="start" font-weight="bold">BM25</text>
+    <text x="83" y="79.44" fill="#465A69" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="start" font-weight="normal">lexical</text>
+    <line x1="139" y1="74" x2="150" y2="74" stroke="#465A69" stroke-width="2" stroke-dasharray="none" />
+    <polygon points="157,74 149,69.7 149,78.3" fill="#465A69" />
+    <text x="167" y="79.44" fill="#192934" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="start" font-weight="bold">British Cycling</text>
+    <path d="M331 69l9 9m0 -9l-9 9" stroke="#9D5033" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="350" y="79.27" fill="#9D5033" font-family="Arial, Helvetica, sans-serif" font-size="15.5" text-anchor="start" font-weight="normal">Answer absent</text>
+    <text x="25" y="103.44" fill="#192934" font-family="Georgia, Times New Roman, serif" font-size="16" text-anchor="start" font-weight="normal">“… the <tspan fill="#426888" font-weight="bold" text-decoration="underline">England</tspan> team … Cycling in Northern <tspan fill="#426888" font-weight="bold" text-decoration="underline">Ireland</tspan> …”</text>
   </g>
-  <g id="choice-2">
-    <rect x="251" y="146" width="212" height="51" rx="6" fill="#E0F4ED" stroke="#005F56" stroke-width="1.4" />
-    <text x="357" y="164.93" fill="#005F56" font-family="Arial, Helvetica, sans-serif" font-size="14.5" text-anchor="middle" font-weight="bold">DPR passage title</text>
-    <text x="357" y="187.44" fill="#005F56" font-family="Consolas, Liberation Mono, monospace" font-size="16" text-anchor="middle" font-weight="bold">Irish Sea</text>
-  </g>
-  <g id="comparison">
-    <text x="234" y="176.76" fill="#404D5D" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" font-weight="normal">vs</text>
-    <text x="234" y="225.29" fill="#171F2A" font-family="Times New Roman, Times, serif" font-size="18.5" text-anchor="middle" font-weight="normal">(a) Two passages for the same question</text>
-  </g>
-  <g id="mechanism">
-    <text x="5" y="254.1" fill="#171F2A" font-family="Arial, Helvetica, sans-serif" font-size="15" text-anchor="start" font-weight="bold">Dense passage retrieval</text>
-    <rect x="5" y="267" width="134" height="35" rx="4" fill="#FFFFFF" stroke="#748298" stroke-width="1.4" />
-    <text x="72" y="289.1" fill="#171F2A" font-family="Arial, Helvetica, sans-serif" font-size="15" text-anchor="middle" font-weight="normal">Encode query</text>
-    <line x1="144" y1="284" x2="155" y2="284" stroke="#424E59" stroke-width="2" stroke-dasharray="none" />
-    <polygon points="162,284 154,279.7 154,288.3" fill="#424E59" />
-    <rect x="167" y="267" width="134" height="35" rx="4" fill="#FFFFFF" stroke="#748298" stroke-width="1.4" />
-    <text x="234" y="289.1" fill="#171F2A" font-family="Arial, Helvetica, sans-serif" font-size="15" text-anchor="middle" font-weight="normal">Dot products</text>
-    <line x1="306" y1="284" x2="317" y2="284" stroke="#424E59" stroke-width="2" stroke-dasharray="none" />
-    <polygon points="324,284 316,279.7 316,288.3" fill="#424E59" />
-    <rect x="329" y="267" width="134" height="35" rx="4" fill="#E0F4ED" stroke="#005F56" stroke-width="1.4" />
-    <text x="396" y="289.1" fill="#005F56" font-family="Arial, Helvetica, sans-serif" font-size="15" text-anchor="middle" font-weight="bold">Rank passages</text>
-    <text x="234" y="324.93" fill="#404D5D" font-family="Arial, Helvetica, sans-serif" font-size="14.5" text-anchor="middle" font-weight="normal">Each query vector is compared with stored passage vectors.</text>
-    <text x="234" y="349.29" fill="#171F2A" font-family="Times New Roman, Times, serif" font-size="18.5" text-anchor="middle" font-weight="normal">(b) How DPR selects a passage</text>
-  </g>
-  <g id="rates">
-    <text x="5" y="376.93" fill="#171F2A" font-family="Arial, Helvetica, sans-serif" font-size="14.5" text-anchor="start" font-weight="bold">NQ dev · 8,757 questions</text>
-    <text x="462" y="376.76" fill="#404D5D" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="end" font-weight="normal">Gold training · Table 5</text>
-  </g>
-  <g id="top-1">
-    <text x="57" y="403.76" fill="#171F2A" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="end" font-weight="normal">Top 1</text>
-    <rect x="68" y="392.5" width="294" height="13" rx="1" fill="#FFFFFF" stroke="#748298" stroke-width="1.4" />
-    <rect x="68" y="392.5" width="132.006" height="13" rx="1" fill="#E0F4ED" stroke="#005F56" stroke-width="1.4" />
-    <text x="462" y="403.93" fill="#404D5D" font-family="Arial, Helvetica, sans-serif" font-size="14.5" text-anchor="end" font-weight="normal">44.9%</text>
-  </g>
-  <g id="top-5">
-    <text x="57" y="426.76" fill="#171F2A" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="end" font-weight="normal">Top 5</text>
-    <rect x="68" y="415.5" width="294" height="13" rx="1" fill="#FFFFFF" stroke="#748298" stroke-width="1.4" />
-    <rect x="68" y="415.5" width="196.392" height="13" rx="1" fill="#E0F4ED" stroke="#005F56" stroke-width="1.4" />
-    <text x="462" y="426.93" fill="#404D5D" font-family="Arial, Helvetica, sans-serif" font-size="14.5" text-anchor="end" font-weight="normal">66.8%</text>
-  </g>
-  <g id="top-20">
-    <text x="57" y="449.76" fill="#171F2A" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="end" font-weight="normal">Top 20</text>
-    <rect x="68" y="438.5" width="294" height="13" rx="1" fill="#FFFFFF" stroke="#748298" stroke-width="1.4" />
-    <rect x="68" y="438.5" width="229.614" height="13" rx="1" fill="#E0F4ED" stroke="#005F56" stroke-width="1.4" />
-    <text x="462" y="449.93" fill="#404D5D" font-family="Arial, Helvetica, sans-serif" font-size="14.5" text-anchor="end" font-weight="normal">78.1%</text>
-  </g>
-  <g id="top-100">
-    <text x="57" y="472.76" fill="#005F56" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="end" font-weight="bold">Top 100</text>
-    <rect x="68" y="461.5" width="294" height="13" rx="1" fill="#FFFFFF" stroke="#748298" stroke-width="1.4" />
-    <rect x="68" y="461.5" width="249.9" height="13" rx="1" fill="#7DBFAF" stroke="#005F56" stroke-width="1.4" />
-    <text x="462" y="472.93" fill="#005F56" font-family="Arial, Helvetica, sans-serif" font-size="14.5" text-anchor="end" font-weight="bold">85.0%</text>
-  </g>
-  <g id="outcome-caption">
-    <text x="234" y="499.29" fill="#171F2A" font-family="Times New Roman, Times, serif" font-size="18.5" text-anchor="middle" font-weight="normal">(c) Questions with an answer in the top k</text>
+  <g id="dpr-passage">
+    <text x="28" y="137.44" fill="#192934" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="start" font-weight="bold">DPR</text>
+    <text x="70" y="137.44" fill="#465A69" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="start" font-weight="normal">dense</text>
+    <line x1="139" y1="132" x2="150" y2="132" stroke="#465A69" stroke-width="2" stroke-dasharray="none" />
+    <polygon points="157,132 149,127.7 149,136.3" fill="#465A69" />
+    <text x="167" y="137.44" fill="#192934" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="start" font-weight="bold">Irish Sea</text>
+    <path d="M330 132l4 4 8 -10" stroke="#00685F" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="350" y="137.27" fill="#00685F" font-family="Arial, Helvetica, sans-serif" font-size="15.5" text-anchor="start" font-weight="normal">Answer present</text>
+    <text x="25" y="161.44" fill="#192934" font-family="Georgia, Times New Roman, serif" font-size="16" text-anchor="start" font-weight="normal">“… The <tspan fill="#00685F" font-weight="bold">Irish Sea</tspan> is connected to the North Atlantic …”</text>
   </g>
 </svg>

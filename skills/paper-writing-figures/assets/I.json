@@ -1,28 +1,19 @@
 {
   "source": "Radford et al. (2021), Learning Transferable Visual Models From Natural Language Supervision, Figs. 1 and 3. https://proceedings.mlr.press/v139/radford21a/radford21a.pdf#page=2",
   "style": "I",
-  "demo": false,
-  "title": "Zero-shot classification with CLIP",
-  "context": "Radford et al. · ICML 2021",
-  "input": ["Image + labels", "candidate classes"],
-  "paths": [
-    ["Image encoder", "one image vector"],
-    ["Text encoder", "one vector per class"]
+  "operator": "clip",
+  "demo": true,
+  "title": "CLIP zero-shot image classification",
+  "context": "Original vector scene and illustrative eight-dimensional projected features. Cosine similarities are calculated from synthetic inputs.",
+  "classes": [
+    "bicycle",
+    "sailboat",
+    "train"
   ],
-  "merge": ["Cosine scores", "image vs. classes"],
-  "output": ["Predicted class", "highest score"],
-  "insets": [
-    {
-      "target": "lower",
-      "title": "Prompt each class",
-      "steps": ["Class name", "A photo of a {class}."],
-      "note": "The text encoder embeds each completed prompt."
-    },
-    {
-      "target": "merge",
-      "title": "Compare image and text",
-      "steps": ["Unit vectors", "Dot products"],
-      "note": "Each class gets one score for the same image."
-    }
+  "image": [2, -1, -3, 1, 3, -1, 2, 1],
+  "texts": [
+    [3, 1, 2, -1, 2, 1, 2, -2],
+    [3, -1, -2, 1, 2, -2, 1, -1],
+    [-1, -2, 1, 3, 1, -1, 1, 2]
   ]
 }

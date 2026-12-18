@@ -1,0 +1,30 @@
+{
+  "style": "plot",
+  "demo": true,
+  "context": "Illustrative observations",
+  "width_pt": 234,
+  "palette": "graphite",
+  "operator": "rate",
+  "title": "Errors by type",
+  "row_label": "Type",
+  "unit": "Share (%)",
+  "axis_note": "Each of the 80 errors is assigned to one category.",
+  "partition": true,
+  "rows": [
+    {
+      "label": "Retrieval",
+      "n": 80,
+      "count": 42
+    },
+    {
+      "label": "Parsing",
+      "n": 80,
+      "count": 24
+    },
+    {
+      "label": "Other",
+      "n": 80,
+      "count": 14
+    }
+  ]
+}

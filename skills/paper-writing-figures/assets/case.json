@@ -1,33 +1,35 @@
 {
-  "source": "Karpukhin et al. (2020), Dense Passage Retrieval for Open-Domain Question Answering. Passage example from Table 7. Independent NQ development rates from Table 5, Gold row. https://aclanthology.org/2020.emnlp-main.550.pdf#page=12",
+  "source": "Karpukhin et al. (2020), Dense Passage Retrieval for Open-Domain Question Answering. Short passage excerpts from Table 7 (https://aclanthology.org/2020.emnlp-main.550.pdf#page=13). Question and passage notes paraphrased. Independent NQ development rates from Table 5, Gold row (https://aclanthology.org/2020.emnlp-main.550.pdf#page=12).",
   "style": "case",
+  "operator": "dpr",
   "title": "Dense passage retrieval (DPR) and BM25",
   "context": "DPR · EMNLP 2020",
   "demo": false,
-  "letters": true,
-  "icons": true,
-  "task_label": "Q",
+  "case_reference": "Paraphrased question · Table 7",
   "task": "What body of water separates England and Ireland?",
-  "evidence_label": "Retrieved passages",
-  "excerpts": [
-    ["BM25", "Cycling teams in both countries"],
-    ["DPR", "The Irish Sea and its channels"]
+  "answer": "Irish Sea",
+  "water_term": "body of water",
+  "places": ["England", "Ireland"],
+  "passages": [
+    {
+      "method": "BM25",
+      "hit": false,
+      "title": "British Cycling",
+      "excerpt": "“… the England team … Cycling in Northern Ireland …”",
+      "note": "Both place names occur in a passage about cycling."
+    },
+    {
+      "method": "DPR",
+      "hit": true,
+      "title": "Irish Sea",
+      "excerpt": "“… The Irish Sea is connected to the North Atlantic …”",
+      "note": "The passage names the sea without repeating the question."
+    }
   ],
-  "choices": [
-    ["BM25 passage title", "British Cycling"],
-    ["DPR passage title", "Irish Sea"]
-  ],
-  "mechanism_label": "Dense passage retrieval",
-  "steps": ["Encode query", "Dot products", "Rank passages"],
-  "feedback": "Each query vector is compared with stored passage vectors.",
   "rates": {
+    "method": "DPR",
     "label": "NQ dev · 8,757 questions",
     "scope": "Gold training · Table 5",
     "top_k": [[1, 44.9], [5, 66.8], [20, 78.1], [100, 85.0]]
-  },
-  "captions": [
-    "Two passages for the same question",
-    "How DPR selects a passage",
-    "Questions with an answer in the top k"
-  ]
+  }
 }
