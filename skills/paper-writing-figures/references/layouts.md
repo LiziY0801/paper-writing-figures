@@ -19,10 +19,11 @@ python scripts/draw.py assets/case-trace.json out/case-trace.svg
 
 | 数据 | 写法 |
 |---|---|
-| [累计覆盖](../assets/case.json) 与 [事件记录](../assets/case-trace.json) 共用 | `style` 写 `case`。用 `task_label`、`task`、`evidence_label` 定位场景。`excerpts` 是 2–4 对短标签与证据，最后一行高亮。若调整证据顺序会改变原意，在代码中调整高亮位置。 |
+| [DPR](../assets/case.json) 与 [CoT](../assets/case-trace.json) 共用 | `style` 写 `case`。用 `task_label`、`task`、`evidence_label` 定位场景。`excerpts` 是 2–4 对短标签与证据，最后一行高亮。若调整证据顺序会改变原意，在代码中调整高亮位置。 |
 | 选择及解释 | `choices` 两对标签和候选，先原选择、后对照选择。`mechanism_label` 下的 `steps` 恰好三项，`feedback` 是可核对的结果。`captions` 按段给出三行说明。 |
+| `rates` | 论文只公布百分比时用 `label` 和 `scope` 标明评测集、范围和设置。`top_k` 填 2–5 对 `[k, 百分比]`，k 严格递增，百分比在 0–100 之间且不减。整条底轨表示 100%。DPR 案例取自表 7，统计另取表 5。保留公布精度，不从四舍五入的百分比反推人数。 |
 | `coverage` | 填 `population`、`unit`、`subset_label`、`subset`。用 `top_k` 给 2–5 个 `[k, 累计命中数]`。同一组样本按固定排序截取前 k 项，k 递增，计数不减且不大于分母。不同设置下独立重排的点应另绘。 |
-| `trace` | 填 `label` 和 2–5 对 `[步骤, 实际观测]` 构成的 `events`。与 `coverage` 二选一。没有可核验的末段时，删掉该段并重新排版。 |
+| `trace` | 填 `label` 和 2–5 对 `[步骤, 实际观测]` 构成的 `events`。`rates`、`coverage`、`trace` 三者只选一个。没有可核验的末段时，删掉该段并重新排版。 |
 | 版式 | `letters` 默认 true，正文要分别回指时用 (a)(b)(c)。设 false 保留分段说明。无角色场景可将 `icons` 设 false，释放左右空间。 |
 
 如果只知道排序和分数，可以用 [H](figures.md) 跟踪相同 ID。要把评分变化放进一张竖版实例，保留原首选和新首选两条，注明展示范围。先按未舍入分数核对运算，再展示修正和新分。其他候选由补表承载。
@@ -32,14 +33,16 @@ python scripts/draw.py assets/case-trace.json out/case-trace.svg
 主行只讲一次完整计算。左侧放输入和已存在的计算，中间画改变结果的几个操作，右侧放汇合与输出。若原始信息直接参与汇合，可让它从主线上方经过。用细石墨灰线表达这条旁路，新增路径用松绿。把箭头接到信息真正被使用的位置。
 
 - **画出操作。** 原始分数与修正相加才画加号。按 ID 合并并取高分就标 max。同一算子出现两次要交代是否共享。对有界函数可用真实曲线和上下界，网络节点数若仅为示意，在图注给出真实维度或注明示意。
-- **下方展开最容易误读的两处。** 例如左侧在词元条上指出实际读取的隐藏状态位置，再画投影和标量。右侧用一条训练记录区分已验证、无结论和未试验的候选，标出进入损失的集合及实际更新对象。推理阶段看不到训练标签。若方法只有检索与合并，下方可展开词组匹配与同一文档的合并过程。
+- **下方展开最容易误读的两处。** 自注意力示例中，左侧从一个查询和三个键算出三个权重，右侧展示相同权重怎样作用于三个值向量。用同一行对应同一个词。把最高权重的词与正在计算的查询分开标识，输出位置跟随查询。
 - **按实现换结构。** 复用的是布局逻辑。若方法没有旁路、训练区、神经网络或第二次调用，直接改掉相应图元。方法图默认使用局部短标签，整图标题留给论文图注。正文需分别引用时再给局部加字母。
 
 ~~~bash
 python scripts/draw.py assets/I-compact.json out/I-compact.svg
 ~~~
 
-[横版输入](../assets/I-compact.json) 对应[横版绘图程序](../scripts/compact_pipeline.py)。示例仅表达虚构的图书馆检索。该演示的 `query` 为 4 个词，`match` 是其中连续的 2 个词，`synonym` 为追加的 2 个词，`index` 为共享索引名称。`entries` 含 4 条文档记录，使用唯一的 `id` 和 `label`。两路分数 `original` 与 `expanded` 采用相同尺度，取值 0–1，最多两位小数。该示例要求原始及合并后的排名各自没有并列。合并时按文档保留较大值。每个词与每条记录都有固定绘图位置。若数量、得分尺度、汇合规则或计算结构不同，按实现修改绘图程序，保留原始数据精度。替换为新方法时，检查每条边的来源和去向。
+[自注意力输入](../assets/I-compact.json) 使用 `operator: "attention"`。[绘图程序](../scripts/attention.py) 按[原文公式 1](methods.md)计算单个无掩码注意力头，示例矩阵为自构数据。`tokens` 填三个不同的短词，`focus` 是从 0 开始的查询行。每个 `Q`、`K`、`V` 矩阵含三行，每行两个 −9 至 9 的整数。这里的尺寸和取值范围方便排版。矩阵按词序排列，点积除以 √2 后逐行做 softmax。计算加权和时使用完整精度，显示时保留三位小数。
+
+[旧版双路检索](../scripts/compact_pipeline.py) 可用 `operator: "lookup"` 或省略算子。`query` 为 4 个词，`match` 取其中连续 2 个，`synonym` 为追加的 2 个词，`index` 为共享索引名。`entries` 含 4 个唯一的文档 ID 和标签。两路分数 `original`、`expanded` 均在 0–1 之间，最多两位小数。按 ID 取较高值，原始和合并后的排名各自不能有并列。
 
 ## 配色、密度和交付
 
@@ -53,16 +56,16 @@ python scripts/draw.py assets/I-compact.json out/I-compact.svg
 1. 先删重复标题、无意义图标、大色底和等高空框。缩短箭头与内边距，保留能分辨分支、上下段的留白。重排到单栏时按案例重写阅读顺序。横版等比缩小会把文字一起压小。
 2. 以实际栏宽渲染并查看灰度。检查箭头、数值精度、字形、分隔线和文字边界。长度检测为估计，换字体后重看。每段只留一句结论，避免正文、图内标题和图注三处重复。
 3. 保留含命名组与活字的 SVG 及输入。交付预览、双语图注、正文引用句和建议位置。去掉或重排字母后，搜索中英文正文和图注中的旧指代。只要求试画时保留已定稿的图。
-4. `demo: true` 将 Synthetic example 标在图内。示例仅用于演示，不可作为研究证据。切换到实测数据时核对每个字段，移除残留示例文案。不要将原始日志、内部路径或未发表图稿放入公共模板。
+4. 保留[六图的来源与证据范围](methods.md)。用公开方法演算自构输入时，设 `demo: true`，使图中显示 Synthetic example。复用布局时更新 `source`、标题和每一条记录。公开样例选用已发表方法，避免写入内部路径、实验日志或未发表的图稿。
 
-**竖版示例引用句**　Figure~\ref{fig:case}b shows how a catalog synonym changes the first result.　图~\ref{fig:case}b 展示目录同义词如何改变首条结果。无字母版去掉引用中的 b。
+**竖版引用句**　Figure~\ref{fig:dpr}a compares the passages retrieved by BM25 and DPR.　图~\ref{fig:dpr}a 对比 BM25 与 DPR 检索到的段落。无字母版去掉引用中的 a。
 
-**竖版示例图注**　Expansion retrieved the book drop guide for a query about returning books after closing. Among 20 queries that initially missed at rank one, seven retrieved a relevant document in first place after expansion.
+**竖版图注**　For a question about the water between England and Ireland, BM25 retrieves a passage on cycling and DPR retrieves one on the Irish Sea. The bars report DPR retrieval accuracy on the Natural Questions development set (Karpukhin et al., 2020, Tables 7 and 5).
 
-**中文**　对一条询问闭馆后如何还书的查询，扩展检索找到了还书箱指南。原先首位未命中的 20 条查询中，有 7 条在扩展后首位命中。该子集的结果只描述新增命中。
+**中文**　对于一道询问英格兰与爱尔兰之间水域的问题，BM25 检索到介绍自行车运动的段落，DPR 检索到介绍爱尔兰海的段落。条形图另列 DPR 在 Natural Questions 开发集上的检索准确率（Karpukhin 等，2020，表 7 和表 5）。
 
-**横版示例图注**　The original and expanded queries use the same index. For each document, the system keeps the higher of the two scores. The book drop guide moves from third to first.
+**横版引用句**　Figure~\ref{fig:attention} follows the query for *fly* from dot products to the output vector.　图~\ref{fig:attention} 展示了以 *fly* 为查询时，从点积到输出向量的计算过程。
 
-**中文**　原查询和扩展查询共用同一索引。系统为每份文档保留两个分数中较高的一个，还书箱指南由第三位升至第一位。
+**横版图注**　A worked example of scaled dot-product attention (Vaswani et al., 2017, Eq. 1). The three rows below the main path show how each token contributes to the output for *fly*. The projected vectors are synthetic.
 
-**横版示例引用句**　Figure~\ref{fig:lookup} traces how the two lookups contribute scores for the same document.　图~\ref{fig:lookup} 展示两次检索如何为同一文档提供分数。
+**中文**　缩放点积注意力演算（Vaswani 等，2017，公式 1）。主流程下方三行分别展示每个词对 *fly* 输出向量的贡献。投影向量为教学构造。

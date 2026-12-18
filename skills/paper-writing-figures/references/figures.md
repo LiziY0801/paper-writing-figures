@@ -25,27 +25,30 @@ python scripts/draw.py assets/case-trace.json out/case-trace.svg
 python scripts/draw.py assets/I-compact.json out/I-compact.svg
 ```
 
-复制对应 JSON 后编辑。`title` 是读图问题，`context` 是实验或场景，`demo: true` 在图上注明 Synthetic example。使用自己的数据并核实每个字段后再设为 false。改掉所有演示用的标题、分组和单位。脚本会拒绝一部分过长标签，字体检查是估算值，导出后仍需看实际渲染。只想预览布局时可保留演示标志并明确指出缺失数据。
+复制对应 JSON 后编辑。用 `title` 标识图的主题，`context` 说明范围，`source` 记录具体出处。脚本将来源写入 SVG 的 `<desc>`。六张图的[原文位置与使用范围](methods.md)可随技能包查阅。自构输入即使使用真实论文公式，也应设 `demo: true`，让图内显示 Synthetic example。实测结果与公开记录在逐项核实后可设为 false。替换原有标题、来源、分组和单位后按实际栏宽检查。
 
 ### F　从总体定位一个案例
 
-[输入示例](../assets/F.json)　适合引言和误差分析。读者先看到问题的规模，再看到一次具体决策。准备总体数 `population`、筛选后分母 `subset`、子集中满足条件的 `cases`，要求 0 < cases ≤ subset ≤ population。按相同单位核对两层分母。屏幕上的连线从选中类别引出。小规模用一单位一点，超过 100 个单位换成占比条。点的顺序没有时间含义。
+[CoT 误差分析](../assets/F.json)　适合引言和误差分析。读者先看到问题的规模，再看到一次具体决策。准备总体数 `population`、筛选后分母 `subset`、子集中满足条件的 `cases`，要求 0 < cases ≤ subset ≤ population。按相同单位核对两层分母。屏幕上的连线从选中类别引出。小规模用一单位一点，超过 100 个单位换成占比条。点的顺序没有时间含义。
 
+- 小规模点阵可用 `dot_label` 指明每个点代表的单位。
 - `subset_label` 与 `unit` 对应筛选条件和总体单位。`hit_label` 命名选中的一组，`other_label` 准确命名余项。未知或未核验不能写成失败。
 - `example_label`、`example` 写一个可定位到该组的案例。`branches` 是两组三元组，分别表示分支名称、观察和结果。实际记录、重放、假设要分开标记。两次独立实验若不能共享起点，换成两幅有独立来源的图。
 - 图注交代样本来自哪里，选中子集如何定义。这个模板只展示一个方向的案例。若要解释净收益，再给另一方向的损失量。
 
 ### H　追踪名次变化
 
-[输入示例](../assets/H.json)　用同一行数据记录同一对象在两种排序中的分数。`entries` 每行含唯一 `id`、可辨认的 `label`、数字 `before` 和 `after`，`focus` 是强调对象的 ID。顶层 `before` 和 `after` 是两阶段名称，`item` 标识排名对象，`score_label` 说明分数或单位。
+[RRF 示例](../assets/H.json)　每个 `entries` 对象含唯一的 `id` 和 `label`。`focus` 指定强调项。顶层 `before` 和 `after` 命名两列，`item` 表示排名对象，`score_label` 说明分数或单位。
 
+- 设 `operator: "rrf"` 时，`rankings` 给出三份完整的文档 ID 排列。每份从第一名排到末位。左列融合前两份，右列融合全部三份。脚本按 [Cormack 等人的方法](methods.md)对每个文档累加 `1 / (60 + 名次)`，乘以 1,000 后显示两位小数。显示值相同会拒绝出图。此模式省略逐项分数。新增一份列表会让所有分数增加，不能借此推断相关性提高。
+- 已有两组实测分数时，去掉 `rankings`，设 `operator: "scores"` 或省略算子。每个对象补充数字 `before` 和 `after`。
 - 先用稳定 ID 对齐两侧记录。严禁把两份各自排序后的第 i 行直接拼在一起。模板按分数从大到小排序，支持 2 到 8 个对象，拒绝并列。只提供名次、低分优先或有平局时，先按实际比较规则调整布局。缺失、新增或合并对象要显式表示，只有边际分布时不能连线。
 - 线条表示身份对应，粗细用于强调。示例中绿色项目从第三升至第一，原第一名变成第二。实际动作、标注正确性与最终结果是三个不同字段，只有存在证据时才把它们附到右侧。
 - 需要画分数修正时，先用原始精度验证原值与改变量能重建新值。不要把两套独立分数误画成可加的分量。
 
 ### I　沿主路径展开计算
 
-[输入示例](../assets/I.json)　模板画输入分成两路、汇合后得到输出的结构。`input`、两条 `paths`、`merge` 和 `output` 分别用一对短标签写模块与作用。`insets` 顺序展开下路 `lower` 和汇合点 `merge`，包含标题 `title`、一对 `steps` 和一句简短的 `note`。
+[CLIP 零样本分类](../assets/I.json)　模板画输入分成两路、汇合后得到输出的结构。`input`、两条 `paths`、`merge` 和 `output` 分别用一对短标签写模块与作用。`insets` 顺序展开下路 `lower` 和汇合点 `merge`，包含标题 `title`、一对 `steps` 和一句简短的 `note`。
 
 - 先按代码走一次输入到输出，记录产生中间量的位置，再把有向边接到实际使用位置。虚线引线只表示放大解释。更新箭头和张量传递需用有方向的边区分。存在额外调用、共享权重、缓存或训练专用标签时，写出具体来源和使用阶段。
 - 若实际方法是单链、回路或多路搜索，调整 `pipeline()` 或另绘矢量结构。不要为适配双分支模板虚构第二路。要区分训练和部署时，把监督信号与损失留在训练区，只连到真正更新的模块。
@@ -65,8 +68,8 @@ inkscape out/F.svg --export-filename=out/F.png --export-width=1800
 
 4. 双语图注首句概括比较，再定义对象、分母、证据类型、线型与不确定性。正文点明读者要看什么。面板顺序变化时检查中英引用。若使用 LaTeX PDF 路径，将 `\label` 放在 `\caption` 后，按模板选 `figure` 或 `figure*`。
 
-**虚构示例 F 的引用句**　Figure~\ref{fig:query-example}b shows how a catalog synonym retrieves the book drop guide for a query about returning books after closing.
+**F 图引用句**　Figure~\ref{fig:cot-errors}b shows how converting feet to inches changes the predicted number of pieces.　图~\ref{fig:cot-errors}b 展示了英尺到英寸的换算如何改变预测的铁丝段数。
 
-**英文图注**　Of 50 queries, 20 initially missed the target at rank one. Expansion recovered seven of those 20. One reader’s query illustrates the change. Dots represent queries and are grouped by outcome.
+**英文图注**　Of the 45 PaLM 62B errors reviewed by Wei et al. (2022), 20 involved semantic understanding. Each dot represents one of these 20 questions. PaLM 540B answered six correctly, including the wire problem at right.
 
-**中文图注**　50 条查询中，20 条原先未在首位命中目标。扩展查询后，这 20 条中有 7 条首位命中。右侧以一条读者查询展示变化。每个点代表一条查询，按结果分组。
+**中文图注**　Wei 等人（2022）复核了 PaLM 62B 答错的 45 道题，其中 20 道涉及语义理解错误。每个点代表这 20 道题中的一道。PaLM 540B 答对了其中 6 道，右侧为其中的铁丝分段题。

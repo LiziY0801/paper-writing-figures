@@ -1,16 +1,13 @@
 {
+  "source": "Vaswani et al. (2017), Attention Is All You Need, section 3.2.1, Eq. 1. https://arxiv.org/pdf/1706.03762#page=4",
   "style": "I-compact",
+  "operator": "attention",
   "demo": true,
-  "title": "How phrase expansion changes the first result",
-  "context": "Library search. Append the catalog synonym for the matched pair. Search both queries against the same index and take the higher score per document.",
-  "query": ["return", "books", "after", "closing"],
-  "match": ["after", "closing"],
-  "synonym": ["book", "drop"],
-  "index": "Library index",
-  "entries": [
-    {"id": "hours", "label": "Desk hours", "original": 0.87, "expanded": 0.64},
-    {"id": "loan", "label": "Loan periods", "original": 0.71, "expanded": 0.76},
-    {"id": "drop", "label": "Book drop guide", "original": 0.59, "expanded": 0.94},
-    {"id": "fees", "label": "Late fees", "original": 0.34, "expanded": 0.22}
-  ]
+  "title": "Scaled dot-product self-attention",
+  "context": "One unmasked attention head. Rows of the projected matrices follow the same token sequence. The projected vectors are illustrative.",
+  "tokens": ["Birds", "can", "fly"],
+  "focus": 2,
+  "Q": [[-1, 1], [1, -1], [1, 1]],
+  "K": [[1, 1], [-1, 0], [1, 0]],
+  "V": [[1, 0], [0, 1], [1, 1]]
 }

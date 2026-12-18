@@ -38,7 +38,8 @@ class Canvas:
             "role": "img", "aria-labelledby": "title description"})
         element(self.root, "title", id="title").text = title
         element(self.root, "desc", id="description").text = (
-            ("Synthetic example. " if data["demo"] else "") + context)
+            ("Synthetic example. " if data["demo"] else "") + context
+            + (" " + label(data["source"]) if "source" in data else ""))
         self.group("heading")
         self.rect(0, 0, width, height, WHITE)
         if not heading:

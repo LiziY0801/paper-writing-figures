@@ -1,17 +1,24 @@
 {
+  "source": "Cormack et al. (2009), Reciprocal Rank Fusion, section 1. Invented rankings. https://doi.org/10.1145/1571941.1572114",
   "style": "H",
+  "operator": "rrf",
+  "title": "Reciprocal Rank Fusion (RRF)",
+  "context": "SIGIR 2009",
   "demo": true,
-  "title": "Which document moved to the top?",
-  "context": "One library query",
+  "before": "Two lists",
+  "after": "Three lists",
+  "score_label": "RRF × 1000",
   "item": "Document",
-  "before": "Original query",
-  "after": "With synonyms",
-  "score_label": "Relevance score",
+  "focus": "C",
   "entries": [
-    {"id": "hours", "label": "Desk hours", "before": 0.87, "after": 0.87},
-    {"id": "loan", "label": "Loan periods", "before": 0.71, "after": 0.76},
-    {"id": "drop", "label": "Book drop guide", "before": 0.59, "after": 0.94},
-    {"id": "fees", "label": "Late fees", "before": 0.34, "after": 0.34}
+    {"id": "A", "label": "Document A"},
+    {"id": "B", "label": "Document B"},
+    {"id": "C", "label": "Document C"},
+    {"id": "D", "label": "Document D"}
   ],
-  "focus": "drop"
+  "rankings": [
+    ["A", "B", "C", "D"],
+    ["B", "C", "A", "D"],
+    ["C", "D", "A", "B"]
+  ]
 }

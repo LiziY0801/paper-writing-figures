@@ -60,6 +60,21 @@ def coverage_rows(info):
     return rows
 
 
+def rate_rows(info):
+    """Keep reported percentages separate from exact counts."""
+    rows = info["top_k"]
+    need(isinstance(rows, list) and 2 <= len(rows) <= 5, "Supply 2 to 5 top-k rates")
+    last_k, last_rate = 0, 0
+    for row in rows:
+        need(isinstance(row, list) and len(row) == 2, "Each rate needs [k, percent]")
+        k, rate = row
+        need(type(k) is int and k > last_k and type(rate) in (int, float)
+             and last_rate <= rate <= 100,
+             "Require increasing positive integer k and nondecreasing percentages in [0, 100]")
+        last_k, last_rate = k, rate
+    return rows
+
+
 def case(d):
     labels = strings(d["captions"], 3)
     letters = d.get("letters", True)
@@ -69,13 +84,14 @@ def case(d):
     choices = d["choices"]
     need(isinstance(choices, list) and len(choices) == 2, "Give two choices")
     steps = strings(d["steps"], 3)
-    need(("trace" in d) != ("coverage" in d), "Supply either coverage or trace")
-    chart = "coverage" in d
+    endings = [key for key in ("rates", "coverage", "trace") if key in d]
+    need(len(endings) == 1, "Supply exactly one of rates, coverage or trace")
+    info = d[endings[0]]
+    chart = "trace" not in d
+    rates = "rates" in d
     if chart:
-        info = d["coverage"]
-        rows = coverage_rows(info)
+        rows = rate_rows(info) if rates else coverage_rows(info)
     else:
-        info = d["trace"]
         rows = info["events"]
         need(isinstance(rows, list) and 2 <= len(rows) <= 5, "Give 2 to 5 ordered trace events")
     y = 83 + 25*len(evidence)
@@ -92,11 +108,14 @@ def case(d):
         icons(c)
     left = 55 if d.get("icons", True) else 5
     c.group("task")
-    x, w = (18, 393) if left == 55 else (5, 458)
+    short = len(label(d["task_label"])) == 1
+    x = 5 if short or left == 5 else 18
+    w = (411 if left == 55 else 463) - x
+    split = 31 if short else 70
     c.rect(x, 7, w, 35, WHITE, RULE, 6)
-    c.text(x+9, 24, d["task_label"], 15, GREY, bold=True, width=55)
-    c.line(x+70, 14, x+70, 35, RULE, 1.1)
-    c.text(x+80, 24, d["task"], 15.5, INK, bold=True, width=w-89)
+    c.text(x+9, 24, d["task_label"], 15, GREY, bold=True, width=split-15)
+    c.line(x+split, 14, x+split, 35, RULE, 1.1)
+    c.text(x+split+10, 24, d["task"], 15.5, INK, bold=True, width=w-split-19)
     c.group("evidence")
     c.text(left, 58, d["evidence_label"], 14.5, INK, bold=True, width=269-left)
     source = "Synthetic example" if d["demo"] else d["context"]
@@ -130,10 +149,11 @@ def case(d):
     c.text(234, y+187, d["feedback"], 14.5, GREY, "middle", width=456)
     caption(1, y+210)
     if chart:
-        c.group("coverage")
-        n = info["subset"]
-        c.text(5, foot+7, info["subset_label"], 14.5, INK, bold=True, width=248)
-        den = f"{n:,} of {info['population']:,} {label(info['unit'])}"
+        c.group("rates" if rates else "coverage")
+        n = 100 if rates else info["subset"]
+        name = info["label"] if rates else info["subset_label"]
+        c.text(5, foot+7, name, 14.5, INK, bold=True, width=248)
+        den = info["scope"] if rates else f"{n:,} of {info['population']:,} {label(info['unit'])}"
         c.text(462, foot+7, den, 14, GREY, "end", width=196)
         for i, (k, count) in enumerate(rows):
             cy = foot+34+i*23
@@ -144,7 +164,8 @@ def case(d):
             if count:
                 c.rect(68, cy-6.5, round(294*count/n, 6), 13,
                        "#7DBFAF" if last else MINT, PINE, 1)
-            c.text(462, cy, f"{count:,} / {n:,}", 14.5, PINE if last else GREY,
+            value = f"{count}%" if rates else f"{count:,} / {n:,}"
+            c.text(462, cy, value, 14.5, PINE if last else GREY,
                    "end", last, width=92)
     else:
         c.group("events")

@@ -4,47 +4,45 @@
 
 [English guide](README.en.md) · [15 条可复制提示词](skills/paper-writing-figures/references/prompts.md) · [94 篇读图笔记](skills/paper-writing-figures/references/atlas.csv) · [可编辑插图](examples)
 
-一条查询原先找不到闭馆后的还书说明。扩展检索之后，正确文档排到第一。怎样让读者看清发生了什么，又不把一个例子写成普遍结论？下面用同一组虚构的馆藏检索数据演示。
+下面六张 SVG 根据五篇已发表论文重新绘制。DPR 和 CoT 展示论文中的实例或数据，CLIP 展示推理流程，排名融合和自注意力用自构输入演算。每张图都附有[论文出处、图表位置和数据说明](skills/paper-writing-figures/references/methods.md)。
 
-## 两种新画法
+## 单栏案例图
 
-**单栏案例图**从一个具体任务出发。先看问题、证据和两种选择，再解释是哪一步改变了结果。左图有共同分母，用累计覆盖收尾。右图只跟踪一个查询，展示事件顺序。分段说明可保留字母或单独使用。
+左图用 [DPR 的检索案例](https://aclanthology.org/2020.emnlp-main.550.pdf#page=13)对比两种检索器返回的段落，底部单列 Natural Questions 开发集的[检索准确率](https://aclanthology.org/2020.emnlp-main.550.pdf#page=12)。右图沿着 [CoT 论文中的购物账单](https://proceedings.neurips.cc/paper_files/paper/2022/file/9d5609613524ecf4f15af0f7b31abca4-Supplemental-Conference.pdf#page=3)逐步核对两份答案，读者能看到两者相差的 4 美元是哪一笔费用。
 
-| [累计覆盖版输入](skills/paper-writing-figures/assets/case.json) | [事件版输入](skills/paper-writing-figures/assets/case-trace.json) |
+| [DPR · 案例与总体统计](skills/paper-writing-figures/assets/case.json) | [CoT · 逐步核对一笔订单](skills/paper-writing-figures/assets/case-trace.json) |
 | --- | --- |
-| ![检索案例与同一子集的累计覆盖](examples/case.svg) | ![检索事件与同一份文档的分数变化](examples/case-trace.svg) |
+| ![BM25 和 DPR 检索到的段落及开发集检索准确率](examples/case.svg) | ![两种规模的 PaLM 如何处理同一笔订单的小费](examples/case-trace.svg) |
 
-**紧凑横版 I** 让原始检索走上方旁路，扩展检索沿主行进入合并点。下方解释短语匹配和同一文档的分数合并。
+## 紧凑横版 I · 自注意力
 
-![紧凑横版 I 的检索流程与两处局部计算](examples/I-compact.svg)
+上方沿 [Transformer 的缩放点积注意力公式](https://arxiv.org/pdf/1706.03762#page=4)走完一次计算。下方选定 *fly*，左侧把点积换成权重，右侧沿用相同的词序展示每个值向量的贡献。输入向量为教学构造。
 
-[两种版式的画法和配色](skills/paper-writing-figures/references/layouts.md) · [横版输入](skills/paper-writing-figures/assets/I-compact.json) · [可复制提示词 14 和 15](skills/paper-writing-figures/references/prompts.md)
+![以 fly 为查询的自注意力计算和加权求和](examples/I-compact.svg)
 
-## 从一段结果开始
+[构图与配色](skills/paper-writing-figures/references/layouts.md) · [横版输入](skills/paper-writing-figures/assets/I-compact.json) · [提示词 14 和 15](skills/paper-writing-figures/references/prompts.md)
 
-**English**　Across 50 queries, the number of correct first results rose from 30 to 34. Expansion brought the correct document to the top for seven queries and displaced it for three.
+## F · 一类错误中，有多少题换用大模型后答对了？
 
-**中文**　50 条查询中，首位命中的数量从 30 条增至 34 条。扩展查询让 7 条原先未命中的查询首位命中，也让 3 条原先命中的查询失去了首位。
+![CoT 错误分析，左侧是 20 道语义理解错误，右侧是一道铁丝分段题](examples/F.svg)
 
-**核对**　首位命中率从 60% 升到 68%，提升 8 个百分点。单看这两个百分数只能算净增 4 条。要写出新增 7 条、损失 3 条，还要核对逐条配对记录。
+**English**　Wei et al. classified 20 of the 45 PaLM 62B errors they reviewed as semantic errors. PaLM 540B answered six of those 20 questions correctly.
 
-### F　这个案例有多常见？
+**中文**　Wei 等人复核了 PaLM 62B 答错的 45 道题，其中 20 道属于语义理解错误。PaLM 540B 答对了这 20 道中的 6 道。
 
-![F 图用 20 个查询的点阵和一个具体问题解释找回的 7 条查询](examples/F.svg)
+每个点代表一道题。右侧取其中一例，展示单位换算怎样改变答案。分母限定为这 20 道题。[原文补充材料图 9–10](https://proceedings.neurips.cc/paper_files/paper/2022/file/9d5609613524ecf4f15af0f7b31abca4-Supplemental-Conference.pdf#page=2) · [F 输入](skills/paper-writing-figures/assets/F.json)
 
-从 50 条查询中筛出原先未命中的 20 条，只在这 20 条里数新增命中。右侧把同一条输入的两种返回结果排在一起。查看 [F 输入](skills/paper-writing-figures/assets/F.json)。
+## H · 多融合一份排名，哪份文档升到了第一？
 
-### H　同一个对象去了哪里？
+![用三份自构排名演算 RRF，文档 C 从第三升至第一](examples/H.svg)
 
-![H 图按同一文档追踪名次，夜间还书说明从第三升至第一](examples/H.svg)
+沿绿色曲线看文档 C。脚本按 [Reciprocal Rank Fusion](https://doi.org/10.1145/1571941.1572114) 计算两份和三份排名的融合结果，分数放大 1,000 倍显示。多加一份排名会让每份文档都多一项得分，跨列应看名次变化。[H 输入](skills/paper-writing-figures/assets/H.json)
 
-用稳定 ID 连接前后的文档。名次交给纵向位置、身份交给文字和曲线。查看 [H 输入](skills/paper-writing-figures/assets/H.json)。
+## I · CLIP 如何从图像和类别名称得到预测？
 
-### I　结果在哪一步发生变化？
+![CLIP 零样本图像分类及类别提示、余弦相似度两处细节](examples/I.svg)
 
-![I 图在主流程下方展开同义词检索和重复文档合并](examples/I.svg)
-
-先沿主线读完输入到输出，再看同义词与去重规则。两次检索给同一文档的分数分别为 0.59 和 0.94，合并后取较高值。查看 [I 输入](skills/paper-writing-figures/assets/I.json)。
+沿两条分支看图像和类别文本如何变成向量，再看模型如何按余弦相似度选出类别。下方展开类别提示与向量比较。[CLIP 原文图 1](https://proceedings.mlr.press/v139/radford21a/radford21a.pdf#page=2) · [I 输入](skills/paper-writing-figures/assets/I.json)
 
 ## 安装
 
@@ -91,7 +89,7 @@ python skills/paper-writing-figures/scripts/paired_outcomes.py skills/paper-writ
 python -m unittest discover -s tests
 ```
 
-六张 SVG 中的文字和图形可继续编辑。渲染器适合示例中的布局，真实计算若有不同的分支、平局或候选增删，请按指南调整结构。配对统计脚本另用一组 12 条查询、两个种子的虚构数据演示分层抽样，与上方 50 条查询的例子相互独立。
+六张 SVG 中的文字和图形可继续编辑。渲染器适合示例中的布局，真实计算若有不同的分支、平局或候选增删，请按指南调整结构。配对统计脚本另用一组 12 条查询、两个种子的虚构数据演示分层抽样，与上方六张图相互独立。
 
 ## 图例来源与适用范围
 

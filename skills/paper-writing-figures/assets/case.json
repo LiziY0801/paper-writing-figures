@@ -1,34 +1,33 @@
 {
+  "source": "Karpukhin et al. (2020), Dense Passage Retrieval for Open-Domain Question Answering. Passage example from Table 7. Independent NQ development rates from Table 5, Gold row. https://aclanthology.org/2020.emnlp-main.550.pdf#page=12",
   "style": "case",
-  "title": "Which document answers the reader's question?",
-  "context": "Library search",
-  "demo": true,
+  "title": "Dense passage retrieval (DPR) and BM25",
+  "context": "DPR · EMNLP 2020",
+  "demo": false,
   "letters": true,
   "icons": true,
-  "task_label": "Query",
-  "task": "Where can I return books after closing?",
-  "evidence_label": "Catalog excerpts",
+  "task_label": "Q",
+  "task": "What body of water separates England and Ireland?",
+  "evidence_label": "Retrieved passages",
   "excerpts": [
-    ["Desk hours", "The desk closes at 6 pm."],
-    ["Book drop guide", "Use the book drop after hours."]
+    ["BM25", "Cycling teams in both countries"],
+    ["DPR", "The Irish Sea and its channels"]
   ],
   "choices": [
-    ["Original result", "Desk hours"],
-    ["With expansion", "Book drop guide"]
+    ["BM25 passage title", "British Cycling"],
+    ["DPR passage title", "Irish Sea"]
   ],
-  "mechanism_label": "Catalog synonym",
-  "steps": ["after closing", "book drop", "2nd lookup"],
-  "feedback": "The guide moves from rank 3 to rank 1.",
-  "coverage": {
-    "unit": "queries",
-    "population": 50,
-    "subset_label": "Initially missed at rank 1",
-    "subset": 20,
-    "top_k": [[1, 7], [2, 11], [3, 15]]
+  "mechanism_label": "Dense passage retrieval",
+  "steps": ["Encode query", "Dot products", "Rank passages"],
+  "feedback": "Each query vector is compared with stored passage vectors.",
+  "rates": {
+    "label": "NQ dev · 8,757 questions",
+    "scope": "Gold training · Table 5",
+    "top_k": [[1, 44.9], [5, 66.8], [20, 78.1], [100, 85.0]]
   },
   "captions": [
-    "A closing time or a return location?",
-    "A synonym changes the top result",
-    "Top-k coverage after expansion"
+    "Two passages for the same question",
+    "How DPR selects a passage",
+    "Questions with an answer in the top k"
   ]
 }

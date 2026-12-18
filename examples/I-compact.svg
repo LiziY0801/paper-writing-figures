@@ -1,201 +1,203 @@
 <?xml version='1.0' encoding='utf-8'?>
 <svg xmlns="http://www.w3.org/2000/svg" width="486pt" height="132pt" viewBox="0 0 972 264" role="img" aria-labelledby="title description">
-  <title id="title">How phrase expansion changes the first result</title>
-  <desc id="description">Synthetic example. Library search. Append the catalog synonym for the matched pair. Search both queries against the same index and take the higher score per document.</desc>
+  <title id="title">Scaled dot-product self-attention</title>
+  <desc id="description">Synthetic example. One unmasked attention head. Rows of the projected matrices follow the same token sequence. The projected vectors are illustrative. Vaswani et al. (2017), Attention Is All You Need, section 3.2.1, Eq. 1. https://arxiv.org/pdf/1706.03762#page=4</desc>
   <g id="heading">
     <rect x="0" y="0" width="972" height="264" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.4" />
   </g>
-  <g id="query-split">
-    <text x="57" y="24.1" fill="#26272B" font-family="Arial, Helvetica, sans-serif" font-size="15" text-anchor="middle" font-weight="bold">Reader query</text>
-    <rect x="13" y="40" width="105" height="49" rx="1.5" fill="#FFFFFF" stroke="#99A5A9" stroke-width="1.4" />
-    <rect x="9" y="44" width="105" height="49" rx="1.5" fill="#FFFFFF" stroke="#99A5A9" stroke-width="1.4" />
-    <rect x="5" y="48" width="105" height="49" rx="1.5" fill="#FFFFFF" stroke="#525259" stroke-width="1.4" />
-    <text x="57.5" y="67.76" fill="#26272B" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" font-weight="normal">return books</text>
-    <text x="57.5" y="86.76" fill="#26272B" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" font-weight="normal">after closing</text>
-    <line x1="111" y1="73" x2="156" y2="73" stroke="#525259" stroke-width="2" stroke-dasharray="none" />
-    <polygon points="163,73 155,68.7 155,77.3" fill="#525259" />
-    <circle cx="137" cy="73" r="2.8" fill="#525259" stroke="none" stroke-width="1.6" />
-    <path d="M137 73 V17 H177" stroke="#525259" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
-    <text x="233" y="21.76" fill="#525259" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" font-weight="bold">Original query</text>
-    <line x1="289" y1="17" x2="307" y2="17" stroke="#525259" stroke-width="2" stroke-dasharray="none" />
-    <polygon points="314,17 306,12.7 306,21.3" fill="#525259" />
+  <g id="shared-sequence">
+    <text x="37" y="16.76" fill="#26272B" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" font-weight="bold">Sequence</text>
+    <rect x="4" y="29" width="67" height="22" rx="0" fill="#FFFFFF" stroke="#BBC5C8" stroke-width="1.4" />
+    <text x="37.5" y="44.76" fill="#525259" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" font-weight="normal">Birds</text>
+    <rect x="4" y="58" width="67" height="22" rx="0" fill="#FFFFFF" stroke="#BBC5C8" stroke-width="1.4" />
+    <text x="37.5" y="73.76" fill="#525259" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" font-weight="normal">can</text>
+    <rect x="4" y="87" width="67" height="22" rx="0" fill="#E7F2EF" stroke="#006761" stroke-width="1.4" />
+    <text x="37.5" y="102.76" fill="#006761" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" font-weight="bold">fly</text>
+    <line x1="71" y1="69" x2="91" y2="69" stroke="#525259" stroke-width="1.5" stroke-dasharray="none" />
+    <line x1="91" y1="19" x2="91" y2="95" stroke="#525259" stroke-width="1.5" stroke-dasharray="none" />
+    <circle cx="91" cy="69" r="2.6" fill="#525259" stroke="none" stroke-width="1.6" />
   </g>
-  <g id="adjacent-pair-match">
-    <text x="213" y="42.76" fill="#26272B" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" font-weight="bold">Adjacent pairs</text>
-    <line x1="182" y1="52" x2="245" y2="59" stroke="#99A5A9" stroke-width="1.1" stroke-dasharray="none" />
-    <line x1="182" y1="66" x2="245" y2="59" stroke="#99A5A9" stroke-width="1.1" stroke-dasharray="none" />
-    <circle cx="247" cy="59" r="4.7" fill="#FFFFFF" stroke="#99A5A9" stroke-width="1.6" />
-    <line x1="182" y1="66" x2="245" y2="73" stroke="#99A5A9" stroke-width="1.1" stroke-dasharray="none" />
-    <line x1="182" y1="80" x2="245" y2="73" stroke="#99A5A9" stroke-width="1.1" stroke-dasharray="none" />
-    <circle cx="247" cy="73" r="4.7" fill="#FFFFFF" stroke="#99A5A9" stroke-width="1.6" />
-    <line x1="182" y1="80" x2="245" y2="87" stroke="#006761" stroke-width="1.65" stroke-dasharray="none" />
-    <line x1="182" y1="94" x2="245" y2="87" stroke="#006761" stroke-width="1.65" stroke-dasharray="none" />
-    <circle cx="247" cy="87" r="4.7" fill="#006761" stroke="#006761" stroke-width="1.6" />
-    <rect x="170" y="47" width="13" height="10" rx="0" fill="#FFFFFF" stroke="#525259" stroke-width="1.4" />
-    <rect x="170" y="61" width="13" height="10" rx="0" fill="#FFFFFF" stroke="#525259" stroke-width="1.4" />
-    <rect x="170" y="75" width="13" height="10" rx="0" fill="#B7D6CE" stroke="#006761" stroke-width="1.4" />
-    <rect x="170" y="89" width="13" height="10" rx="0" fill="#B7D6CE" stroke="#006761" stroke-width="1.4" />
-    <text x="211" y="115.76" fill="#006761" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" font-weight="bold">Phrase match</text>
-    <path d="M255 87 H274 V73" stroke="#006761" stroke-width="1.65" fill="none" stroke-linecap="round" stroke-linejoin="round" />
-    <line x1="274" y1="73" x2="293" y2="73" stroke="#006761" stroke-width="2" stroke-dasharray="none" />
-    <polygon points="300,73 292,68.7 292,77.3" fill="#006761" />
+  <g id="projection-V">
+    <line x1="91" y1="19" x2="108" y2="19" stroke="#525259" stroke-width="2" stroke-dasharray="none" />
+    <polygon points="115,19 107,14.7 107,23.3" fill="#525259" />
+    <text x="129" y="24.78" fill="#26272B" font-family="Times New Roman, Times, serif" font-size="17" text-anchor="middle" font-weight="bold">V</text>
+    <rect x="146" y="7" width="56" height="24" rx="0" fill="#FFFFFF" stroke="#BBC5C8" stroke-width="1.4" />
+    <text x="174" y="23.76" fill="#525259" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" font-weight="normal">[1, 0]</text>
+    <rect x="205" y="7" width="56" height="24" rx="0" fill="#FFFFFF" stroke="#BBC5C8" stroke-width="1.4" />
+    <text x="233" y="23.76" fill="#525259" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" font-weight="normal">[0, 1]</text>
+    <rect x="264" y="7" width="56" height="24" rx="0" fill="#FFFFFF" stroke="#BBC5C8" stroke-width="1.4" />
+    <text x="292" y="23.76" fill="#525259" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" font-weight="normal">[1, 1]</text>
   </g>
-  <g id="query-expansion">
-    <rect x="320" y="10" width="13" height="14" rx="0" fill="#525259" stroke="none" stroke-width="1.4" />
-    <rect x="336" y="10" width="13" height="14" rx="0" fill="#99A5A9" stroke="none" stroke-width="1.4" />
-    <rect x="352" y="10" width="13" height="14" rx="0" fill="#525259" stroke="none" stroke-width="1.4" />
-    <rect x="368" y="10" width="13" height="14" rx="0" fill="#99A5A9" stroke="none" stroke-width="1.4" />
-    <line x1="390" y1="17" x2="429" y2="17" stroke="#525259" stroke-width="2" stroke-dasharray="none" />
-    <polygon points="436,17 428,12.7 428,21.3" fill="#525259" />
-    <rect x="304" y="66" width="13" height="14" rx="0" fill="#525259" stroke="none" stroke-width="1.4" />
-    <rect x="320" y="66" width="13" height="14" rx="0" fill="#99A5A9" stroke="none" stroke-width="1.4" />
-    <rect x="336" y="66" width="13" height="14" rx="0" fill="#525259" stroke="none" stroke-width="1.4" />
-    <rect x="352" y="66" width="13" height="14" rx="0" fill="#99A5A9" stroke="none" stroke-width="1.4" />
-    <rect x="368" y="66" width="13" height="14" rx="0" fill="#006761" stroke="none" stroke-width="1.4" />
-    <rect x="384" y="66" width="13" height="14" rx="0" fill="#006761" stroke="none" stroke-width="1.4" />
-    <line x1="406" y1="73" x2="429" y2="73" stroke="#006761" stroke-width="2" stroke-dasharray="none" />
-    <polygon points="436,73 428,68.7 428,77.3" fill="#006761" />
-    <text x="352" y="51.76" fill="#006761" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" font-weight="bold">Append synonym</text>
-    <path d="M368 61 V57 H397 V61" stroke="#006761" stroke-width="1.25" fill="none" stroke-linecap="round" stroke-linejoin="round" />
-    <text x="352" y="103.76" fill="#006761" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" font-weight="normal">Expanded query</text>
+  <g id="projection-K">
+    <line x1="91" y1="57" x2="108" y2="57" stroke="#525259" stroke-width="2" stroke-dasharray="none" />
+    <polygon points="115,57 107,52.7 107,61.3" fill="#525259" />
+    <text x="129" y="62.78" fill="#26272B" font-family="Times New Roman, Times, serif" font-size="17" text-anchor="middle" font-weight="bold">K</text>
+    <rect x="146" y="45" width="56" height="24" rx="0" fill="#FFFFFF" stroke="#BBC5C8" stroke-width="1.4" />
+    <text x="174" y="61.76" fill="#525259" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" font-weight="normal">[1, 1]</text>
+    <rect x="205" y="45" width="56" height="24" rx="0" fill="#FFFFFF" stroke="#BBC5C8" stroke-width="1.4" />
+    <text x="233" y="61.76" fill="#525259" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" font-weight="normal">[−1, 0]</text>
+    <rect x="264" y="45" width="56" height="24" rx="0" fill="#FFFFFF" stroke="#BBC5C8" stroke-width="1.4" />
+    <text x="292" y="61.76" fill="#525259" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" font-weight="normal">[1, 0]</text>
   </g>
-  <g id="shared-index">
-    <rect x="448" y="3" width="106" height="83" rx="1.5" fill="#FFFFFF" stroke="#99A5A9" stroke-width="1.4" />
-    <rect x="444" y="7" width="106" height="83" rx="1.5" fill="#FFFFFF" stroke="#99A5A9" stroke-width="1.4" />
-    <rect x="440" y="11" width="106" height="83" rx="1.5" fill="#FFFFFF" stroke="#525259" stroke-width="1.4" />
-    <line x1="465" y1="28" x2="486" y2="28" stroke="#525259" stroke-width="1.65" stroke-dasharray="none" />
-    <line x1="465" y1="35" x2="483" y2="35" stroke="#525259" stroke-width="1.65" stroke-dasharray="none" />
-    <line x1="465" y1="42" x2="480" y2="42" stroke="#525259" stroke-width="1.65" stroke-dasharray="none" />
-    <circle cx="501" cy="33" r="11" fill="#FFFFFF" stroke="#525259" stroke-width="1.6" />
-    <line x1="509" y1="41" x2="519" y2="51" stroke="#525259" stroke-width="3" stroke-dasharray="none" />
-    <text x="493" y="66.76" fill="#26272B" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" font-weight="bold">Library index</text>
-    <text x="493" y="85.76" fill="#525259" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" font-weight="normal">Search twice</text>
+  <g id="projection-Q">
+    <line x1="91" y1="95" x2="108" y2="95" stroke="#525259" stroke-width="2" stroke-dasharray="none" />
+    <polygon points="115,95 107,90.7 107,99.3" fill="#525259" />
+    <text x="129" y="100.78" fill="#26272B" font-family="Times New Roman, Times, serif" font-size="17" text-anchor="middle" font-weight="bold">Q</text>
+    <rect x="146" y="83" width="56" height="24" rx="0" fill="#FFFFFF" stroke="#BBC5C8" stroke-width="1.4" />
+    <text x="174" y="99.76" fill="#525259" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" font-weight="normal">[−1, 1]</text>
+    <rect x="205" y="83" width="56" height="24" rx="0" fill="#FFFFFF" stroke="#BBC5C8" stroke-width="1.4" />
+    <text x="233" y="99.76" fill="#525259" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" font-weight="normal">[1, −1]</text>
+    <rect x="264" y="83" width="56" height="24" rx="0" fill="#E7F2EF" stroke="#006761" stroke-width="1.4" />
+    <text x="292" y="99.76" fill="#006761" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" font-weight="bold">[1, 1]</text>
   </g>
-  <g id="score-vectors">
-    <line x1="557" y1="17" x2="575" y2="17" stroke="#525259" stroke-width="2" stroke-dasharray="none" />
-    <polygon points="582,17 574,12.7 574,21.3" fill="#525259" />
-    <rect x="587" y="3" width="86" height="5" rx="0" fill="#ECEEEE" stroke="none" stroke-width="1.4" />
-    <rect x="587" y="3" width="74.82" height="5" rx="0" fill="#525259" stroke="none" stroke-width="1.4" />
-    <rect x="587" y="11" width="86" height="5" rx="0" fill="#ECEEEE" stroke="none" stroke-width="1.4" />
-    <rect x="587" y="11" width="61.06" height="5" rx="0" fill="#525259" stroke="none" stroke-width="1.4" />
-    <rect x="587" y="19" width="86" height="5" rx="0" fill="#ECEEEE" stroke="none" stroke-width="1.4" />
-    <rect x="587" y="19" width="50.74" height="5" rx="0" fill="#525259" stroke="none" stroke-width="1.4" />
-    <rect x="587" y="27" width="86" height="5" rx="0" fill="#ECEEEE" stroke="none" stroke-width="1.4" />
-    <rect x="587" y="27" width="29.24" height="5" rx="0" fill="#525259" stroke="none" stroke-width="1.4" />
-    <text x="630" y="47.76" fill="#525259" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" font-weight="normal">Original</text>
-    <line x1="557" y1="73" x2="575" y2="73" stroke="#006761" stroke-width="2" stroke-dasharray="none" />
-    <polygon points="582,73 574,68.7 574,77.3" fill="#006761" />
-    <rect x="587" y="59" width="86" height="5" rx="0" fill="#ECEEEE" stroke="none" stroke-width="1.4" />
-    <rect x="587" y="59" width="55.04" height="5" rx="0" fill="#006761" stroke="none" stroke-width="1.4" />
-    <rect x="587" y="67" width="86" height="5" rx="0" fill="#ECEEEE" stroke="none" stroke-width="1.4" />
-    <rect x="587" y="67" width="65.36" height="5" rx="0" fill="#006761" stroke="none" stroke-width="1.4" />
-    <rect x="587" y="75" width="86" height="5" rx="0" fill="#ECEEEE" stroke="none" stroke-width="1.4" />
-    <rect x="587" y="75" width="80.84" height="5" rx="0" fill="#006761" stroke="none" stroke-width="1.4" />
-    <rect x="587" y="83" width="86" height="5" rx="0" fill="#ECEEEE" stroke="none" stroke-width="1.4" />
-    <rect x="587" y="83" width="18.92" height="5" rx="0" fill="#006761" stroke="none" stroke-width="1.4" />
-    <text x="630" y="103.76" fill="#006761" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" font-weight="normal">Expanded</text>
+  <g id="value-bypass">
+    <line x1="325" y1="19" x2="458" y2="19" stroke="#525259" stroke-width="1.5" stroke-dasharray="none" />
+    <text x="536" y="23.76" fill="#525259" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" font-weight="bold">Value vectors</text>
+    <path d="M612 19 H768 V50" stroke="#525259" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+    <polygon points="768,58 764,50 772,50" fill="#525259" />
   </g>
-  <g id="per-document-maximum">
-    <path d="M679 17 H747" stroke="#525259" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
-    <line x1="747" y1="17" x2="747" y2="49" stroke="#525259" stroke-width="1.4" stroke-dasharray="none" />
-    <polygon points="747,55 743.7,48 750.3,48" fill="#525259" />
-    <line x1="679" y1="73" x2="708" y2="73" stroke="#006761" stroke-width="2" stroke-dasharray="none" />
-    <polygon points="715,73 707,68.7 707,77.3" fill="#006761" />
-    <ellipse cx="747" cy="73" rx="27" ry="16" stroke="#26272B" fill="#FFFFFF" stroke-width="1.6" />
-    <text x="747" y="77.44" fill="#26272B" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold">max</text>
-    <text x="747" y="109.76" fill="#26272B" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" font-weight="bold">Per document</text>
-    <line x1="778" y1="73" x2="798" y2="73" stroke="#525259" stroke-width="2" stroke-dasharray="none" />
-    <polygon points="805,73 797,68.7 797,77.3" fill="#525259" />
+  <g id="query-key-product">
+    <path d="M325 57 H347 V46 H372 V58" stroke="#525259" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+    <polygon points="372,65 368,58 376,58" fill="#525259" />
+    <path d="M325 95 H341 V78" stroke="#006761" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+    <line x1="341" y1="78" x2="351" y2="78" stroke="#006761" stroke-width="2" stroke-dasharray="none" />
+    <polygon points="358,78 350,73.7 350,82.3" fill="#006761" />
+    <circle cx="372" cy="78" r="12" fill="#FFFFFF" stroke="#26272B" stroke-width="1.6" />
+    <line x1="367" y1="73" x2="377" y2="83" stroke="#26272B" stroke-width="1.9" stroke-dasharray="none" />
+    <line x1="367" y1="83" x2="377" y2="73" stroke="#26272B" stroke-width="1.9" stroke-dasharray="none" />
+    <text x="372" y="114.1" fill="#26272B" font-family="Arial, Helvetica, sans-serif" font-size="15" text-anchor="middle" font-weight="bold">QKᵀ</text>
+    <line x1="387" y1="78" x2="431" y2="78" stroke="#525259" stroke-width="2" stroke-dasharray="none" />
+    <polygon points="438,78 430,73.7 430,82.3" fill="#525259" />
+    <text x="412" y="63.76" fill="#26272B" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" font-weight="normal">÷ √2</text>
   </g>
-  <g id="sorted-results">
-    <text x="885" y="19.1" fill="#26272B" font-family="Arial, Helvetica, sans-serif" font-size="15" text-anchor="middle" font-weight="bold">Sort by score</text>
-    <rect x="810" y="33" width="43" height="7" rx="0" fill="#ECEEEE" stroke="none" stroke-width="1.4" />
-    <rect x="810" y="33" width="37.41" height="7" rx="0" fill="#784061" stroke="none" stroke-width="1.4" />
-    <rect x="909" y="46" width="43" height="7" rx="0" fill="#ECEEEE" stroke="none" stroke-width="1.4" />
-    <rect x="909" y="46" width="37.41" height="7" rx="0" fill="#784061" stroke="none" stroke-width="1.4" />
-    <rect x="810" y="46" width="43" height="7" rx="0" fill="#ECEEEE" stroke="none" stroke-width="1.4" />
-    <rect x="810" y="46" width="32.68" height="7" rx="0" fill="#99A5A9" stroke="none" stroke-width="1.4" />
-    <rect x="909" y="59" width="43" height="7" rx="0" fill="#ECEEEE" stroke="none" stroke-width="1.4" />
-    <rect x="909" y="59" width="32.68" height="7" rx="0" fill="#99A5A9" stroke="none" stroke-width="1.4" />
-    <rect x="810" y="59" width="43" height="7" rx="0" fill="#ECEEEE" stroke="none" stroke-width="1.4" />
-    <rect x="810" y="59" width="40.42" height="7" rx="0" fill="#006761" stroke="none" stroke-width="1.4" />
-    <rect x="909" y="33" width="43" height="7" rx="0" fill="#ECEEEE" stroke="none" stroke-width="1.4" />
-    <rect x="909" y="33" width="40.42" height="7" rx="0" fill="#006761" stroke="none" stroke-width="1.4" />
-    <rect x="810" y="72" width="43" height="7" rx="0" fill="#ECEEEE" stroke="none" stroke-width="1.4" />
-    <rect x="810" y="72" width="14.62" height="7" rx="0" fill="#99A5A9" stroke="none" stroke-width="1.4" />
-    <rect x="909" y="72" width="43" height="7" rx="0" fill="#ECEEEE" stroke="none" stroke-width="1.4" />
-    <rect x="909" y="72" width="14.62" height="7" rx="0" fill="#99A5A9" stroke="none" stroke-width="1.4" />
-    <path d="M857 75.5 C877 75.5 885 75.5 905 75.5" stroke="#FFFFFF" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
-    <path d="M857 75.5 C877 75.5 885 75.5 905 75.5" stroke="#99A5A9" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
-    <path d="M857 49.5 C877 49.5 885 62.5 905 62.5" stroke="#FFFFFF" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
-    <path d="M857 49.5 C877 49.5 885 62.5 905 62.5" stroke="#99A5A9" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
-    <path d="M857 36.5 C877 36.5 885 49.5 905 49.5" stroke="#FFFFFF" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
-    <path d="M857 36.5 C877 36.5 885 49.5 905 49.5" stroke="#784061" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
-    <path d="M857 62.5 C877 62.5 885 36.5 905 36.5" stroke="#FFFFFF" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
-    <path d="M857 62.5 C877 62.5 885 36.5 905 36.5" stroke="#006761" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
-    <path d="M956 36 L960 40 L967 32" stroke="#006761" stroke-width="2.25" fill="none" stroke-linecap="round" stroke-linejoin="round" />
-    <text x="885" y="108.1" fill="#006761" font-family="Arial, Helvetica, sans-serif" font-size="15" text-anchor="middle" font-weight="bold">Book drop guide</text>
+  <g id="scaled-scores">
+    <rect x="445" y="49" width="22" height="14" rx="0" fill="#eeeeee" stroke="none" stroke-width="1.4" />
+    <rect x="469" y="49" width="22" height="14" rx="0" fill="#77aaa8" stroke="none" stroke-width="1.4" />
+    <rect x="493" y="49" width="22" height="14" rx="0" fill="#b397a8" stroke="none" stroke-width="1.4" />
+    <rect x="445" y="65" width="22" height="14" rx="0" fill="#eeeeee" stroke="none" stroke-width="1.4" />
+    <rect x="469" y="65" width="22" height="14" rx="0" fill="#b397a8" stroke="none" stroke-width="1.4" />
+    <rect x="493" y="65" width="22" height="14" rx="0" fill="#77aaa8" stroke="none" stroke-width="1.4" />
+    <rect x="445" y="81" width="22" height="14" rx="0" fill="#006761" stroke="none" stroke-width="1.4" />
+    <rect x="469" y="81" width="22" height="14" rx="0" fill="#b397a8" stroke="none" stroke-width="1.4" />
+    <rect x="493" y="81" width="22" height="14" rx="0" fill="#77aaa8" stroke="none" stroke-width="1.4" />
+    <rect x="443" y="79" width="74" height="18" stroke="#26272B" stroke-width="1.35" fill="none" />
+    <text x="480" y="114.76" fill="#26272B" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" font-weight="bold">Scaled scores</text>
   </g>
-  <g id="phrase-detail">
-    <line x1="4" y1="124" x2="968" y2="124" stroke="#BCC5C8" stroke-width="1.15" stroke-dasharray="none" />
-    <line x1="478" y1="131" x2="478" y2="259" stroke="#BCC5C8" stroke-width="1.15" stroke-dasharray="none" />
-    <text x="5" y="145.78" fill="#26272B" font-family="Times New Roman, Times, serif" font-size="17" text-anchor="start" font-weight="bold">Query expansion</text>
-    <text x="463" y="144.76" fill="#525259" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="end" font-weight="normal">Synthetic example</text>
-    <rect x="5" y="158" width="111" height="24" rx="0" fill="#FFFFFF" stroke="#BCC5C8" stroke-width="1.4" />
-    <text x="60.5" y="174.76" fill="#525259" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" font-weight="normal">return</text>
-    <rect x="120" y="158" width="111" height="24" rx="0" fill="#FFFFFF" stroke="#BCC5C8" stroke-width="1.4" />
-    <text x="175.5" y="174.76" fill="#525259" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" font-weight="normal">books</text>
-    <rect x="235" y="158" width="111" height="24" rx="0" fill="#E7F2EF" stroke="#B7D6CE" stroke-width="1.4" />
-    <text x="290.5" y="174.76" fill="#006761" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" font-weight="bold">after</text>
-    <rect x="350" y="158" width="111" height="24" rx="0" fill="#E7F2EF" stroke="#B7D6CE" stroke-width="1.4" />
-    <text x="405.5" y="174.76" fill="#006761" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" font-weight="bold">closing</text>
-    <path d="M238 186 v5 h220 v-5" stroke="#006761" stroke-width="1.35" fill="none" stroke-linecap="round" stroke-linejoin="round" />
-    <line x1="348" y1="191" x2="348" y2="198" stroke="#006761" stroke-width="1.4" stroke-dasharray="none" />
-    <polygon points="348,204 344.7,197 351.3,197" fill="#006761" />
-    <text x="348" y="216.76" fill="#006761" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" font-weight="bold">Catalog synonym</text>
-    <text x="5" y="248.76" fill="#26272B" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="start" font-weight="bold">Search</text>
-    <text x="69" y="248.76" fill="#525259" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="start" font-weight="normal">return books after closing</text>
-    <text x="294" y="249.44" fill="#006761" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold">+</text>
-    <rect x="310" y="231" width="151" height="26" rx="0" fill="#E7F2EF" stroke="none" stroke-width="1.4" />
-    <text x="385.5" y="249.1" fill="#006761" font-family="Arial, Helvetica, sans-serif" font-size="15" text-anchor="middle" font-weight="bold">book drop</text>
+  <g id="row-softmax">
+    <line x1="523" y1="72" x2="629" y2="72" stroke="#006761" stroke-width="2" stroke-dasharray="none" />
+    <polygon points="636,72 628,67.7 628,76.3" fill="#006761" />
+    <text x="580" y="59.76" fill="#006761" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" font-weight="bold">Softmax</text>
+    <text x="580" y="92.76" fill="#525259" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" font-weight="normal">by row</text>
+    <rect x="643" y="49" width="22" height="14" rx="0" fill="#aac8c6" stroke="none" stroke-width="1.4" />
+    <rect x="667" y="49" width="22" height="14" rx="0" fill="#65a09d" stroke="none" stroke-width="1.4" />
+    <rect x="691" y="49" width="22" height="14" rx="0" fill="#cddbda" stroke="none" stroke-width="1.4" />
+    <rect x="643" y="65" width="22" height="14" rx="0" fill="#aac8c6" stroke="none" stroke-width="1.4" />
+    <rect x="667" y="65" width="22" height="14" rx="0" fill="#cddbda" stroke="none" stroke-width="1.4" />
+    <rect x="691" y="65" width="22" height="14" rx="0" fill="#65a09d" stroke="none" stroke-width="1.4" />
+    <rect x="643" y="81" width="22" height="14" rx="0" fill="#5a9a97" stroke="none" stroke-width="1.4" />
+    <rect x="667" y="81" width="22" height="14" rx="0" fill="#dce4e4" stroke="none" stroke-width="1.4" />
+    <rect x="691" y="81" width="22" height="14" rx="0" fill="#a5c5c3" stroke="none" stroke-width="1.4" />
+    <rect x="641" y="79" width="74" height="18" stroke="#26272B" stroke-width="1.35" fill="none" />
+    <text x="678" y="114.76" fill="#006761" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" font-weight="bold">Weights A</text>
   </g>
-  <g id="merge-detail">
-    <text x="493" y="145.78" fill="#26272B" font-family="Times New Roman, Times, serif" font-size="17" text-anchor="start" font-weight="bold">Score by document</text>
-    <text x="967" y="144.76" fill="#525259" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="end" font-weight="normal">Higher score retained</text>
-    <text x="493" y="169.76" fill="#525259" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="start" font-weight="bold">Document</text>
-    <text x="706" y="169.76" fill="#525259" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="end" font-weight="bold">Original</text>
-    <text x="805" y="169.76" fill="#525259" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="end" font-weight="bold">Expanded</text>
-    <text x="898" y="169.76" fill="#525259" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="end" font-weight="bold">Maximum</text>
-    <text x="964" y="169.76" fill="#525259" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="end" font-weight="bold">Rank</text>
-    <line x1="493" y1="177" x2="967" y2="177" stroke="#BCC5C8" stroke-width="1.1" stroke-dasharray="none" />
+  <g id="value-product">
+    <line x1="720" y1="72" x2="747" y2="72" stroke="#006761" stroke-width="2" stroke-dasharray="none" />
+    <polygon points="754,72 746,67.7 746,76.3" fill="#006761" />
+    <circle cx="768" cy="72" r="12" fill="#FFFFFF" stroke="#26272B" stroke-width="1.6" />
+    <line x1="763" y1="67" x2="773" y2="77" stroke="#26272B" stroke-width="1.9" stroke-dasharray="none" />
+    <line x1="763" y1="77" x2="773" y2="67" stroke="#26272B" stroke-width="1.9" stroke-dasharray="none" />
+    <text x="768" y="115.1" fill="#26272B" font-family="Arial, Helvetica, sans-serif" font-size="15" text-anchor="middle" font-weight="bold">AV</text>
+    <line x1="784" y1="72" x2="809" y2="72" stroke="#006761" stroke-width="2" stroke-dasharray="none" />
+    <polygon points="816,72 808,67.7 808,76.3" fill="#006761" />
   </g>
-  <g id="document-1">
-    <text x="493" y="192.76" fill="#784061" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="start" font-weight="normal">Desk hours</text>
-    <text x="706" y="192.76" fill="#784061" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="end" font-weight="bold">0.87</text>
-    <text x="805" y="192.76" fill="#525259" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="end" font-weight="normal">0.64</text>
-    <text x="898" y="192.76" fill="#784061" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="end" font-weight="normal">0.87</text>
-    <text x="956" y="192.76" fill="#784061" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" font-weight="normal">2</text>
+  <g id="context-vectors">
+    <text x="899" y="16.76" fill="#26272B" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" font-weight="bold">Output vectors</text>
+    <text x="822" y="44.76" fill="#525259" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="start" font-weight="normal">Birds</text>
+    <text x="915" y="44.76" fill="#525259" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" font-weight="normal">[0.424, 0.716]</text>
+    <text x="822" y="73.76" fill="#525259" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="start" font-weight="normal">can</text>
+    <text x="915" y="73.76" fill="#525259" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" font-weight="normal">[0.860, 0.716]</text>
+    <rect x="820" y="86" width="149" height="24" rx="0" fill="#E7F2EF" stroke="none" stroke-width="1.4" />
+    <text x="822" y="102.76" fill="#006761" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="start" font-weight="bold">fly</text>
+    <text x="915" y="102.76" fill="#006761" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" font-weight="bold">[0.926, 0.380]</text>
   </g>
-  <g id="document-2">
-    <text x="493" y="212.76" fill="#26272B" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="start" font-weight="normal">Loan periods</text>
-    <text x="706" y="212.76" fill="#525259" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="end" font-weight="normal">0.71</text>
-    <text x="805" y="212.76" fill="#26272B" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="end" font-weight="bold">0.76</text>
-    <text x="898" y="212.76" fill="#26272B" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="end" font-weight="normal">0.76</text>
-    <text x="956" y="212.76" fill="#26272B" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" font-weight="normal">3</text>
+  <g id="detail-labels">
+    <line x1="4" y1="125" x2="968" y2="125" stroke="#BBC5C8" stroke-width="1.2" stroke-dasharray="none" />
+    <line x1="486" y1="132" x2="486" y2="259" stroke="#BBC5C8" stroke-width="1.2" stroke-dasharray="none" />
+    <text x="4" y="147.78" fill="#26272B" font-family="Times New Roman, Times, serif" font-size="17" text-anchor="start" font-weight="bold">Scaled dot-product attention</text>
+    <text x="470" y="146.76" fill="#006761" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="end" font-weight="bold">Query   fly   [1, 1]</text>
+    <text x="501" y="147.78" fill="#26272B" font-family="Times New Roman, Times, serif" font-size="17" text-anchor="start" font-weight="bold">Weighted sum of values</text>
+    <text x="967" y="146.76" fill="#525259" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="end" font-weight="normal">Synthetic example</text>
+    <text x="4" y="172.76" fill="#525259" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="start" font-weight="bold">Token</text>
+    <text x="501" y="172.76" fill="#525259" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="start" font-weight="bold">Token</text>
+    <text x="114" y="172.76" fill="#525259" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" font-weight="bold">Key</text>
+    <text x="188" y="172.76" fill="#525259" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" font-weight="bold">Dot</text>
+    <text x="262" y="172.76" fill="#525259" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" font-weight="bold">Scaled</text>
+    <text x="393" y="172.76" fill="#525259" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" font-weight="bold">Weight</text>
+    <text x="616" y="172.76" fill="#525259" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" font-weight="bold">Value</text>
+    <text x="719" y="172.76" fill="#525259" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" font-weight="bold">Weight</text>
+    <text x="840" y="172.76" fill="#525259" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" font-weight="bold">Contribution</text>
+    <line x1="4" y1="180" x2="471" y2="180" stroke="#BBC5C8" stroke-width="1.1" stroke-dasharray="none" />
+    <line x1="501" y1="180" x2="968" y2="180" stroke="#BBC5C8" stroke-width="1.1" stroke-dasharray="none" />
   </g>
-  <g id="document-3">
-    <rect x="490" y="219" width="478" height="19" rx="0" fill="#E7F2EF" stroke="none" stroke-width="1.4" />
-    <text x="493" y="232.76" fill="#006761" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="start" font-weight="bold">Book drop guide</text>
-    <text x="706" y="232.76" fill="#525259" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="end" font-weight="normal">0.59</text>
-    <text x="805" y="232.76" fill="#006761" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="end" font-weight="bold">0.94</text>
-    <text x="898" y="232.76" fill="#006761" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="end" font-weight="bold">0.94</text>
-    <text x="956" y="232.76" fill="#006761" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" font-weight="bold">1</text>
+  <g id="key-1">
+    <text x="4" y="198.76" fill="#006761" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="start" font-weight="bold">Birds</text>
+    <text x="114" y="198.76" fill="#26272B" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" font-weight="normal">[1, 1]</text>
+    <text x="188" y="198.76" fill="#26272B" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" font-weight="normal">2</text>
+    <text x="262" y="198.76" fill="#26272B" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" font-weight="normal">1.414</text>
+    <rect x="314" y="190" width="105" height="8" rx="0" fill="#EDF0F0" stroke="none" stroke-width="1.4" />
+    <rect x="314" y="190" width="65.0984" height="8" rx="0" fill="#006761" stroke="none" stroke-width="1.4" />
+    <text x="470" y="198.76" fill="#006761" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="end" font-weight="bold">0.620</text>
   </g>
-  <g id="document-4">
-    <text x="493" y="252.76" fill="#26272B" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="start" font-weight="normal">Late fees</text>
-    <text x="706" y="252.76" fill="#26272B" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="end" font-weight="bold">0.34</text>
-    <text x="805" y="252.76" fill="#525259" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="end" font-weight="normal">0.22</text>
-    <text x="898" y="252.76" fill="#26272B" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="end" font-weight="normal">0.34</text>
-    <text x="956" y="252.76" fill="#26272B" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" font-weight="normal">4</text>
+  <g id="value-1">
+    <text x="501" y="198.76" fill="#006761" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="start" font-weight="bold">Birds</text>
+    <text x="616" y="198.76" fill="#26272B" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" font-weight="normal">[1, 0]</text>
+    <text x="666" y="199.1" fill="#525259" font-family="Arial, Helvetica, sans-serif" font-size="15" text-anchor="middle" font-weight="normal">×</text>
+    <text x="719" y="198.76" fill="#006761" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" font-weight="bold">0.620</text>
+    <line x1="751" y1="194" x2="771" y2="194" stroke="#525259" stroke-width="2" stroke-dasharray="none" />
+    <polygon points="778,194 770,189.7 770,198.3" fill="#525259" />
+    <text x="840" y="198.76" fill="#006761" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" font-weight="bold">[0.620, 0.000]</text>
+  </g>
+  <g id="key-2">
+    <text x="4" y="223.76" fill="#525259" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="start" font-weight="normal">can</text>
+    <text x="114" y="223.76" fill="#26272B" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" font-weight="normal">[−1, 0]</text>
+    <text x="188" y="223.76" fill="#26272B" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" font-weight="normal">−1</text>
+    <text x="262" y="223.76" fill="#784061" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" font-weight="normal">−0.707</text>
+    <rect x="314" y="215" width="105" height="8" rx="0" fill="#EDF0F0" stroke="none" stroke-width="1.4" />
+    <rect x="314" y="215" width="7.8036" height="8" rx="0" fill="#80B6AD" stroke="none" stroke-width="1.4" />
+    <text x="470" y="223.76" fill="#525259" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="end" font-weight="normal">0.074</text>
+  </g>
+  <g id="value-2">
+    <text x="501" y="223.76" fill="#525259" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="start" font-weight="normal">can</text>
+    <text x="616" y="223.76" fill="#26272B" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" font-weight="normal">[0, 1]</text>
+    <text x="666" y="224.1" fill="#525259" font-family="Arial, Helvetica, sans-serif" font-size="15" text-anchor="middle" font-weight="normal">×</text>
+    <text x="719" y="223.76" fill="#525259" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" font-weight="normal">0.074</text>
+    <line x1="751" y1="219" x2="771" y2="219" stroke="#525259" stroke-width="2" stroke-dasharray="none" />
+    <polygon points="778,219 770,214.7 770,223.3" fill="#525259" />
+    <text x="840" y="223.76" fill="#525259" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" font-weight="normal">[0.000, 0.074]</text>
+  </g>
+  <g id="key-3">
+    <text x="4" y="248.76" fill="#525259" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="start" font-weight="normal">fly</text>
+    <text x="114" y="248.76" fill="#26272B" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" font-weight="normal">[1, 0]</text>
+    <text x="188" y="248.76" fill="#26272B" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" font-weight="normal">1</text>
+    <text x="262" y="248.76" fill="#26272B" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" font-weight="normal">0.707</text>
+    <rect x="314" y="240" width="105" height="8" rx="0" fill="#EDF0F0" stroke="none" stroke-width="1.4" />
+    <rect x="314" y="240" width="32.098" height="8" rx="0" fill="#80B6AD" stroke="none" stroke-width="1.4" />
+    <text x="470" y="248.76" fill="#525259" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="end" font-weight="normal">0.306</text>
+  </g>
+  <g id="value-3">
+    <text x="501" y="248.76" fill="#525259" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="start" font-weight="normal">fly</text>
+    <text x="616" y="248.76" fill="#26272B" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" font-weight="normal">[1, 1]</text>
+    <text x="666" y="249.1" fill="#525259" font-family="Arial, Helvetica, sans-serif" font-size="15" text-anchor="middle" font-weight="normal">×</text>
+    <text x="719" y="248.76" fill="#525259" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" font-weight="normal">0.306</text>
+    <line x1="751" y1="244" x2="771" y2="244" stroke="#525259" stroke-width="2" stroke-dasharray="none" />
+    <polygon points="778,244 770,239.7 770,248.3" fill="#525259" />
+    <text x="840" y="248.76" fill="#525259" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" font-weight="normal">[0.306, 0.306]</text>
+  </g>
+  <g id="sum">
+    <path d="M903 194 H920 V244 H903" stroke="#006761" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+    <line x1="920" y1="219" x2="937" y2="219" stroke="#006761" stroke-width="2" stroke-dasharray="none" />
+    <polygon points="944,219 936,214.7 936,223.3" fill="#006761" />
+    <circle cx="956" cy="219" r="11" fill="#E7F2EF" stroke="#006761" stroke-width="1.6" />
+    <text x="956" y="224.44" fill="#006761" font-family="Times New Roman, Times, serif" font-size="16" text-anchor="middle" font-weight="bold">Σ</text>
   </g>
 </svg>

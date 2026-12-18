@@ -1,33 +1,33 @@
 <?xml version='1.0' encoding='utf-8'?>
 <svg xmlns="http://www.w3.org/2000/svg" width="486pt" height="152pt" viewBox="0 0 972 304" role="img" aria-labelledby="title description">
-  <title id="title">Which document moved to the top?</title>
-  <desc id="description">Synthetic example. One library query</desc>
+  <title id="title">Reciprocal Rank Fusion (RRF)</title>
+  <desc id="description">Synthetic example. SIGIR 2009 Cormack et al. (2009), Reciprocal Rank Fusion, section 1. Invented rankings. https://doi.org/10.1145/1571941.1572114</desc>
   <g id="heading">
     <rect x="0" y="0" width="972" height="304" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.4" />
-    <text x="12" y="29.8" fill="#222A31" font-family="Arial, Helvetica, sans-serif" font-size="20" text-anchor="start" font-weight="bold">Which document moved to the top?</text>
-    <text x="960" y="28.1" fill="#424E59" font-family="Arial, Helvetica, sans-serif" font-size="15" text-anchor="end" font-weight="normal">One library query   /   Synthetic example</text>
+    <text x="12" y="29.8" fill="#222A31" font-family="Arial, Helvetica, sans-serif" font-size="20" text-anchor="start" font-weight="bold">Reciprocal Rank Fusion (RRF)</text>
+    <text x="960" y="28.1" fill="#424E59" font-family="Arial, Helvetica, sans-serif" font-size="15" text-anchor="end" font-weight="normal">SIGIR 2009   /   Synthetic example</text>
     <line x1="12" y1="44" x2="960" y2="44" stroke="#424E59" stroke-width="1.5" stroke-dasharray="none" />
   </g>
   <g id="columns">
-    <text x="12" y="75.78" fill="#222A31" font-family="Arial, Helvetica, sans-serif" font-size="17" text-anchor="start" font-weight="bold">Original query</text>
-    <text x="949" y="75.78" fill="#222A31" font-family="Arial, Helvetica, sans-serif" font-size="17" text-anchor="end" font-weight="bold">With synonyms</text>
+    <text x="12" y="75.78" fill="#222A31" font-family="Arial, Helvetica, sans-serif" font-size="17" text-anchor="start" font-weight="bold">Two lists</text>
+    <text x="949" y="75.78" fill="#222A31" font-family="Arial, Helvetica, sans-serif" font-size="17" text-anchor="end" font-weight="bold">Three lists</text>
     <text x="486" y="75.44" fill="#424E59" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold">Document rank</text>
-    <text x="282" y="75.1" fill="#424E59" font-family="Arial, Helvetica, sans-serif" font-size="15" text-anchor="middle" font-weight="normal">Relevance score</text>
-    <text x="690" y="75.1" fill="#424E59" font-family="Arial, Helvetica, sans-serif" font-size="15" text-anchor="middle" font-weight="normal">Relevance score</text>
+    <text x="282" y="75.1" fill="#424E59" font-family="Arial, Helvetica, sans-serif" font-size="15" text-anchor="middle" font-weight="normal">RRF × 1000</text>
+    <text x="690" y="75.1" fill="#424E59" font-family="Arial, Helvetica, sans-serif" font-size="15" text-anchor="middle" font-weight="normal">RRF × 1000</text>
   </g>
-  <g id="item-2">
+  <g id="item-1">
     <path d="M 359 163 C 467 163 505 212 613 212" stroke="#FFFFFF" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round" />
     <path d="M 359 163 C 467 163 505 212 613 212" stroke="#AEBCC6" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
     <rect x="12" y="145" width="309" height="36" rx="3" fill="#F0F4F6" stroke="none" stroke-width="1.4" />
     <circle cx="343" cy="163" r="12" fill="#FFFFFF" stroke="#AEBCC6" stroke-width="1.6" />
     <text x="343" y="168.44" fill="#424E59" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold">2</text>
-    <text x="24" y="168.44" fill="#424E59" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="start" font-weight="normal">Loan periods</text>
-    <text x="282" y="168.44" fill="#424E59" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="normal">0.71</text>
+    <text x="24" y="168.44" fill="#424E59" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="start" font-weight="normal">Document A</text>
+    <text x="282" y="168.44" fill="#424E59" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="normal">32.27</text>
     <rect x="651" y="194" width="309" height="36" rx="3" fill="#F0F4F6" stroke="none" stroke-width="1.4" />
     <circle cx="629" cy="212" r="12" fill="#FFFFFF" stroke="#AEBCC6" stroke-width="1.6" />
     <text x="629" y="217.44" fill="#424E59" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold">3</text>
-    <text x="747" y="217.44" fill="#424E59" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="start" font-weight="normal">Loan periods</text>
-    <text x="690" y="217.44" fill="#424E59" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="normal">0.76</text>
+    <text x="747" y="217.44" fill="#424E59" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="start" font-weight="normal">Document A</text>
+    <text x="690" y="217.44" fill="#424E59" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="normal">48.14</text>
   </g>
   <g id="item-4">
     <path d="M 359 261 C 467 261 505 261 613 261" stroke="#FFFFFF" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round" />
@@ -35,27 +35,27 @@
     <rect x="12" y="243" width="309" height="36" rx="3" fill="#F0F4F6" stroke="none" stroke-width="1.4" />
     <circle cx="343" cy="261" r="12" fill="#FFFFFF" stroke="#AEBCC6" stroke-width="1.6" />
     <text x="343" y="266.44" fill="#424E59" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold">4</text>
-    <text x="24" y="266.44" fill="#424E59" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="start" font-weight="normal">Late fees</text>
-    <text x="282" y="266.44" fill="#424E59" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="normal">0.34</text>
+    <text x="24" y="266.44" fill="#424E59" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="start" font-weight="normal">Document D</text>
+    <text x="282" y="266.44" fill="#424E59" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="normal">31.25</text>
     <rect x="651" y="243" width="309" height="36" rx="3" fill="#F0F4F6" stroke="none" stroke-width="1.4" />
     <circle cx="629" cy="261" r="12" fill="#FFFFFF" stroke="#AEBCC6" stroke-width="1.6" />
     <text x="629" y="266.44" fill="#424E59" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold">4</text>
-    <text x="747" y="266.44" fill="#424E59" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="start" font-weight="normal">Late fees</text>
-    <text x="690" y="266.44" fill="#424E59" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="normal">0.34</text>
+    <text x="747" y="266.44" fill="#424E59" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="start" font-weight="normal">Document D</text>
+    <text x="690" y="266.44" fill="#424E59" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="normal">47.38</text>
   </g>
-  <g id="item-1">
+  <g id="item-2">
     <path d="M 359 114 C 467 114 505 163 613 163" stroke="#FFFFFF" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round" />
     <path d="M 359 114 C 467 114 505 163 613 163" stroke="#99512D" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
     <rect x="12" y="96" width="309" height="36" rx="3" fill="#F7E9DF" stroke="none" stroke-width="1.4" />
     <circle cx="343" cy="114" r="12" fill="#99512D" stroke="#99512D" stroke-width="1.6" />
     <text x="343" y="119.44" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold">1</text>
-    <text x="24" y="119.44" fill="#99512D" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="start" font-weight="normal">Desk hours</text>
-    <text x="282" y="119.44" fill="#99512D" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="normal">0.87</text>
+    <text x="24" y="119.44" fill="#99512D" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="start" font-weight="normal">Document B</text>
+    <text x="282" y="119.44" fill="#99512D" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="normal">32.52</text>
     <rect x="651" y="145" width="309" height="36" rx="3" fill="#F7E9DF" stroke="none" stroke-width="1.4" />
     <circle cx="629" cy="163" r="12" fill="#99512D" stroke="#99512D" stroke-width="1.6" />
     <text x="629" y="168.44" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold">2</text>
-    <text x="747" y="168.44" fill="#99512D" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="start" font-weight="normal">Desk hours</text>
-    <text x="690" y="168.44" fill="#99512D" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="normal">0.87</text>
+    <text x="747" y="168.44" fill="#99512D" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="start" font-weight="normal">Document B</text>
+    <text x="690" y="168.44" fill="#99512D" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="normal">48.15</text>
   </g>
   <g id="item-3">
     <path d="M 359 212 C 467 212 505 114 613 114" stroke="#FFFFFF" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round" />
@@ -63,12 +63,12 @@
     <rect x="12" y="194" width="309" height="36" rx="3" fill="#DEF0EB" stroke="none" stroke-width="1.4" />
     <circle cx="343" cy="212" r="12" fill="#15695F" stroke="#15695F" stroke-width="1.6" />
     <text x="343" y="217.44" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold">3</text>
-    <text x="24" y="217.44" fill="#15695F" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="start" font-weight="bold">Book drop guide</text>
-    <text x="282" y="217.44" fill="#15695F" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold">0.59</text>
+    <text x="24" y="217.44" fill="#15695F" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="start" font-weight="bold">Document C</text>
+    <text x="282" y="217.44" fill="#15695F" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold">32.00</text>
     <rect x="651" y="96" width="309" height="36" rx="3" fill="#DEF0EB" stroke="none" stroke-width="1.4" />
     <circle cx="629" cy="114" r="12" fill="#15695F" stroke="#15695F" stroke-width="1.6" />
     <text x="629" y="119.44" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold">1</text>
-    <text x="747" y="119.44" fill="#15695F" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="start" font-weight="bold">Book drop guide</text>
-    <text x="690" y="119.44" fill="#15695F" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold">0.94</text>
+    <text x="747" y="119.44" fill="#15695F" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="start" font-weight="bold">Document C</text>
+    <text x="690" y="119.44" fill="#15695F" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold">48.40</text>
   </g>
 </svg>

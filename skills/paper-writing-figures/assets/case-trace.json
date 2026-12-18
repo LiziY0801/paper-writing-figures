@@ -1,35 +1,37 @@
 {
+  "source": "Wei et al. (2022), Chain-of-Thought Prompting Elicits Reasoning in Large Language Models, supplementary Fig. 10, example 3. https://proceedings.neurips.cc/paper_files/paper/2022/file/9d5609613524ecf4f15af0f7b31abca4-Supplemental-Conference.pdf#page=3",
   "style": "case",
-  "title": "How does a query expansion change a result?",
-  "context": "Library search",
-  "demo": true,
+  "title": "Chain-of-thought prompting and a missed tip",
+  "context": "CoT · NeurIPS 2022",
+  "demo": false,
   "letters": false,
   "icons": true,
-  "task_label": "Query",
-  "task": "Where can I return books after closing?",
-  "evidence_label": "Query and catalog terms",
+  "task_label": "Task",
+  "task": "How much did the groceries cost in total?",
+  "evidence_label": "Order details",
   "excerpts": [
-    ["Reader's words", "return books after closing"],
-    ["Index term", "after-hours book drop"]
+    ["Groceries", "$40 plus a 25% service fee"],
+    ["Delivery", "$3 delivery charge"],
+    ["Tip", "$4 for the driver"]
   ],
   "choices": [
-    ["Original result", "Desk hours"],
-    ["With expansion", "Book drop guide"]
+    ["PaLM 62B", "$53"],
+    ["PaLM 540B", "$57"]
   ],
-  "mechanism_label": "Best score for the same document",
-  "steps": ["0.59 and 0.94", "Maximum", "Keep 0.94"],
-  "feedback": "The book drop guide overtakes desk hours.",
+  "mechanism_label": "PaLM 62B",
+  "steps": ["$40 × 1.25", "$50 + $3", "$53"],
+  "feedback": "The calculation stops at delivery and leaves out the tip.",
   "trace": {
-    "label": "Recorded retrieval steps",
+    "label": "PaLM 540B",
     "events": [
-      ["Lookup", "Desk hours ranks first."],
-      ["Expansion", "A synonym retrieves the guide."],
-      ["Merge", "The guide ranks first."]
+      ["Service fee", "25% of $40 = $10"],
+      ["Extra charges", "$3 delivery and $4 tip"],
+      ["Total", "$40 + $10 + $3 + $4 = $57"]
     ]
   },
   "captions": [
-    "The reader and the catalog use different terms",
-    "The higher score survives the merge",
-    "The document moves from third to first"
+    "Two totals for the same order",
+    "The missing charge",
+    "All four amounts enter the total"
   ]
 }

@@ -1,17 +1,28 @@
 {
+  "source": "Radford et al. (2021), Learning Transferable Visual Models From Natural Language Supervision, Figs. 1 and 3. https://proceedings.mlr.press/v139/radford21a/radford21a.pdf#page=2",
   "style": "I",
-  "demo": true,
-  "title": "How does a second lookup change retrieval?",
-  "context": "Library search",
-  "input": ["Reader query", "after closing"],
+  "demo": false,
+  "title": "Zero-shot classification with CLIP",
+  "context": "Radford et al. · ICML 2021",
+  "input": ["Image + labels", "candidate classes"],
   "paths": [
-    ["Original lookup", "reader terms"],
-    ["Expanded lookup", "catalog terms"]
+    ["Image encoder", "one image vector"],
+    ["Text encoder", "one vector per class"]
   ],
-  "merge": ["Merge lists", "unique IDs"],
-  "output": ["Rank results", "best score first"],
+  "merge": ["Cosine scores", "image vs. classes"],
+  "output": ["Predicted class", "highest score"],
   "insets": [
-    {"target": "lower", "title": "Catalog synonym", "steps": ["after closing", "book drop"], "note": "Only matched queries trigger a second lookup."},
-    {"target": "merge", "title": "Duplicate document", "steps": ["0.59 and 0.94", "keep 0.94"], "note": "Keep the higher score for each document ID."}
+    {
+      "target": "lower",
+      "title": "Prompt each class",
+      "steps": ["Class name", "A photo of a {class}."],
+      "note": "The text encoder embeds each completed prompt."
+    },
+    {
+      "target": "merge",
+      "title": "Compare image and text",
+      "steps": ["Unit vectors", "Dot products"],
+      "note": "Each class gets one score for the same image."
+    }
   ]
 }

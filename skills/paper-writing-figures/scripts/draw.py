@@ -39,7 +39,7 @@ def overview(d):
             y = 205 + (j // cols - (rows-1)/2) * pitch
             c.dot(round(x, 2), round(y, 2), round(pitch * .31, 2),
                   BLUE if j < count else WHITE, BLUE if j < count else LINE)
-        c.text(97, 295, "One dot per unit", 14, GREY, "middle")
+        c.text(97, 295, d.get("dot_label", "One dot per unit"), 14, GREY, "middle", width=162)
     else:
         c.rect(16, 164, 156, 23, FOG)
         c.rect(16, 164, round(156 * count / sub, 6), 23, BLUE)
@@ -73,6 +73,22 @@ def overview(d):
     return c
 
 
+def rrf_scores(d, ids):
+    """Compare two complete rankings with the same two plus a third."""
+    lists = d["rankings"]
+    need(isinstance(lists, list) and len(lists) == 3, "RRF needs three ranked lists")
+    need(all("before" not in row and "after" not in row for row in d["entries"]),
+         "RRF derives its own scores. Omit per-item scores.")
+    positions = []
+    for order in lists:
+        order = strings(order, len(ids))
+        need(set(order) == set(ids), "Each ranking must contain every ID exactly once")
+        positions.append({key: rank for rank, key in enumerate(order, 1)})
+    # Sorting the displayed scores is safe because ranking() rejects rounded ties.
+    return {key: [round(1000 * math.fsum(1 / (60 + r[i]) for r in positions[:n]), 2)
+                  for i in ids] for key, n in (("before", 2), ("after", 3))}
+
+
 def ranking(d):
     rows = d["entries"]
     need(isinstance(rows, list) and 2 <= len(rows) <= 8, "H needs 2 to 8 items")
@@ -80,12 +96,15 @@ def ranking(d):
     names = [label(r["label"]) for r in rows]
     need(len(set(ids)) == len(rows) == len(set(names)), "Use unique item IDs and labels")
     focus = ids.index(label(d["focus"]))
+    operator = d.get("operator", "scores")
+    need(operator in ("scores", "rrf"), "Choose scores or rrf for H")
+    fused = rrf_scores(d, ids) if operator == "rrf" else None
     scores, ranks = {}, {}
     for key in ("before", "after"):
-        values = [r[key] for r in rows]
+        values = fused[key] if fused else [r[key] for r in rows]
         need(all(type(v) in (int, float) and math.isfinite(v) for v in values), "Use finite scores")
         need(len(set(values)) == len(rows), "Ties need an explicit policy. Adapt H before rendering.")
-        scores[key] = [str(v).replace("-", "−") for v in values]
+        scores[key] = [f"{v:.2f}" if fused else str(v).replace("-", "−") for v in values]
         ranks[key] = {i: pos for pos, i in enumerate(sorted(range(len(rows)), key=values.__getitem__, reverse=True))}
     c = Canvas(d, 108 + len(rows)*49)
     c.group("columns")
@@ -174,11 +193,20 @@ def render(data):
             from vertical_case import case
         choices[style] = case
     if style == "I-compact":
-        if __package__:
-            from .compact_pipeline import compact
+        operator = data.get("operator", "lookup")
+        need(operator in ("lookup", "attention"), "Choose lookup or attention for I-compact")
+        if operator == "attention":
+            if __package__:
+                from .attention import attention
+            else:
+                from attention import attention
+            choices[style] = attention
         else:
-            from compact_pipeline import compact
-        choices[style] = compact
+            if __package__:
+                from .compact_pipeline import compact
+            else:
+                from compact_pipeline import compact
+            choices[style] = compact
     need(style in choices, "Choose F, H, I, case or I-compact")
     canvas = choices[style](data)
     ET.indent(canvas.root)

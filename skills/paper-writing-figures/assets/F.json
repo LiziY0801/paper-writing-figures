@@ -1,19 +1,21 @@
 {
+  "source": "Wei et al. (2022), Chain-of-Thought Prompting Elicits Reasoning in Large Language Models, supplementary Figs. 9 and 10. https://proceedings.neurips.cc/paper_files/paper/2022/file/9d5609613524ecf4f15af0f7b31abca4-Supplemental-Conference.pdf#page=2",
   "style": "F",
-  "demo": true,
-  "title": "Where does query expansion help?",
-  "context": "Library search",
-  "population": 50,
+  "demo": false,
+  "title": "Chain-of-thought prompting across model sizes",
+  "context": "Wei et al. · NeurIPS 2022",
+  "population": 45,
   "subset": 20,
-  "subset_label": "Queries missed at rank 1",
-  "unit": "queries",
-  "cases": 7,
-  "hit_label": "Recovered",
-  "other_label": "Still missed",
-  "example_label": "One recovered query",
-  "example": "Where can I return books after closing?",
+  "subset_label": "Semantic errors",
+  "dot_label": "One dot per error",
+  "unit": "reviewed PaLM 62B errors",
+  "cases": 6,
+  "hit_label": "Correct at 540B",
+  "other_label": "Still incorrect",
+  "example_label": "One problem solved at 540B",
+  "example": "How many 6-inch pieces can you cut from 4 feet of wire?",
   "branches": [
-    ["Original query", "Desk hours", "Miss"],
-    ["With synonyms", "Book drop guide", "Hit"]
+    ["PaLM 62B", "4 × 6", "24 pieces"],
+    ["PaLM 540B", "4 × 12 ÷ 6", "8 pieces"]
   ]
 }
