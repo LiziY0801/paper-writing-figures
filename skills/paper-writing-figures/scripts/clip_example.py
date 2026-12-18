@@ -148,8 +148,8 @@ def _paper(d, labels, prompts, scores, winner, scale):
     c.text(614,169,"cos",17,INK,"middle",True)
     # Keep the predicted class separate from the chart axis. No correctness mark.
     c.group("prediction")
-    c.text(682, 54, "Top match", 16, GREY)
-    c.text(783, 54, labels[winner], 20, TEAL, bold=True, width=178)
+    c.note(682, 54, "Top match", 16, GREY)
+    c.note(783, 54, labels[winner], 20, TEAL, bold=True, width=178)
     c.group("scale")
     c.text(682, 13, "Cosine similarity", 17, bold=True)
     signed = min(scores) < 0
@@ -161,7 +161,7 @@ def _paper(d, labels, prompts, scores, winner, scale):
     for j, (prompt, vec, score) in enumerate(zip(prompts, d["texts"], scores)):
         y = 131 + 39*j
         c.group(f"prompt-{j+1}")
-        c.text(6,y,prompt,16,INK,width=179)
+        c.note(6,y,prompt,16,INK,width=179)
         c.arrow(180,y,203)
         c.arrow(310,y,334)
         _projection(c,vec,y,scale)
@@ -196,6 +196,12 @@ def clip(d):
          "Make the winning similarity unambiguous at three decimals")
     components = [v for vec in (d["image"], *d["texts"]) for v in vec]
     scale = max(map(abs, components))
+    if d.get("view") == "focus":
+        if __package__:
+            from .focus import clip_rows
+        else:
+            from focus import clip_rows
+        return clip_rows(d, labels, prompts, scores, winner, scale, _score)
     exact = all(len(_component(v)) <= 3 for v in components)
     if d.get("view", "paper") == "paper":
         return _paper(d, labels, prompts, scores, winner, scale)
@@ -226,7 +232,7 @@ def clip(d):
         y, active = 146 + 33*j, j == winner
         link = TEAL if active else GREY
         c.group(f"prompt-{j+1}")
-        c.text(6, y, prompt, 16, TEAL if active else INK,
+        c.note(6, y, prompt, 16, TEAL if active else INK,
                bold=active, width=169)
         c.arrow(178, y, 196, link)
         c.arrow(305, y, 324, link)
@@ -239,6 +245,6 @@ def clip(d):
                TEAL if active else blend(BLUE, .55))
         c.text(961,y,_score(score),16,link,"end",active)
     c.group("prediction")
-    c.text(688, 90, "Top match", 14, GREY)
-    c.text(766, 90, labels[winner], 15, TEAL, bold=True, width=84)
+    c.note(688, 90, "Top match", 14, GREY)
+    c.note(766, 90, labels[winner], 15, TEAL, bold=True, width=84)
     return c

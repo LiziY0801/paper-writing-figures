@@ -52,7 +52,7 @@ def _queries(c, query, hit):
     c.text(57, 19, "Reader query", 15, INK, "middle", True)
     _stack(c, 5, 48, 105, 49)
     for j in range(2):
-        c.text(57.5, 63+19*j, " ".join(query[2*j:2*j+2]), 14, INK, "middle", width=98)
+        c.note(57.5, 63+19*j, " ".join(query[2*j:2*j+2]), 14, INK, "middle", width=98)
     c.arrow(111, 73, 163, GREY)
     c.dot(137, 73, 2.8, GREY)
     c.path("M137 73 V17 H177", GREY, 1.5)
@@ -140,7 +140,7 @@ def _details(c, query, hit, synonym, rows, best, order, demo):
         x = 5+115*i
         selected = i in (hit, hit+1)
         c.rect(x, 158, 111, 24, TINT if selected else WHITE, MINT if selected else RULE)
-        c.text(x+55.5, 170, word, 14, PINE if selected else GREY, "middle", selected, width=104)
+        c.note(x+55.5, 170, word, 14, PINE if selected else GREY, "middle", selected, width=104)
     mid = 118+115*hit
     c.path(f"M{mid-110} 186 v5 h220 v-5", PINE, 1.35)
     _down(c, mid, 191, 204, PINE)
@@ -149,7 +149,7 @@ def _details(c, query, hit, synonym, rows, best, order, demo):
     c.text(69, 244, " ".join(query), 14, GREY, width=209)
     c.text(294, 244, "+", 16, PINE, "middle", True)
     c.rect(310, 231, 151, 26, TINT)
-    c.text(385.5, 244, " ".join(synonym), 15, PINE, "middle", True, width=140)
+    c.note(385.5, 244, " ".join(synonym), 15, PINE, "middle", True, width=140)
 
     c.group("merge-detail")
     c.text(493, 140, "Score by document", 17, INK, bold=True, font=SERIF)

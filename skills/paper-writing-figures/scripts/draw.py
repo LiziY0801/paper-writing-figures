@@ -53,7 +53,7 @@ def overview(d):
     c.group("one-observation")
     c.text(414, 72, "b", 20, bold=True)
     c.text(441, 72, d["example_label"], 18, BLUE, bold=True, width=505)
-    c.text(414, 103, d["example"], 17, width=544)
+    c.note(414, 103, d["example"], 17, width=544)
     start = 228 + 13*len(f'{count:,}')
     c.line(start, 157, 431, 157, BLUE, 1.7, True)
     c.dot(431, 157, 3.7)
@@ -67,7 +67,7 @@ def overview(d):
         c.rect(455, y-31, 505, 62, PALE if j else FOG, r=5)
         c.text(470, y, variant, 16, color, bold=True, width=151)
         c.line(632, y-17, 632, y+17, LINE)
-        c.text(647, y, observation, 16, width=176)
+        c.note(647, y, observation, 16, width=176)
         c.arrow(831, y, 853, color)
         c.text(902, y, result, 17, color, "middle", True, width=86)
     return c
@@ -132,7 +132,7 @@ def _fusion_paper(d, ids, names, focus, ranks):
         for after,x,h,k in ((False,415,a,l),(True,817,b,r)):
             c.dot(x,h,11,TEAL if active else WHITE,TEAL if active else LINE)
             c.text(x,h,str(k+1), 15.5,WHITE if active else GREY,"middle",active)
-            c.text(962 if after else 268,h,names[i],16,TEAL if active else GREY,
+            c.note(962 if after else 268,h,names[i],16,TEAL if active else GREY,
                    "end" if after else "start",active,width=126)
     return c
 
@@ -190,7 +190,7 @@ def fusion_diagram(d, ids, names, focus, scores, ranks):
                 c.rect(791 if after else 274, y - 13, 176 if after else 169, 26, GREEN, r=2)
             c.dot(x, y, 12, TEAL if active else WHITE, TEAL if active else LINE)
             c.text(x, y, str(rank + 1), 15, WHITE if active else GREY, "middle", active)
-            c.text(961 if after else 280, y, names[i], 16, color,
+            c.note(961 if after else 280, y, names[i], 16, color,
                    "end" if after else "start", active, width=105)
             c.text(798 if after else 435, y, scores["after" if after else "before"][i],
                        16, TEAL if active else GREY, "start" if after else "end", active)
@@ -260,7 +260,7 @@ def ranking(d):
             x = 629 if right else 343
             c.dot(x, y, 12, color if active or alt else WHITE, color if active or alt else LINE)
             c.text(x, y, str(rank+1), 16, WHITE if active or alt else GREY, "middle", True)
-            c.text(747 if right else 24, y, names[i], 16, color, bold=active, width=198)
+            c.note(747 if right else 24, y, names[i], 16, color, bold=active, width=198)
             c.text(690 if right else 282, y, scores["after" if right else "before"][i],
                    16, color, "middle", active, width=69)
     return c
@@ -283,7 +283,7 @@ def pipeline(d):
         a, b = strings(lines, 2)
         c.rect(x, y-29, w, 58, PALE if accent else WHITE, BLUE if accent else GREY, 4)
         c.text(x+w/2, y-10, a, 17, BLUE if accent else INK, "middle", True, width=w-16)
-        c.text(x+w/2, y+12, b, 15, GREY, "middle", width=w-16)
+        c.note(x+w/2, y+12, b, 15, GREY, "middle", width=w-16)
 
     c.group("main-path")
     box(12, mid, 163, d["input"])
@@ -325,11 +325,11 @@ def pipeline(d):
             c.rect(xx, bottom+75, 198, 36, PALE if k else FOG, r=4)
             c.text(xx+99, bottom+93, step, 16, BLUE if k else INK, "middle", bool(k), width=180)
         c.arrow(x+211, bottom+93, x+248, BLUE)
-        c.text(x, bottom+141, inset["note"], 15, GREY, width=455)
+        c.note(x, bottom+141, inset["note"], 15, GREY, width=455)
     return c
 
 
-def render(data, *, palette=None, view=None):
+def render(data, *, palette=None, view=None, typography=None):
     if __package__:
         from .themes import apply_palette
     else:
@@ -339,7 +339,15 @@ def render(data, *, palette=None, view=None):
     style = label(data["style"])
     if view is not None:
         data = dict(data, view=view)
-    need(data.get("view", "paper") in ("paper", "audit"), "Choose paper or audit for view")
+    if typography is not None:
+        data = dict(data, typography=typography)
+    need(data.get("typography", "standard") in ("standard", "mixed"),
+         "Choose standard or mixed for typography")
+    mode = data.get("view", "paper")
+    need(mode in ("paper", "audit", "focus"), "Choose paper, audit or focus for view")
+    if mode == "focus":
+        need((style, data.get("operator")) in (("I", "clip"), ("I-compact", "attention")),
+             "The focus view requires CLIP or self-attention")
     if style == "plot":
         if __package__:
             from .plots import plot
@@ -379,8 +387,10 @@ def main():
     p.add_argument("output", type=Path)
     p.add_argument("--palette", choices=["pine", "navy", "plum", "violet", "graphite"],
                    help="Override the JSON palette for this drawing")
-    p.add_argument("--view", choices=["paper", "audit"],
-                   help="Show the mechanism or trend (default) or details for checking.")
+    p.add_argument("--typography", choices=["standard", "mixed"],
+                   help="Use mixed for handwritten diagram notes. Numeric plots keep standard type.")
+    p.add_argument("--view", choices=["paper", "audit", "focus"],
+                   help="Choose paper (default), audit, or focus for aligned CLIP and attention rows.")
     p.add_argument("--proof", action="store_true", help="Also export PDF, PNG, gray PNG and a layout report (Node + Playwright)")
     p.add_argument("--final-width-pt", type=float, metavar="POINTS",
                    help="Use the placement width in PDF points (1/72 inch) for --proof.")
@@ -400,7 +410,7 @@ def main():
                 obj[key] = value
             return obj
         data = json.loads(args.input.read_text(encoding="utf-8-sig"), object_pairs_hook=unique_pairs)
-        svg = render(data, palette=args.palette, view=args.view)
+        svg = render(data, palette=args.palette, view=args.view, typography=args.typography)
         args.output.parent.mkdir(parents=True, exist_ok=True)
         if args.proof:
             if __package__:

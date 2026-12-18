@@ -1,0 +1,111 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="486pt" height="97pt" viewBox="0 0 972 194" role="img" aria-labelledby="title description" data-palette="pine">
+  <title id="title">Scaled dot-product self-attention</title>
+  <desc id="description">Synthetic example. One unmasked attention head. Rows of the projected matrices follow the same token sequence. The projected vectors are illustrative. Vaswani et al. (2017), Attention Is All You Need, section 3.2.1, Eq. 1. https://arxiv.org/pdf/1706.03762#page=4</desc>
+  <g id="heading">
+    <rect x="0" y="0" width="972" height="194" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.4" />
+  </g>
+  <g id="headings">
+    <text x="7" y="18.78" fill="#192934" font-family="Arial, Helvetica, sans-serif" font-size="17" text-anchor="start" font-weight="bold">Query and keys</text>
+    <text x="185" y="18.78" fill="#192934" font-family="Arial, Helvetica, sans-serif" font-size="17" text-anchor="start" font-weight="bold">Scaled scores</text>
+    <text x="416" y="18.78" fill="#192934" font-family="Arial, Helvetica, sans-serif" font-size="17" text-anchor="start" font-weight="bold">Attention weights</text>
+    <text x="704" y="18.78" fill="#192934" font-family="Arial, Helvetica, sans-serif" font-size="17" text-anchor="start" font-weight="bold">Weighted sum</text>
+    <text x="964" y="18.27" fill="#465A69" font-family="Arial, Helvetica, sans-serif" font-size="15.5" text-anchor="end" font-weight="normal">Synthetic example</text>
+    <line x1="7" y1="26" x2="160" y2="26" stroke="#A8BAC8" stroke-width="1.15" stroke-dasharray="none" />
+    <line x1="185" y1="26" x2="385" y2="26" stroke="#A8BAC8" stroke-width="1.15" stroke-dasharray="none" />
+    <line x1="416" y1="26" x2="678" y2="26" stroke="#A8BAC8" stroke-width="1.15" stroke-dasharray="none" />
+    <line x1="704" y1="26" x2="964" y2="26" stroke="#A8BAC8" stroke-width="1.15" stroke-dasharray="none" />
+  </g>
+  <g id="query">
+    <text x="7" y="50.44" fill="#465A69" font-family="Comic Sans MS, Comic Sans, Comic Neue, Chalkboard SE, Segoe Print, Arial, Helvetica, sans-serif" font-size="16" text-anchor="start" font-weight="normal" data-role="annotation">Query</text>
+    <text x="108" y="50.44" fill="#465A69" font-family="Comic Sans MS, Comic Sans, Comic Neue, Chalkboard SE, Segoe Print, Arial, Helvetica, sans-serif" font-size="16" text-anchor="start" font-weight="normal" data-role="annotation">Key</text>
+    <path d="M57 123 C80 123 74 77 101 77" stroke="#426888" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M57 123 C80 123 74 123 101 123" stroke="#426888" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M57 123 C80 123 74 169 101 169" stroke="#426888" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="3" y="106" width="54" height="34" fill="#E3EEED" stroke="#00685F" stroke-width="1.25" rx="3" />
+    <text x="30" y="128.95" fill="#00685F" font-family="Comic Sans MS, Comic Sans, Comic Neue, Chalkboard SE, Segoe Print, Arial, Helvetica, sans-serif" font-size="17.5" text-anchor="middle" font-weight="bold" data-role="annotation">fly</text>
+  </g>
+  <g id="score-scale">
+    <text x="190" y="50.27" fill="#465A69" font-family="Arial, Helvetica, sans-serif" font-size="15.5" text-anchor="middle" font-weight="normal">−1.5</text>
+    <text x="257" y="50.27" fill="#465A69" font-family="Arial, Helvetica, sans-serif" font-size="15.5" text-anchor="middle" font-weight="normal">0</text>
+    <text x="324" y="50.27" fill="#465A69" font-family="Arial, Helvetica, sans-serif" font-size="15.5" text-anchor="middle" font-weight="normal">1.5</text>
+    <line x1="257" y1="59" x2="257" y2="184" stroke="#465A69" stroke-width="1.12" stroke-dasharray="none" />
+    <line x1="190" y1="59" x2="324" y2="59" stroke="#A8BAC8" stroke-width="1.12" stroke-dasharray="none" />
+    <line x1="190" y1="59" x2="190" y2="64" stroke="#A8BAC8" stroke-width="1.12" stroke-dasharray="none" />
+    <line x1="324" y1="59" x2="324" y2="64" stroke="#A8BAC8" stroke-width="1.12" stroke-dasharray="none" />
+    <line x1="433" y1="59" x2="559" y2="59" stroke="#A8BAC8" stroke-width="1.12" stroke-dasharray="none" />
+    <line x1="433" y1="59" x2="433" y2="64" stroke="#A8BAC8" stroke-width="1.12" stroke-dasharray="none" />
+    <line x1="559" y1="59" x2="559" y2="64" stroke="#A8BAC8" stroke-width="1.12" stroke-dasharray="none" />
+  </g>
+  <g id="normalization">
+    <text x="377" y="109.27" fill="#465A69" font-family="Arial, Helvetica, sans-serif" font-size="15.5" text-anchor="middle" font-weight="normal">softmax</text>
+    <path d="M335 68H341V178H335" stroke="#426888" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M418 68H412V178H418" stroke="#426888" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+    <line x1="344" y1="123" x2="400.6" y2="123.0" stroke="#465A69" stroke-width="1.7" stroke-dasharray="none" />
+    <polygon points="407,123 400.0,119.78 400.0,126.22" fill="#465A69" />
+    <text x="433" y="50.27" fill="#465A69" font-family="Arial, Helvetica, sans-serif" font-size="15.5" text-anchor="middle" font-weight="normal">0</text>
+    <text x="559" y="50.27" fill="#465A69" font-family="Arial, Helvetica, sans-serif" font-size="15.5" text-anchor="middle" font-weight="normal">1</text>
+    <text x="659" y="50.44" fill="#465A69" font-family="Comic Sans MS, Comic Sans, Comic Neue, Chalkboard SE, Segoe Print, Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="normal" data-role="annotation">Value</text>
+  </g>
+  <g id="term-1">
+    <text x="108" y="82.78" fill="#192934" font-family="Comic Sans MS, Comic Sans, Comic Neue, Chalkboard SE, Segoe Print, Arial, Helvetica, sans-serif" font-size="17" text-anchor="start" font-weight="normal" data-role="annotation">Birds</text>
+    <rect x="257" y="69.75" width="63.168205785998225" height="14.5" rx="0" fill="#426888" stroke="none" stroke-width="1.4" data-logit="1.414213562373095" />
+    <rect x="433" y="69.75" width="126" height="14.5" rx="0" fill="#E6EBF0" stroke="none" stroke-width="1.4" />
+    <rect x="433" y="69.75" width="78.11812487367077" height="14.5" rx="0" fill="#00685F" stroke="none" stroke-width="1.4" data-weight="0.6199851180450061" />
+    <text x="572" y="82.44" fill="#192934" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="start" font-weight="normal">0.62</text>
+    <text x="622" y="82.78" fill="#465A69" font-family="Arial, Helvetica, sans-serif" font-size="17" text-anchor="middle" font-weight="normal">×</text>
+    <line x1="647.5" y1="77.0" x2="662.6" y2="77.0" stroke="#00685F" stroke-width="3.6" stroke-dasharray="none" />
+    <polygon points="670.5,77.0 662.0,73.09 662.0,80.91" fill="#00685F" />
+    <circle cx="647.5" cy="77.0" r="2.1" fill="#00685F" stroke="none" stroke-width="1.6" />
+  </g>
+  <g id="term-2">
+    <text x="108" y="128.78" fill="#192934" font-family="Comic Sans MS, Comic Sans, Comic Neue, Chalkboard SE, Segoe Print, Arial, Helvetica, sans-serif" font-size="17" text-anchor="start" font-weight="normal" data-role="annotation">can</text>
+    <rect x="225.4158971070009" y="115.75" width="31.584102892999113" height="14.5" rx="0" fill="#91A7BA" stroke="none" stroke-width="1.4" data-logit="-0.7071067811865475" />
+    <rect x="433" y="115.75" width="126" height="14.5" rx="0" fill="#E6EBF0" stroke="none" stroke-width="1.4" />
+    <rect x="433" y="115.75" width="9.364273520618452" height="14.5" rx="0" fill="#99ADBF" stroke="none" stroke-width="1.4" data-weight="0.07431963111601946" />
+    <text x="572" y="128.44" fill="#192934" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="start" font-weight="normal">0.07</text>
+    <text x="622" y="128.78" fill="#465A69" font-family="Arial, Helvetica, sans-serif" font-size="17" text-anchor="middle" font-weight="normal">×</text>
+    <line x1="659.0" y1="134.5" x2="659.0" y2="119.4" stroke="#99ADBF" stroke-width="3.6" stroke-dasharray="none" />
+    <polygon points="659.0,111.5 655.09,120.0 662.91,120.0" fill="#99ADBF" />
+    <circle cx="659.0" cy="134.5" r="2.1" fill="#99ADBF" stroke="none" stroke-width="1.6" />
+  </g>
+  <g id="term-3">
+    <text x="108" y="174.78" fill="#192934" font-family="Comic Sans MS, Comic Sans, Comic Neue, Chalkboard SE, Segoe Print, Arial, Helvetica, sans-serif" font-size="17" text-anchor="start" font-weight="normal" data-role="annotation">fly</text>
+    <rect x="257" y="161.75" width="31.584102892999113" height="14.5" rx="0" fill="#426888" stroke="none" stroke-width="1.4" data-logit="0.7071067811865475" />
+    <rect x="433" y="161.75" width="126" height="14.5" rx="0" fill="#E6EBF0" stroke="none" stroke-width="1.4" />
+    <rect x="433" y="161.75" width="38.51760160571079" height="14.5" rx="0" fill="#426888" stroke="none" stroke-width="1.4" data-weight="0.3056952508389745" />
+    <text x="572" y="174.44" fill="#192934" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="start" font-weight="normal">0.31</text>
+    <text x="622" y="174.78" fill="#465A69" font-family="Arial, Helvetica, sans-serif" font-size="17" text-anchor="middle" font-weight="normal">×</text>
+    <line x1="647.5" y1="180.5" x2="664.9138564286263" y2="163.08614357137373" stroke="#426888" stroke-width="3.6" stroke-dasharray="none" />
+    <polygon points="670.5,157.5 661.724804845475,160.74562012564624 667.2543798743537,166.27519515452505" fill="#426888" />
+    <circle cx="647.5" cy="180.5" r="2.1" fill="#426888" stroke="none" stroke-width="1.6" />
+  </g>
+  <g id="sum">
+    <path d="M688 68 H694 V178 H688" stroke="#465A69" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+    <line x1="697" y1="123" x2="709.6" y2="123.0" stroke="#465A69" stroke-width="1.7" stroke-dasharray="none" />
+    <polygon points="716,123 709.0,119.78 709.0,126.22" fill="#465A69" />
+    <line x1="727" y1="164.89985668830155" x2="961" y2="164.89985668830155" stroke="#A8BAC8" stroke-width="1.12" stroke-dasharray="none" />
+    <line x1="737.5" y1="62" x2="737.5" y2="185" stroke="#A8BAC8" stroke-width="1.12" stroke-dasharray="none" />
+  </g>
+  <g id="contribution-1">
+    <line x1="737.5" y1="164.89985668830155" x2="869.4801638092713" y2="164.89985668830155" stroke="#00685F" stroke-width="4.4" stroke-dasharray="none" />
+    <polygon points="877.4801638092713,164.89985668830155 868.8801638092713,160.94385668830157 868.8801638092713,168.85585668830154" fill="#00685F" />
+  </g>
+  <g id="contribution-2">
+    <line x1="877.4801638092713" y1="164.89985668830155" x2="877.4801638092713" y2="156.11997950242719" stroke="#99ADBF" stroke-width="4.4" stroke-dasharray="none" />
+    <polygon points="877.4801638092713,148.11997950242719 873.5241638092713,156.71997950242718 881.4361638092713,156.71997950242718" fill="#99ADBF" />
+  </g>
+  <g id="contribution-3">
+    <line x1="877.4801638092713" y1="148.11997950242719" x2="940.8431457505077" y2="84.75699756119083" stroke="#426888" stroke-width="4.4" stroke-dasharray="none" />
+    <polygon points="946.5,79.10014331169846 937.6215672554217,82.38394720352878 943.2161961081697,87.97857605627675" fill="#426888" />
+  </g>
+  <g id="output">
+    <line x1="737.5" y1="164.89985668830155" x2="938.729316560967" y2="82.29020269834605" stroke="#192934" stroke-width="2.3" stroke-dasharray="none" />
+    <polygon points="946.5,79.10014331169846 936.6020241890454,78.68822724529748 939.746511298741,86.3479009209157" fill="#192934" />
+    <circle cx="737.5" cy="164.89985668830155" r="3.5" fill="#192934" stroke="none" stroke-width="1.6" />
+    <circle cx="946.5" cy="79.10014331169846" r="3" fill="#FFFFFF" stroke="#192934" stroke-width="1.6" />
+    <line x1="737" y1="45" x2="757.6" y2="45.0" stroke="#192934" stroke-width="2.2" stroke-dasharray="none" />
+    <polygon points="764,45 757.0,41.78 757.0,48.22" fill="#192934" />
+    <text x="777" y="50.44" fill="#192934" font-family="Comic Sans MS, Comic Sans, Comic Neue, Chalkboard SE, Segoe Print, Arial, Helvetica, sans-serif" font-size="16" text-anchor="start" font-weight="normal" data-role="annotation">Output for fly</text>
+  </g>
+</svg>

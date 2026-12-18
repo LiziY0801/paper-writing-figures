@@ -61,13 +61,13 @@ def _focus(c, d, tokens, i, scores):
         y = ROWS[j]
         c.group(f"key-{j+1}")
         c.path(f"M15 117 C44 117 45 {y} {62 if paper else 70} {y}", BLUE, 2.2)
-        c.text(72 if paper else 81, y if paper else y-7, token, 16, INK, width=61)
+        c.note(72 if paper else 81, y if paper else y-7, token, 16, INK, width=61)
         if not paper:
             c.text(81, y+11, _vector(d["K"][j]), 14, GREY)
     c.group("query")
     c.dot(15, 117, 6, WHITE, BLUE)
     c.dot(15, 117, 2.7, BLUE)
-    c.text(93, 13, tokens[i], 17, TEAL, bold=True, width=119)
+    c.note(93, 13, tokens[i], 17, TEAL, bold=True, width=119)
     c.text(72 if paper else 5, 40, "Keys" if paper else "q = "+_vector(d["Q"][i]), 15.5, GREY)
     c.group("scaled-scores")
     c.text(228, 40, "Scaled scores", 15.5, GREY, "end")
@@ -107,8 +107,8 @@ def _matrix(c, tokens, i, weights, paper=False):
     c.text(595, 13, "Row-wise softmax", 15.5, GREY, "end")
     c.text(320, 40, "Query", 15.5, GREY, "end")
     for j, token in enumerate(tokens):
-        c.text(375+89*j, 40, token, 16, INK, "middle", False, width=79)
-        c.text(320, ROWS[j], token, 16, TEAL if j == i else GREY, "end", j == i, width=57)
+        c.note(375+89*j, 40, token, 16, INK, "middle", False, width=79)
+        c.note(320, ROWS[j], token, 16, TEAL if j == i else GREY, "end", j == i, width=57)
     for j, row in enumerate(weights):
         c.group(f"row-{j+1}")
         for k, w in enumerate(row):
@@ -160,7 +160,7 @@ def _values(c, d, tokens, i, weights, output):
     c.text(632, 13, "Weighted sum", 17, INK, bold=True)
     if d["demo"]:
         c.text(966, 13, "Synthetic example", 15.5, GREY, "end")
-    c.text(638, 40, "Values", 15.5, GREY)
+    c.note(638, 40, "Values", 15.5, GREY)
     if not paper:
         c.text(966, 40, "Vector addition", 15.5, GREY, "end")
         c.line(632, 189, 966, 189, LINE, 1.1)
@@ -195,14 +195,14 @@ def _values(c, d, tokens, i, weights, output):
         c.group(f"value-{j+1}")
         y = ROWS[j]
         if paper:
-            c.text(638,y,token,16,GREY,width=59)
+            c.note(638,y,token,16,GREY,width=59)
             dx,dy=19*row[0]/span,-19*row[1]/span
             a,b=711-dx/2,y-dy/2
             _arrow(c,(a,b),(a+dx,b+dy),color,3.6)
             c.dot(a,b,1.85,color)
         else:
             c.line(631,y-7,647,y-7,color,4.6)
-            c.text(653,y-7,token,16,GREY,width=61)
+            c.note(653,y-7,token,16,GREY,width=61)
             c.text(653,y+11,_vector(row),14,GREY)
         _arrow(c, points[j], points[j+1], color, 4.5)
     c.group("context-vectors")
@@ -211,14 +211,20 @@ def _values(c, d, tokens, i, weights, output):
     c.dot(*points[-1], 3.0, WHITE, INK)
     if paper:
         c.arrow(772,204,805,INK)
-        c.text(817,204,"Output for "+tokens[i],16,INK,width=149)
+        c.note(817,204,"Output for "+tokens[i],16,INK,width=149)
     else:
-        c.text(632, 204, "Output for "+tokens[i], 16, INK, bold=True, width=158)
+        c.note(632, 204, "Output for "+tokens[i], 16, INK, bold=True, width=158)
         c.text(966, 204, "[" + ", ".join(map(_fmt, output)) + "]", 18, TEAL, "end", True)
 
 
 def attention(d) -> Canvas:
     tokens, i, _, scores, weights, outputs = _compute(d)
+    if d.get("view") == "focus":
+        if __package__:
+            from .focus import attention_rows
+        else:
+            from focus import attention_rows
+        return attention_rows(d, tokens, i, scores[i], weights[i], outputs[i], _weight)
     c = Canvas(d, 217, heading=False)
     _focus(c, d, tokens, i, scores[i])
     _matrix(c, tokens, i, weights, paper=d.get("view", "paper") == "paper")

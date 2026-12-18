@@ -68,6 +68,10 @@ def element(parent, tag, **attributes):
                                        for k, v in attributes.items()})
 
 
+HAND = ("Comic Sans MS, Comic Sans, Comic Neue, Chalkboard SE, Segoe Print, "
+        "Arial, Helvetica, sans-serif")
+
+
 class Canvas:
     def __init__(self, data, height, width=972, heading=True):
         title, context = label(data["title"]), label(data["context"])
@@ -80,6 +84,7 @@ class Canvas:
         element(self.root, "desc", id="description").text = (
             ("Synthetic example. " if data["demo"] else "") + context
             + (" " + label(data["source"]) if "source" in data else ""))
+        self.mixed = data.get("typography") == "mixed"
         self.group("heading")
         self.rect(0, 0, width, height, WHITE)
         if not heading:
@@ -107,6 +112,13 @@ class Canvas:
                     font_family=font, font_size=size,
                     text_anchor=anchor, font_weight="bold" if bold else "normal")
         t.text = s
+
+    def note(self, x, y, s, size=16, color=INK, anchor="start", bold=False, width=None):
+        """Mark short, verbal annotations at the call site. Leave measurements in the base face."""
+        self.text(x, y, s, size, color, anchor, bold, width)
+        if self.mixed and any(ch.isalpha() for ch in s):
+            self.g[-1].set("font-family", HAND)
+            self.g[-1].set("data-role", "annotation")
 
     def rect(self, x, y, w, h, fill=WHITE, stroke="none", r=0):
         element(self.g, "rect", x=x, y=y, width=w, height=h, rx=r, fill=fill,

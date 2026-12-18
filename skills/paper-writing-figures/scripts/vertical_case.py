@@ -126,7 +126,7 @@ def case(d):
     c.rect(x, 7, w, 35, WHITE, RULE, 6)
     c.text(x+9, 24, d["task_label"], 15, GREY, bold=True, width=split-15)
     c.line(x+split, 14, x+split, 35, RULE, 1.1)
-    c.text(x+split+10, 24, d["task"], 15.5, INK, bold=True, width=w-split-19)
+    c.note(x+split+10, 24, d["task"], 15.5, INK, bold=True, width=w-split-19)
     c.group("evidence")
     c.text(left, 58, d["evidence_label"], 14.5, INK, bold=True, width=269-left)
     source = "Synthetic example" if d["demo"] else d["context"]
@@ -163,7 +163,7 @@ def case(d):
                "middle", accent, width=w-11)
         if i+1 < len(steps):
             c.arrow(x+w+5, y+151, x+w+23)
-    c.text(234, y+187, d["feedback"], 14.5, GREY, "middle", width=456)
+    c.note(234, y+187, d["feedback"], 14.5, GREY, "middle", width=456)
     caption(1, y+210)
     if chart:
         c.group("rates" if rates else "coverage")

@@ -30,6 +30,23 @@ python scripts/draw.py assets/plots/rate-pair.json checks/breakdown.svg --view a
 
 正文解释最重要的差异，图注给比较方向、总体和必要条件。若需要跨系统精确查值，另用表。图中已有刻度的数值通常无需逐项重写。合成数据保留标识。只有一个样本且没有群体数据时，正文 DPR 可省略 `rates`，需要该组统计的核数版会提示补充。
 
+## 可选混合字体
+
+默认使用 `standard`。作者希望在案例、动机或机制图中区分实例与技术标注时，选择 `--typography mixed`，也可在 JSON 中设置 `"typography": "mixed"`。命令行优先。单独切换字体保留原图的字号、位置、数据和配色。统计图沿用原字体。
+
+- 用手写体标出简短提示语、词元、预测类别或读图提示。用原来的字重强调关键对象。模块标题、算子、公式、分数、刻度和单位保留常规字形。长段引文和代码沿用原字体。
+- 新写 SVG 模板时，用 `Canvas.note(...)` 指定可切换的短标注。其余内容用 `Canvas.text(...)`。混合版给手写文字加上 `data-role="annotation"`，便于在 SVG 中选择和编辑。避免对所有文字做全局替换。
+- 英文标注优先选 Comic Sans MS，缺失时尝试 Comic Neue、Chalkboard SE、Segoe Print 等本地字体，最后回退到无衬线体。仓库不分发字体。中文标签请检查实际字形。跨设备交付前查看 PDF 内嵌字体，按栏宽核对间距、负号、上下标和灰度。手写标注拥挤时先缩短措辞或改回 `standard`。
+- `--view focus` 只适用于这两种计算。它和字体开关互相独立。[CLIP](../assets/mixed/clip.svg) 让每个类别与其余弦分数对齐。[自注意力](../assets/mixed/attention.svg) 只展开 `focus` 指定的一个查询，每行对齐一个键、分数、权重和值向量。完整矩阵可用 `--view paper`。两张演示沿用原合成输入和计算逻辑。
+
+在技能目录中复现，第三条命令用于同版式字体对照。
+
+```bash
+python scripts/draw.py assets/I.json out/clip-mixed.svg --view focus --typography mixed
+python scripts/draw.py assets/I-compact.json out/attention-mixed.svg --view focus --typography mixed
+python scripts/draw.py assets/I-compact.json out/attention-standard.svg --view focus --typography standard
+```
+
 ## 先定角色，再换颜色
 
 JSON 的 `palette` 可被命令行 `--palette` 覆盖。更换配色时保持同一案例的顺序、计算、字体和几何尺寸。保留箭头、文字、符号或形状帮助读者在灰度下区分结果。

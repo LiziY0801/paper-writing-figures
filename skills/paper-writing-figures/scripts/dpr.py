@@ -61,14 +61,14 @@ def _passage(c, y, row, places, answer, paper):
         c.arrow(139, y, 157, GREY)
         c.text(167, y, title, 16, INK, bold=True, width=145)
         c.path(f"M330 {y}l4 4 8 -10" if hit else f"M331 {y-5}l9 9m0 -9l-9 9", col, 2.2)
-        c.text(350, y, "Answer present" if hit else "Answer absent", 15.5, col)
+        c.note(350, y, "Answer present" if hit else "Answer absent", 15.5, col)
         _marked(c, y+24, excerpt, marks, 16, left=25)
         return key
     c.text(5, y, method, 16, col, bold=True, width=65)
     c.path(f"M73 {y}h13m-5 -4l5 4 -5 4", GREY, 1.6)
     c.text(95, y, title, 17, INK, bold=True, width=223)
     c.path(f"M334 {y}l4 4 8 -10" if hit else f"M335 {y-5}l9 9m0 -9l-9 9", col, 2.4)
-    c.text(354, y, "Answer present" if hit else "Answer absent", 14, col, bold=True)
+    c.note(354, y, "Answer present" if hit else "Answer absent", 14, col, bold=True)
     _marked(c, y+24, excerpt, marks, 17)
     return key
 

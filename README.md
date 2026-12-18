@@ -24,6 +24,22 @@ $paper-writing 只改这一段，先给我看。按完整英文、自然中文�
 
 下方展示由同一套脚本生成的[六张正文图](examples)。安装包包含[可编辑的同版 SVG](skills/paper-writing-figures/assets/paper)，换数据时用 JSON 重新生成。[绘图引擎](skills/paper-writing-figures/references/engine.md)另提供五种配色、三种统计图、矢量 PDF 和灰度校样。
 
+<details>
+<summary>可选混合字体 · 查看 CLIP 与自注意力样图</summary>
+
+用 `--typography mixed` 将简短提示语、词元和解释性标注设为手写体。标题、算子、刻度和数字沿用常规字体。默认值为 `standard`。下方两张合成示例另用 `--view focus` 逐行对齐。两个选项可以独立使用。
+
+[CLIP 可编辑 SVG](skills/paper-writing-figures/assets/mixed/clip.svg) · [自注意力可编辑 SVG](skills/paper-writing-figures/assets/mixed/attention.svg) · [绘图命令与字体说明](skills/paper-writing-figures/references/engine.md)
+
+![CLIP 提示语和类别使用手写体](examples/mixed/clip.png)
+![查询词与三个键使用手写体，权重保留常规数字](examples/mixed/attention.png)
+
+~~~text
+$paper-writing-figures 用混合字体画这张图，保持现有布局，给我看相同栏宽的手写标注版和常规版。
+~~~
+
+</details>
+
 要先判断插图哪里显空、哪些编码可能引起误读，可以这样提要求。
 
 ~~~text

@@ -138,7 +138,7 @@ def wire(d):
         correct = answer == parts
         color = TEAL if correct else RUST
         c.text(369, y, model, 16, bold=True, width=111)
-        c.text(487, y, note, 16, GREY, width=184)
+        c.note(487, y, note, 16, GREY, width=184)
         if correct:
             c.rect(674, y - 14, 287, 28, GREEN, r=2)
         c.text(741, y, expression, 17, INK, "middle", width=122)
@@ -175,7 +175,7 @@ def bill(d):
         c.rect(5, 83, 90, 68, FOG)
         element(c.g, "path", d="M5 151" + "l5 4l5 -4"*9 + "Z", fill=FOG)
         c.line(5, 83, 95, 83, BLUE, 1.8)
-        c.text(50, 103, "Subtotal", 16, GREY, "middle")
+        c.note(50, 103, "Subtotal", 16, GREY, "middle")
         c.text(50, 129, f"${subtotal}", 21, INK, "middle", True)
         c.line(95, 118, 115, 118, BLUE, 1.7)
         c.dot(115, 118, 3.2, BLUE)
@@ -210,7 +210,7 @@ def bill(d):
         elif j:
             c.line(13, y-19, 206, y-19, LINE, 1, True)
         color = TEAL if j == 3 else INK
-        c.text(13, y, item, 16, color, bold=j == 3, width=139)
+        c.note(13, y, item, 16, color, bold=j == 3, width=139)
         c.text(204, y, f"${amount}", 17, color, "end", True)
 
     def down(x, lo, hi, col):
@@ -236,7 +236,7 @@ def bill(d):
             c.text(x, 228, f"+ ${tip}", 18, col, "middle", True)
         else:
             c.line(x-35, 222, x+35, 222, col, 1.75, True)
-            c.text(x, 234, "Tip omitted", 14, col, "middle", True)
+            c.note(x, 234, "Tip omitted", 14, col, "middle", True)
         down(x, 246, 262, col)
         c.text(x-9, 277, f"${total}", 21, col, "middle", True)
         mark_x = x + (29 if total >= 100 else 24)

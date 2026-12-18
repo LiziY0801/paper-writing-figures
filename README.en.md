@@ -42,6 +42,25 @@ Three drawings illustrate published examples. The other three use synthetic inpu
 
 Copy a file from the [editable gallery](skills/paper-writing-figures/assets/paper) to reuse the exact composition shown below. The Python scripts regenerate [the same six figures](examples) from JSON. For a critique without edits, ask for a column-width reading check, possible misinterpretations and the smallest useful changes.
 
+<details>
+<summary>Optional mixed typography · CLIP and self-attention</summary>
+
+Use `--typography mixed` for handwritten prompts, tokens and short annotations. Headings, operators, axes and numbers retain their usual faces. The default is `standard`. Both synthetic examples also use the independent `--view focus` option to align rows.
+
+[CLIP SVG](skills/paper-writing-figures/assets/mixed/clip.svg) · [Self-attention SVG](skills/paper-writing-figures/assets/mixed/attention.svg) · [Rendering guide](skills/paper-writing-figures/references/engine.md)
+
+![Handwritten CLIP prompts and class labels](examples/mixed/clip.png)
+![Handwritten tokens with regular numeric weights](examples/mixed/attention.png)
+
+Run these commands from the repository root. SVG text uses local fonts, with Comic Sans MS preferred for the annotations. The PNG previews preserve their appearance on other systems.
+
+```bash
+python skills/paper-writing-figures/scripts/draw.py skills/paper-writing-figures/assets/I.json out/clip.svg --view focus --typography mixed
+python skills/paper-writing-figures/scripts/draw.py skills/paper-writing-figures/assets/I-compact.json out/attention.svg --view focus --typography mixed
+```
+
+</details>
+
 ### Single-column cases
 
 The [DPR example](https://aclanthology.org/2020.emnlp-main.550.pdf#page=13) compares two retrieved passages. Underlines mark matching words. An optional audit view includes a separate [Natural Questions development result](https://aclanthology.org/2020.emnlp-main.550.pdf#page=12). The [chain-of-thought example](https://proceedings.neurips.cc/paper_files/paper/2022/file/9d5609613524ecf4f15af0f7b31abca4-Supplemental-Conference.pdf#page=3) branches from a shared subtotal to show where the tip was missed.
