@@ -1,0 +1,35 @@
+{
+  "style": "case",
+  "title": "How does a query expansion change a result?",
+  "context": "Library search",
+  "demo": true,
+  "letters": false,
+  "icons": true,
+  "task_label": "Query",
+  "task": "Where can I return books after closing?",
+  "evidence_label": "Query and catalog terms",
+  "excerpts": [
+    ["Reader's words", "return books after closing"],
+    ["Index term", "after-hours book drop"]
+  ],
+  "choices": [
+    ["Original result", "Desk hours"],
+    ["With expansion", "Book drop guide"]
+  ],
+  "mechanism_label": "Best score for the same document",
+  "steps": ["0.59 and 0.94", "Maximum", "Keep 0.94"],
+  "feedback": "The book drop guide overtakes desk hours.",
+  "trace": {
+    "label": "Recorded retrieval steps",
+    "events": [
+      ["Lookup", "Desk hours ranks first."],
+      ["Expansion", "A synonym retrieves the guide."],
+      ["Merge", "The guide ranks first."]
+    ]
+  },
+  "captions": [
+    "The reader and the catalog use different terms",
+    "The higher score survives the merge",
+    "The document moves from third to first"
+  ]
+}

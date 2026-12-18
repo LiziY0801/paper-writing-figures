@@ -1,0 +1,16 @@
+{
+  "style": "I-compact",
+  "demo": true,
+  "title": "How phrase expansion changes the first result",
+  "context": "Library search. Append the catalog synonym for the matched pair. Search both queries against the same index and take the higher score per document.",
+  "query": ["return", "books", "after", "closing"],
+  "match": ["after", "closing"],
+  "synonym": ["book", "drop"],
+  "index": "Library index",
+  "entries": [
+    {"id": "hours", "label": "Desk hours", "original": 0.87, "expanded": 0.64},
+    {"id": "loan", "label": "Loan periods", "original": 0.71, "expanded": 0.76},
+    {"id": "drop", "label": "Book drop guide", "original": 0.59, "expanded": 0.94},
+    {"id": "fees", "label": "Late fees", "original": 0.34, "expanded": 0.22}
+  ]
+}

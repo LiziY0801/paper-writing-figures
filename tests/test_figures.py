@@ -97,6 +97,93 @@ class FigureTests(unittest.TestCase):
             self.assertEqual(dst.read_bytes(), b"preserve")
 
 
+class LayoutTests(unittest.TestCase):
+    def test_renderers_match_public_examples(self):
+        for k, width in [("case", 234), ("case-trace", 234), ("I-compact", 486)]:
+            with self.subTest(k=k):
+                svg = draw.render(demo(k))
+                self.assertEqual(svg, (ROOT / "examples" / (k + ".svg")).read_bytes())
+                doc = ET.fromstring(svg)
+                self.assertEqual(doc.get("width"), f"{width}pt")
+                self.assertEqual(float(doc.get("viewBox").split()[2]), 2*width)
+                texts = doc.findall(".//{*}text")
+                self.assertTrue(any("Synthetic example" in el.text for el in texts))
+                self.assertGreaterEqual(min(float(el.get("font-size")) for el in texts), 14)
+                self.assertFalse(doc.findall(".//{*}image"))
+                ids = [el.get("id") for el in doc.iter() if el.get("id")]
+                self.assertEqual(len(ids), len(set(ids)))
+
+    def test_case_bars_retain_their_denominator(self):
+        d = demo("case")
+        d["coverage"].update(top_k=[[1, 0], [3, 7], [5, 20]])
+        doc = ET.fromstring(draw.render(d))
+        for k, n in d["coverage"]["top_k"]:
+            group = doc.find(f".//{{*}}g[@id='top-{k}']")
+            rects = group.findall("{*}rect")
+            self.assertEqual(len(rects), 1 + int(n > 0))
+            if n:
+                self.assertAlmostEqual(float(rects[1].get("width")) /
+                                       float(rects[0].get("width")), n / 20)
+            self.assertIn(f"{n} / 20", "".join(group.itertext()))
+
+    def test_case_rejects_invalid_counts_and_ambiguous_endings(self):
+        d = demo("case")
+        for bad in ({"top_k": [[1, 7], [3, 6]]}, {"top_k": [[2, 1], [1, 2]]},
+                    {"top_k": [[1, 1], [2, 21]]}, {"population": 19}, {"subset": True}):
+            with self.assertRaises(ValueError):
+                draw.render({**d, "coverage": {**d["coverage"], **bad}})
+        with self.assertRaises(ValueError):
+            draw.render({**d, "trace": demo("case-trace")["trace"]})
+        with self.assertRaises(ValueError):
+            draw.render({**d, "letters": "false"})
+
+    def test_trace_order_and_optional_decoration(self):
+        d = demo("case-trace")
+        d.update(icons=False, letters=False, demo=False, task="Question A & B?")
+        doc = ET.fromstring(draw.render(d))
+        self.assertIsNone(doc.find(".//{*}g[@id='reader']"))
+        self.assertNotIn("Synthetic example", "".join(doc.itertext()))
+        self.assertIsNone(doc.find(".//{*}g[@id='coverage']"))
+        text = [el.text for el in doc.findall(".//{*}text")]
+        self.assertIn(d["task"], text)
+        self.assertIn(d["captions"][0], text)
+        expected = [item for row in d["trace"]["events"] for item in row]
+        observed = [s for s in text if s in expected]
+        self.assertEqual(observed, expected)
+        self.assertIn("(a) "+d["captions"][0],
+                      ET.fromstring(draw.render({**d, "letters": True})).itertext())
+
+    def test_compact_computes_maxima_and_rank_by_id(self):
+        d = demo("I-compact")
+        d["entries"][0]["expanded"] = 0.98
+        d["entries"].reverse()
+        doc = ET.fromstring(draw.render(d))
+        by_name = {}
+        for group in doc.findall(".//{*}g"):
+            if group.get("id", "").startswith("document-"):
+                name, _, _, score, rank = [t.text for t in group.findall("{*}text")]
+                by_name[name] = float(score), int(rank)
+        self.assertEqual(by_name["Desk hours"], (0.98, 1))
+        self.assertEqual(by_name["Book drop guide"], (0.94, 2))
+        self.assertEqual(by_name["Late fees"], (0.34, 4))
+        d["entries"][-1]["expanded"] = 0.94
+        with self.assertRaises(ValueError):
+            draw.render(d)
+
+    def test_compact_matches_document_scores(self):
+        d = demo("I-compact")
+        h = {row["id"]: row for row in demo("H")["entries"]}
+        for r in d["entries"]:
+            self.assertEqual(r["original"], h[r["id"]]["before"])
+            self.assertEqual(max(r["original"], r["expanded"]), h[r["id"]]["after"])
+        for patch in ({"id": "hours"}, {"expanded": float("nan")}, {"expanded": 2.5}):
+            with self.assertRaises(ValueError):
+                draw.render({**d, "entries": [d["entries"][0], {**d["entries"][1], **patch},
+                                                *d["entries"][2:]]})
+        with self.assertRaises(ValueError):
+            draw.render({**d, "match": ["return", "closing"]})
+
+
 class AtlasTests(unittest.TestCase):
     def test_metadata(self):
         with (SKILL / "references" / "atlas.csv").open(encoding="utf-8-sig", newline="") as f:

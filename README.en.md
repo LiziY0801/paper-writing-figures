@@ -20,6 +20,20 @@ Show the baseline, the denominator, gains and losses. Give an English paragraph,
 a Chinese counterpart and a short note on what the comparison cannot establish.
 ```
 
+## Two layouts for different reading tasks
+
+**Single-column cases** put the question and the source evidence above two alternatives. Show the decisive operation in one row. End with coverage for a fixed subset or a trace of one observed example. The synthetic library examples below show both options.
+
+| [Cumulative coverage](skills/paper-writing-figures/assets/case.json) | [Observed steps](skills/paper-writing-figures/assets/case-trace.json) |
+| --- | --- |
+| ![Case with top-k coverage](examples/case.svg) | ![Case with a trace](examples/case-trace.svg) |
+
+**Compact pipeline I** preserves a direct path for the original lookup. The expanded lookup meets it at the merge. Two details explain the matched phrase and the document scores.
+
+![Compact retrieval pipeline](examples/I-compact.svg)
+
+[Composition and color guide](skills/paper-writing-figures/references/layouts.md) · [Compact input](skills/paper-writing-figures/assets/I-compact.json) · [Prompts 14 and 15](skills/paper-writing-figures/references/prompts.md)
+
 ## One synthetic library search example, three questions
 
 **F · How common is the problem?** Seven of the twenty queries that originally missed the target at rank one now succeed. The example on the right is drawn from those seven. A net gain also depends on how many prior hits were lost.
@@ -41,12 +55,15 @@ From the repository root, use Python 3.9 or later. The scripts use only the stan
 ```bash
 python skills/paper-writing-figures/scripts/find_figures.py --style H --venue ICML ranking
 python skills/paper-writing-figures/scripts/draw.py skills/paper-writing-figures/assets/H.json out/H.svg
+python skills/paper-writing-figures/scripts/draw.py skills/paper-writing-figures/assets/case.json out/case.svg
+python skills/paper-writing-figures/scripts/draw.py skills/paper-writing-figures/assets/case-trace.json out/case-trace.svg
+python skills/paper-writing-figures/scripts/draw.py skills/paper-writing-figures/assets/I-compact.json out/I-compact.svg
 python skills/paper-writing-figures/scripts/paired_outcomes.py skills/paper-writing-figures/assets/paired-demo.csv
 python -m unittest discover -s tests
 ```
 
-Edit a copy of [F](skills/paper-writing-figures/assets/F.json), [H](skills/paper-writing-figures/assets/H.json) or [I](skills/paper-writing-figures/assets/I.json) and pass it to the renderer. Keep `demo` true for illustrative data. H expects the same items in both lists, higher scores first and no ties. I assumes a split and merge. Change the layout if these assumptions do not hold. SVGs retain live text and named groups.
+Edit a copy of [F](skills/paper-writing-figures/assets/F.json), [H](skills/paper-writing-figures/assets/H.json) or [I](skills/paper-writing-figures/assets/I.json) and pass it to the renderer. Keep `demo` true for illustrative data. H expects the same items in both lists, higher scores first and no ties. I assumes a split and merge. Change the layout if these assumptions do not hold. SVGs retain live text and named groups. In a case, set `letters` or `icons` to false to hide panel letters or speaker icons. Supply either `coverage` or `trace`. The compact pipeline implements the library lookup specifically. Adapt its operators and connections to your actual method.
 
 The separate paired demo uses 12 synthetic queries and two seeds. Each row needs `unit,seed,baseline,method` and an optional `stratum`. Outcomes are binary first attempts. The script resamples paired units within strata while keeping the observed training seeds fixed. Confirm that the sampling unit and matching assumptions fit your data before interpreting the interval.
 
-The atlas covers 94 selected main-conference papers from [ACL](https://aclanthology.org/volumes/2026.acl-long/), [ICML](https://proceedings.mlr.press/v306/) and [ICLR](https://proceedings.iclr.cc/paper_files/paper/2026) in 2026. Each entry links to one original figure with a PDF page number and Chinese design notes. The sample focuses on agents, retrieval, planning and reasoning. The layout labels are editorial suggestions. All three SVGs above are original synthetic illustrations.
+The atlas covers 94 selected main-conference papers from [ACL](https://aclanthology.org/volumes/2026.acl-long/), [ICML](https://proceedings.mlr.press/v306/) and [ICLR](https://proceedings.iclr.cc/paper_files/paper/2026) in 2026. Each entry links to one original figure with a PDF page number and Chinese design notes. The sample focuses on agents, retrieval, planning and reasoning. The layout labels are editorial suggestions. All six SVGs above are original synthetic illustrations.

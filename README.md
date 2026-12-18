@@ -2,9 +2,23 @@
 
 **用同一份证据写论文、画图、检查结论。** 一个用于机器学习与自然语言处理论文的 Codex skill，支持中文讨论、英文正文和逐段中文对照。
 
-[English guide](README.en.md) · [13 条可复制提示词](skills/paper-writing-figures/references/prompts.md) · [94 篇读图笔记](skills/paper-writing-figures/references/atlas.csv) · [可编辑插图](examples)
+[English guide](README.en.md) · [15 条可复制提示词](skills/paper-writing-figures/references/prompts.md) · [94 篇读图笔记](skills/paper-writing-figures/references/atlas.csv) · [可编辑插图](examples)
 
 一条查询原先找不到闭馆后的还书说明。扩展检索之后，正确文档排到第一。怎样让读者看清发生了什么，又不把一个例子写成普遍结论？下面用同一组虚构的馆藏检索数据演示。
+
+## 两种新画法
+
+**单栏案例图**从一个具体任务出发。先看问题、证据和两种选择，再解释是哪一步改变了结果。左图有共同分母，用累计覆盖收尾。右图只跟踪一个查询，展示事件顺序。分段说明可保留字母或单独使用。
+
+| [累计覆盖版输入](skills/paper-writing-figures/assets/case.json) | [事件版输入](skills/paper-writing-figures/assets/case-trace.json) |
+| --- | --- |
+| ![检索案例与同一子集的累计覆盖](examples/case.svg) | ![检索事件与同一份文档的分数变化](examples/case-trace.svg) |
+
+**紧凑横版 I** 让原始检索走上方旁路，扩展检索沿主行进入合并点。下方解释短语匹配和同一文档的分数合并。
+
+![紧凑横版 I 的检索流程与两处局部计算](examples/I-compact.svg)
+
+[两种版式的画法和配色](skills/paper-writing-figures/references/layouts.md) · [横版输入](skills/paper-writing-figures/assets/I-compact.json) · [可复制提示词 14 和 15](skills/paper-writing-figures/references/prompts.md)
 
 ## 从一段结果开始
 
@@ -67,6 +81,9 @@ $paper-writing-figures 用我的检索记录画一张 H 图，按文档 ID 配�
 
 ```bash
 python skills/paper-writing-figures/scripts/find_figures.py --style H --venue ICML ranking
+python skills/paper-writing-figures/scripts/draw.py skills/paper-writing-figures/assets/case.json out/case.svg
+python skills/paper-writing-figures/scripts/draw.py skills/paper-writing-figures/assets/case-trace.json out/case-trace.svg
+python skills/paper-writing-figures/scripts/draw.py skills/paper-writing-figures/assets/I-compact.json out/I-compact.svg
 python skills/paper-writing-figures/scripts/draw.py skills/paper-writing-figures/assets/F.json out/F.svg
 python skills/paper-writing-figures/scripts/draw.py skills/paper-writing-figures/assets/H.json out/H.svg
 python skills/paper-writing-figures/scripts/draw.py skills/paper-writing-figures/assets/I.json out/I.svg
@@ -74,7 +91,7 @@ python skills/paper-writing-figures/scripts/paired_outcomes.py skills/paper-writ
 python -m unittest discover -s tests
 ```
 
-三张 SVG 中的文字和图形可继续编辑。渲染器适合示例中的布局，真实计算若有不同的分支、平局或候选增删，请按指南调整结构。配对统计脚本另用一组 12 条查询、两个种子的虚构数据演示分层抽样，与上方 50 条查询的例子相互独立。
+六张 SVG 中的文字和图形可继续编辑。渲染器适合示例中的布局，真实计算若有不同的分支、平局或候选增删，请按指南调整结构。配对统计脚本另用一组 12 条查询、两个种子的虚构数据演示分层抽样，与上方 50 条查询的例子相互独立。
 
 ## 图例来源与适用范围
 

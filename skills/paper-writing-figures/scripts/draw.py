@@ -1,89 +1,21 @@
-"""Render a compact, editable SVG from one F, H or I JSON file. Python 3.9+."""
+"""Render a compact, editable SVG from a JSON figure specification. Python 3.9+."""
 import argparse
 import json
 import math
 from pathlib import Path
-import unicodedata
+import sys
 import xml.etree.ElementTree as ET
 
-INK, GREY, LINE, FOG = "#222A31", "#424E59", "#AEBCC6", "#F0F4F6"
-BLUE, PALE, TEAL, GREEN = "#385F80", "#E6F0F7", "#15695F", "#DEF0EB"
-RUST, WARM = "#99512D", "#F7E9DF"
-WHITE = "#FFFFFF"
-
-
-def need(condition, message):
-    if not condition:
-        raise ValueError(message)
-
-
-def label(value):
-    need(isinstance(value, str) and value.strip(), "Expected a nonempty label")
-    need(all(c.isprintable() for c in value), "Use printable, single-line labels")
-    return value.strip()
-
-
-def strings(items, n):
-    need(isinstance(items, list) and len(items) == n, f"Expected {n} labels")
-    return list(map(label, items))
-
-
-def element(parent, tag, **attributes):
-    return ET.SubElement(parent, tag, {k.replace("_", "-"): str(v) for k, v in attributes.items()})
-
-
-class Canvas:
-    def __init__(self, data, height):
-        title, context = label(data["title"]), label(data["context"])
-        need(type(data["demo"]) is bool, "demo must be true or false")
-        self.root = ET.Element("svg", {
-            "xmlns": "http://www.w3.org/2000/svg", "width": "486pt",
-            "height": f"{height / 2:g}pt", "viewBox": f"0 0 972 {height}",
-            "role": "img", "aria-labelledby": "title description"})
-        element(self.root, "title", id="title").text = title
-        element(self.root, "desc", id="description").text = (
-            ("Synthetic example. " if data["demo"] else "") + context)
-        self.group("heading")
-        self.rect(0, 0, 972, height, WHITE)
-        self.text(12, 23, title, 20, INK, bold=True, width=590)
-        suffix = "   /   Synthetic example" if data["demo"] else ""
-        self.text(960, 23, context + suffix, 15, GREY, "end", width=341)
-        self.line(12, 44, 960, 44, GREY, 1.5)
-
-    def group(self, key):
-        self.g = element(self.root, "g", id=key)
-
-    def text(self, x, y, s, size=16, color=INK, anchor="start", bold=False, width=None):
-        s = label(s)
-        if width:
-            # Reserve full advance for wide characters. Exact font metrics depend on the editor.
-            units = sum(1.02 if unicodedata.east_asian_width(c) in "WF" or c in "MW@%Q"
-                        else .32 if c in " iI.fjlr:,-()" else .74 if c.isupper() else .58 for c in s)
-            size = min(size, int(width / max(units, .1)))
-            need(size >= 14, f"Shorten this label or adapt the layout: {s!r}")
-        t = element(self.g, "text", x=x, y=round(y + size * .34, 2), fill=color,
-                    font_family="Arial, Helvetica, sans-serif", font_size=size,
-                    text_anchor=anchor, font_weight="bold" if bold else "normal")
-        t.text = s
-
-    def rect(self, x, y, w, h, fill=WHITE, stroke="none", r=0):
-        element(self.g, "rect", x=x, y=y, width=w, height=h, rx=r, fill=fill,
-                stroke=stroke, stroke_width=1.4)
-
-    def line(self, x, y, xx, yy, color=GREY, weight=1.5, dash=False):
-        element(self.g, "line", x1=x, y1=y, x2=xx, y2=yy, stroke=color,
-                stroke_width=weight, stroke_dasharray="5 4" if dash else "none")
-
-    def dot(self, x, y, r, fill=BLUE, stroke="none"):
-        element(self.g, "circle", cx=x, cy=y, r=r, fill=fill, stroke=stroke, stroke_width=1.6)
-
-    def arrow(self, x, y, end, color=GREY):
-        self.line(x, y, end-7, y, color, 2)
-        element(self.g, "polygon", points=f"{end},{y} {end-8},{y-4.3} {end-8},{y+4.3}", fill=color)
-
-    def path(self, d, color, weight=1.8):
-        element(self.g, "path", d=d, stroke=color, stroke_width=weight, fill="none",
-                stroke_linecap="round", stroke_linejoin="round")
+# Also support loading draw.py by absolute file path from a notebook.
+if __package__:
+    from .svg_core import (Canvas, label, need, strings, INK, GREY, LINE, FOG, BLUE,
+                           PALE, TEAL, GREEN, RUST, WARM, WHITE)
+else:
+    folder = str(Path(__file__).resolve().parent)
+    if folder not in sys.path:
+        sys.path.insert(0, folder)
+    from svg_core import (Canvas, label, need, strings, INK, GREY, LINE, FOG, BLUE,
+                          PALE, TEAL, GREEN, RUST, WARM, WHITE)
 
 
 def overview(d):
@@ -233,9 +165,21 @@ def pipeline(d):
 
 
 def render(data):
-    style = data["style"]
+    style = label(data["style"])
     choices = {"F": overview, "H": ranking, "I": pipeline}
-    need(style in choices, "style must be F, H or I")
+    if style == "case":
+        if __package__:
+            from .vertical_case import case
+        else:
+            from vertical_case import case
+        choices[style] = case
+    if style == "I-compact":
+        if __package__:
+            from .compact_pipeline import compact
+        else:
+            from compact_pipeline import compact
+        choices[style] = compact
+    need(style in choices, "Choose F, H, I, case or I-compact")
     canvas = choices[style](data)
     ET.indent(canvas.root)
     return ET.tostring(canvas.root, encoding="utf-8", xml_declaration=True)
