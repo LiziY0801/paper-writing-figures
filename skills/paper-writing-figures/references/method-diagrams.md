@@ -41,21 +41,22 @@ CLIP training on three synthetic image–text pairs. Rows index images and colum
 python scripts/draw.py assets/method/clip-training.json out/train.svg
 python scripts/method_graph.py assets/method/clip-training.json out/train.svg
 python scripts/method_drawio.py out/train.svg out/train.drawio
+python scripts/method_pptx.py out/train.svg out/train.pptx --spec assets/method/clip-training.json
 python scripts/draw.py assets/method/clip-training.json out/print.svg --proof --final-width-pt 453.54
 ~~~
 
 - [SVG](../assets/method/clip-training.svg) 保留英文文本、图元和命名分组。[Draw.io 文件](../assets/method/clip-training.drawio) 保留原生分组、文字和可移动连接。用 diagrams.net 打开副本，移动一个模块，检查连线跟随和折点避让。不同编辑器会替换字体或调整箭头宽度。重新导出后按实际版心复查。手改 Draw.io 不会回写 JSON。
-- 选择 PowerPoint 时，用原生形状、文本框与连接符按同一份路径表重建。给模块命名，按可一起移动的对象分组，在编辑器中拖动模块并核对连线。单张嵌入的 SVG 不能当作逐对象可编辑的 PPTX。这里的脚本直接导出 SVG 和 Draw.io。
+- 需要 [PowerPoint 源文件](../assets/method/clip-training.pptx) 时，按[原生 PPTX 指南](powerpoint.md)生成分组、文本和已绑定的连接符。生成需要 Node.js 和本地可用的 `@oai/artifact-tool`。在副本上移动矩阵并保存重开，确认四个连接点仍分开且跟随矩阵。
 - 选用 [PDF 及灰度校样](engine.md) 时，把示例中的 453.54 换成排版后的宽度，单位为 PDF 点。逐条检查端点是否碰到正确对象、灰度下两条支路是否能分辨、是否有缺字、相邻文本和线条是否重叠，最后放回论文检查图注和正文引用。
 
 ## 迁移到自己的方法图
 
-这里的 [CLIP 渲染器](../scripts/clip_training.py) 只接受三对符号及六维非负向量，适合验证画法。换模型时，新写该模型的排版和计算。沿用下列接口可独立复用[路径检查](../scripts/method_graph.py)与[原生导出](../scripts/method_drawio.py)。
+这里的 [CLIP 渲染器](../scripts/clip_training.py) 只接受三对符号及六维非负向量，适合验证画法。换模型时，新写该模型的排版和计算。沿用下列接口可独立复用[路径检查](../scripts/method_graph.py)、[Draw.io 导出](../scripts/method_drawio.py)与 [PPTX 导出](../scripts/method_pptx.py)。
 
 1. 在图稿 JSON 中填写 `graph`。先按照代码写出期望路径，避免从成图反推输入。每条路径是有序 ID 数组，可共享子路径。示例如下。
 2. 每个节点用一个顶层 `<g id="…">`。一条箭头用一条折线，声明 `data-source`、`data-target`、`data-phase="forward"` 或 `"training"`，以及 `data-arrow="end"`。折线末端取箭头尖端。另画的三角形在同组置于其后，标记 `data-arrow="tip"`。训练箭头使用虚线。
 3. 核查每一个模块、方向、终点、训练与前向的连线类型。检查器支持展开后的无环图，仅检查按约定标记的箭头和组名。它无法判断原始定义是否科学正确、未标记的线条含义、实际端点位置或公式是否成立。手动核对这些内容。
-4. 导出器只接受与此示例相同的平铺 SVG 子集，包括无变换的矩形、圆、文字、直线、折线和标记为箭头尖端的三角形。任意 SVG、嵌套变换、曲线和位图需单独实现。不要为通过导出而静默删掉内容。
+4. Draw.io 导出器只接受与此示例相同的平铺 SVG 子集，包括无变换的矩形、圆、文字、直线、折线和标记为箭头尖端的三角形。任意 SVG、嵌套变换、曲线和位图需单独实现。不要为通过导出而静默删掉内容。
 
 ~~~json
 {

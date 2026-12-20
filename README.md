@@ -49,9 +49,15 @@ python skills/paper-writing/scripts/preflight.py PaperA --json
 
 ![CLIP 训练示意图](examples/method/clip-training.png)
 
-[方法图指南](skills/paper-writing-figures/references/method-diagrams.md) · [可编辑 SVG](skills/paper-writing-figures/assets/method/clip-training.svg) · [Draw.io 源文件](skills/paper-writing-figures/assets/method/clip-training.drawio) · [输入与路径定义](skills/paper-writing-figures/assets/method/clip-training.json)
+[方法图指南](skills/paper-writing-figures/references/method-diagrams.md) · [可编辑 PPTX](skills/paper-writing-figures/assets/method/clip-training.pptx) · [可编辑 SVG](skills/paper-writing-figures/assets/method/clip-training.svg) · [Draw.io 源文件](skills/paper-writing-figures/assets/method/clip-training.drawio) · [输入与路径定义](skills/paper-writing-figures/assets/method/clip-training.json)
 
 绘图流程借鉴 [draw-in-method](https://github.com/Haohaha-11/draw-in-method) 的方法。先按论文和代码定义计算路径，再核对图中模块、方向与训练支路。示例和实现独立编写。此导出器支持示例中的 SVG 图元子集。
+
+[原生 PowerPoint 导出](skills/paper-writing-figures/references/powerpoint.md)保留分组、文字和绑定连线。样图可直接编辑。用自己的方法图生成 PPTX 时，需要 Node.js 和本地可用的 `@oai/artifact-tool`。在仓库根目录运行以下命令。
+
+~~~sh
+python skills/paper-writing-figures/scripts/method_pptx.py skills/paper-writing-figures/assets/method/clip-training.json out/clip-training.pptx
+~~~
 
 ### 六张正文示例
 

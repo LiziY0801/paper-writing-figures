@@ -3,7 +3,7 @@ name: paper-writing-figures
 description: >-
   Draft, revise, or review evidence-based ML/NLP papers and their figures.
   Use for research storytelling, 中英文论文逐段改写、审稿、图表设计、参考图分析、插图复审、从首稿开始的双语 LaTeX 写作,
-  多模态方法图、训练与推理路径、可编辑 Draw.io 架构图, paired binary outcome analysis, or editable SVG diagrams showing a population and example (F),
+  多模态方法图、训练与推理路径、可编辑 Draw.io 和原生 PowerPoint (PPTX) 架构图, paired binary outcome analysis, or editable SVG diagrams showing a population and example (F),
   rank changes (H), ACL-style single-column cases (竖版案例图), or compact two-column
   pipelines (紧凑横版 I), Matplotlib interval and rate plots, and column-width PDF proofs.
   Includes scientific figure review, PDF checks and a 2026 ACL/ICML/ICLR figure atlas. For general translation or unrelated slide decks
@@ -38,6 +38,7 @@ Read only the relevant materials for the selected project. Identify the active d
 | Compare paired binary first attempts | [Paired analysis](references/paired.md) and [script](scripts/paired_outcomes.py) | Gains and losses, denominator, interval and limits of the sampling design |
 | Decide what to draw or find relevant figure precedents | [Annotated atlas](references/atlas.md) and [local search](scripts/find_figures.py) | A few suitable examples, exact figure/page links, and the specific design idea worth borrowing |
 | Review a figure for accuracy, spacing or legibility, or learn from a visual reference | [Figure review and six worked SVGs](references/figure-review.md) | Specific details to borrow or preserve, likely misreadings and the smallest useful fixes. Leave the artwork unchanged for review-only requests. |
+| Deliver an editable PowerPoint method figure | [Native PPTX export](references/powerpoint.md), [script](scripts/method_pptx.py) and [example](assets/method/clip-training.pptx) | Keep related objects grouped, bind arrows to individual ports and test a move on a copy. |
 | Draw a multi-branch architecture or a training graph | [Method diagrams](references/method-diagrams.md), [path checks](scripts/method_graph.py) and [Draw.io export](scripts/method_drawio.py) | Trace operations to evidence. Separate forward computation from supervision, label axes and verify editable connections at print width. |
 | Produce or revise a figure | [Figure guide](references/figures.md), [composition examples](references/figure-review.md) and [SVG renderer](scripts/draw.py) | Editable source, rendered check, captions and the intended callout |
 | Plot paired estimates, grouped rates or event breakdowns, change colors or export proofs | [Python and Matplotlib engine](references/engine.md) | Verified inputs, editable SVG and, when requested, vector PDF, color and grayscale checks, and a layout report |

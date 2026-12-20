@@ -4,7 +4,7 @@
 
 ## 方法架构图
 
-多模态编码、模块分支与训练路径按[方法图指南](method-diagrams.md)核对。示例可独立导出带连接端点的 Draw.io 文件和矢量 SVG。
+多模态编码、模块分支与训练路径按[方法图指南](method-diagrams.md)核对。示例可独立导出带连接端点的 [PowerPoint 方法图](powerpoint.md)、Draw.io 文件和矢量 SVG。
 
 ## 直接生成
 

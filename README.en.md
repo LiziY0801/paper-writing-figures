@@ -49,9 +49,15 @@ This original illustration follows [Figure 3 of the CLIP paper](https://proceedi
 
 ![CLIP training schematic](examples/method/clip-training.png)
 
-[Method guide](skills/paper-writing-figures/references/method-diagrams.md) · [Editable SVG](skills/paper-writing-figures/assets/method/clip-training.svg) · [Draw.io source](skills/paper-writing-figures/assets/method/clip-training.drawio) · [Inputs and paths](skills/paper-writing-figures/assets/method/clip-training.json)
+[Method guide](skills/paper-writing-figures/references/method-diagrams.md) · [Editable PowerPoint](skills/paper-writing-figures/assets/method/clip-training.pptx) · [Editable SVG](skills/paper-writing-figures/assets/method/clip-training.svg) · [Draw.io source](skills/paper-writing-figures/assets/method/clip-training.drawio) · [Inputs and paths](skills/paper-writing-figures/assets/method/clip-training.json)
 
 Inspired by [draw-in-method](https://github.com/Haohaha-11/draw-in-method), the workflow starts with a computational graph and checks directed connections and training paths against it. The implementation and example are original. The exporter supports the SVG subset used here.
+
+The [PowerPoint exporter](skills/paper-writing-figures/references/powerpoint.md) preserves named groups, editable text and connectors with independent endpoints. Open the example directly in PowerPoint. Regeneration requires Node.js and a local `@oai/artifact-tool` runtime. Run this command from the repository root.
+
+~~~sh
+python skills/paper-writing-figures/scripts/method_pptx.py skills/paper-writing-figures/assets/method/clip-training.json out/clip-training.pptx
+~~~
 
 ## Install and try it
 
