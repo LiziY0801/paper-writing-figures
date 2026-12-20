@@ -1,0 +1,110 @@
+{
+  "style": "method",
+  "operator": "clip-training",
+  "demo": true,
+  "title": "Contrastive image–text training",
+  "context": "Three paired symbols and names. Shading encodes unit-vector components and logits relative to the scale. Outlines mark the paired targets. Illustrative projections, no trained encoder run.",
+  "source": "Radford et al. (2021), ICML. Fig. 3, p. 3. https://proceedings.mlr.press/v139/radford21a/radford21a.pdf#page=3",
+  "pairs": [
+    {
+      "symbol": "ring",
+      "image": [
+        6,
+        2,
+        0,
+        1,
+        1,
+        3
+      ],
+      "text": [
+        5,
+        3,
+        0,
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "symbol": "bars",
+      "image": [
+        0,
+        2,
+        6,
+        3,
+        4,
+        0
+      ],
+      "text": [
+        0,
+        1,
+        2,
+        1,
+        0,
+        4
+      ]
+    },
+    {
+      "symbol": "cross",
+      "image": [
+        0,
+        0,
+        1,
+        5,
+        3,
+        0
+      ],
+      "text": [
+        0,
+        2,
+        3,
+        5,
+        2,
+        0
+      ]
+    }
+  ],
+  "log_scale": 1,
+  "graph": {
+    "inputs": [
+      "image",
+      "text"
+    ],
+    "outputs": [
+      "logits"
+    ],
+    "training_outputs": [
+      "loss"
+    ],
+    "forward": [
+      [
+        "image",
+        "image-encoder",
+        "image-projection",
+        "image-norm",
+        "image-features",
+        "logits"
+      ],
+      [
+        "text",
+        "text-encoder",
+        "text-projection",
+        "text-norm",
+        "text-features",
+        "logits"
+      ]
+    ],
+    "training": [
+      [
+        "logits",
+        "row-loss",
+        "loss"
+      ],
+      [
+        "logits",
+        "column-loss",
+        "loss"
+      ]
+    ]
+  }
+}

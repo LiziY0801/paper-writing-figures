@@ -357,6 +357,7 @@ def render(data, *, palette=None, view=None, typography=None):
     # Import only the chosen method so the generic layouts stay independent.
     from importlib import import_module
     methods = {
+        ("method", "clip-training"): ("clip_training", "training"),
         ("F", "wire"): ("cot", "wire"),
         ("case", "bill"): ("cot", "bill"),
         ("case", "dpr"): ("dpr", "dpr"),

@@ -1,0 +1,223 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="486pt" height="119.5pt" viewBox="0 0 972 239" role="img" aria-labelledby="title description" data-palette="pine">
+  <title id="title">Contrastive image–text training</title>
+  <desc id="description">Synthetic example. Three paired symbols and names. Shading encodes unit-vector components and logits relative to the scale. Outlines mark the paired targets. Illustrative projections, no trained encoder run. Radford et al. (2021), ICML. Fig. 3, p. 3. https://proceedings.mlr.press/v139/radford21a/radford21a.pdf#page=3</desc>
+  <g id="heading">
+    <rect x="0" y="0" width="972" height="239" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.4" />
+  </g>
+  <g id="stages">
+    <text x="82.5" y="21.12" fill="#192934" font-family="Times New Roman, Liberation Serif, serif" font-size="18" text-anchor="middle" font-weight="bold">Paired inputs</text>
+    <line x1="8" y1="31" x2="157" y2="31" stroke="#A8BAC8" stroke-width="1.2" stroke-dasharray="none" />
+    <text x="290.0" y="21.12" fill="#192934" font-family="Times New Roman, Liberation Serif, serif" font-size="18" text-anchor="middle" font-weight="bold">Encoders &amp; projections</text>
+    <line x1="181" y1="31" x2="399" y2="31" stroke="#A8BAC8" stroke-width="1.2" stroke-dasharray="none" />
+    <text x="510.5" y="21.12" fill="#192934" font-family="Times New Roman, Liberation Serif, serif" font-size="18" text-anchor="middle" font-weight="bold">Unit embeddings</text>
+    <line x1="425" y1="31" x2="596" y2="31" stroke="#A8BAC8" stroke-width="1.2" stroke-dasharray="none" />
+    <text x="693.5" y="21.12" fill="#192934" font-family="Times New Roman, Liberation Serif, serif" font-size="18" text-anchor="middle" font-weight="bold">Scaled cosine</text>
+    <line x1="622" y1="31" x2="765" y2="31" stroke="#A8BAC8" stroke-width="1.2" stroke-dasharray="none" />
+    <text x="875.0" y="21.12" fill="#192934" font-family="Times New Roman, Liberation Serif, serif" font-size="18" text-anchor="middle" font-weight="bold">Symmetric loss</text>
+    <line x1="786" y1="31" x2="964" y2="31" stroke="#A8BAC8" stroke-width="1.2" stroke-dasharray="none" />
+  </g>
+  <g id="image">
+    <rect x="11" y="56" width="42" height="42" rx="2" fill="#F4F6F8" stroke="#91A7BA" stroke-width="1.4" />
+    <circle cx="32" cy="77" r="13" fill="#426888" stroke="none" stroke-width="1.6" />
+    <circle cx="32" cy="77" r="6.5" fill="#FFFFFF" stroke="none" stroke-width="1.6" />
+    <rect x="61" y="56" width="42" height="42" rx="2" fill="#F4F6F8" stroke="#91A7BA" stroke-width="1.4" />
+    <rect x="70" y="65" width="6" height="24" rx="0" fill="#426888" stroke="none" stroke-width="1.4" />
+    <rect x="79" y="65" width="6" height="24" rx="0" fill="#426888" stroke="none" stroke-width="1.4" />
+    <rect x="88" y="65" width="6" height="24" rx="0" fill="#426888" stroke="none" stroke-width="1.4" />
+    <rect x="111" y="56" width="42" height="42" rx="2" fill="#F4F6F8" stroke="#91A7BA" stroke-width="1.4" />
+    <rect x="119" y="73" width="26" height="8" rx="0" fill="#426888" stroke="none" stroke-width="1.4" />
+    <rect x="128" y="64" width="8" height="26" rx="0" fill="#426888" stroke="none" stroke-width="1.4" />
+  </g>
+  <g id="image-encoder">
+    <rect x="196" y="45" width="96" height="56" rx="3" fill="#BFCCD7" stroke="#426888" stroke-width="1.4" />
+    <rect x="192" y="49" width="96" height="56" rx="3" fill="#D2DBE2" stroke="#426888" stroke-width="1.4" />
+    <rect x="188" y="53" width="96" height="56" rx="3" fill="#E5EAEE" stroke="#426888" stroke-width="1.4" />
+    <text x="236" y="76.12" fill="#192934" font-family="Times New Roman, Liberation Serif, serif" font-size="18" text-anchor="middle" font-weight="bold">Image</text>
+    <text x="236" y="97.12" fill="#192934" font-family="Times New Roman, Liberation Serif, serif" font-size="18" text-anchor="middle" font-weight="normal">encoder</text>
+  </g>
+  <g id="image-projection">
+    <rect x="323" y="55" width="76" height="44" rx="2" fill="#F2F4F7" stroke="#426888" stroke-width="1.4" />
+    <text x="361" y="73.78" fill="#192934" font-family="Times New Roman, Liberation Serif, serif" font-size="17" text-anchor="middle" font-weight="normal">Linear</text>
+    <text x="361" y="92.78" fill="#192934" font-family="Times New Roman, Liberation Serif, serif" font-size="17" text-anchor="middle" font-weight="normal">map</text>
+  </g>
+  <g id="image-norm">
+    <circle cx="451" cy="77" r="22" fill="#FFFFFF" stroke="#426888" stroke-width="1.6" />
+    <text x="451" y="83.12" fill="#426888" font-family="Times New Roman, Liberation Serif, serif" font-size="18" text-anchor="middle" font-weight="bold">L₂</text>
+  </g>
+  <g id="image-features">
+    <rect x="502" y="54" width="14" height="14" rx="0" fill="#5E7F9A" stroke="none" stroke-width="1.4" />
+    <rect x="518" y="54" width="14" height="14" rx="0" fill="#BFCCD7" stroke="none" stroke-width="1.4" />
+    <rect x="534" y="54" width="14" height="14" rx="0" fill="#F0F3F5" stroke="none" stroke-width="1.4" />
+    <rect x="550" y="54" width="14" height="14" rx="0" fill="#D7DFE6" stroke="none" stroke-width="1.4" />
+    <rect x="566" y="54" width="14" height="14" rx="0" fill="#D7DFE6" stroke="none" stroke-width="1.4" />
+    <rect x="582" y="54" width="14" height="14" rx="0" fill="#A6B8C7" stroke="none" stroke-width="1.4" />
+    <rect x="502" y="70" width="14" height="14" rx="0" fill="#F0F3F5" stroke="none" stroke-width="1.4" />
+    <rect x="518" y="70" width="14" height="14" rx="0" fill="#C4D0DA" stroke="none" stroke-width="1.4" />
+    <rect x="534" y="70" width="14" height="14" rx="0" fill="#6F8CA5" stroke="none" stroke-width="1.4" />
+    <rect x="550" y="70" width="14" height="14" rx="0" fill="#B0C0CD" stroke="none" stroke-width="1.4" />
+    <rect x="566" y="70" width="14" height="14" rx="0" fill="#99ADBF" stroke="none" stroke-width="1.4" />
+    <rect x="582" y="70" width="14" height="14" rx="0" fill="#F0F3F5" stroke="none" stroke-width="1.4" />
+    <rect x="502" y="86" width="14" height="14" rx="0" fill="#F0F3F5" stroke="none" stroke-width="1.4" />
+    <rect x="518" y="86" width="14" height="14" rx="0" fill="#F0F3F5" stroke="none" stroke-width="1.4" />
+    <rect x="534" y="86" width="14" height="14" rx="0" fill="#D2DBE2" stroke="none" stroke-width="1.4" />
+    <rect x="550" y="86" width="14" height="14" rx="0" fill="#5C7D99" stroke="none" stroke-width="1.4" />
+    <rect x="566" y="86" width="14" height="14" rx="0" fill="#97ACBE" stroke="none" stroke-width="1.4" />
+    <rect x="582" y="86" width="14" height="14" rx="0" fill="#F0F3F5" stroke="none" stroke-width="1.4" />
+  </g>
+  <g id="edge-image-image-encoder">
+    <polyline points="158,77 187,77" fill="none" stroke="#192934" stroke-width="1.65" stroke-dasharray="none" data-source="image" data-target="image-encoder" data-arrow="end" data-phase="forward" />
+    <polygon points="187,77 180.0,73.3 180.0,80.7" fill="#192934" data-arrow="tip" />
+  </g>
+  <g id="edge-image-encoder-image-projection">
+    <polyline points="292,77 322,77" fill="none" stroke="#192934" stroke-width="1.65" stroke-dasharray="none" data-source="image-encoder" data-target="image-projection" data-arrow="end" data-phase="forward" />
+    <polygon points="322,77 315.0,73.3 315.0,80.7" fill="#192934" data-arrow="tip" />
+  </g>
+  <g id="edge-image-projection-image-norm">
+    <polyline points="400,77 428,77" fill="none" stroke="#192934" stroke-width="1.65" stroke-dasharray="none" data-source="image-projection" data-target="image-norm" data-arrow="end" data-phase="forward" />
+    <polygon points="428,77 421.0,73.3 421.0,80.7" fill="#192934" data-arrow="tip" />
+  </g>
+  <g id="edge-image-norm-image-features">
+    <polyline points="474,77 501,77" fill="none" stroke="#192934" stroke-width="1.65" stroke-dasharray="none" data-source="image-norm" data-target="image-features" data-arrow="end" data-phase="forward" />
+    <polygon points="501,77 494.0,73.3 494.0,80.7" fill="#192934" data-arrow="tip" />
+  </g>
+  <g id="edge-image-features-logits">
+    <polyline points="596,77 619,77 619,94 647,94" fill="none" stroke="#192934" stroke-width="1.65" stroke-dasharray="none" data-source="image-features" data-target="logits" data-arrow="end" data-phase="forward" />
+    <polygon points="647,94 640.0,90.3 640.0,97.7" fill="#192934" data-arrow="tip" />
+  </g>
+  <g id="text">
+    <text x="32" y="169.12" fill="#00685F" font-family="Times New Roman, Liberation Serif, serif" font-size="18" text-anchor="middle" font-weight="bold">ring</text>
+    <text x="82" y="169.12" fill="#00685F" font-family="Times New Roman, Liberation Serif, serif" font-size="18" text-anchor="middle" font-weight="bold">bars</text>
+    <text x="132" y="169.12" fill="#00685F" font-family="Times New Roman, Liberation Serif, serif" font-size="18" text-anchor="middle" font-weight="bold">cross</text>
+  </g>
+  <g id="text-encoder">
+    <rect x="196" y="131" width="96" height="56" rx="3" fill="#A8CCC9" stroke="#00685F" stroke-width="1.4" />
+    <rect x="192" y="135" width="96" height="56" rx="3" fill="#C2DBD9" stroke="#00685F" stroke-width="1.4" />
+    <rect x="188" y="139" width="96" height="56" rx="3" fill="#DBEAE9" stroke="#00685F" stroke-width="1.4" />
+    <text x="236" y="162.12" fill="#192934" font-family="Times New Roman, Liberation Serif, serif" font-size="18" text-anchor="middle" font-weight="bold">Text</text>
+    <text x="236" y="183.12" fill="#192934" font-family="Times New Roman, Liberation Serif, serif" font-size="18" text-anchor="middle" font-weight="normal">encoder</text>
+  </g>
+  <g id="text-projection">
+    <rect x="323" y="141" width="76" height="44" rx="2" fill="#EDF4F4" stroke="#00685F" stroke-width="1.4" />
+    <text x="361" y="159.78" fill="#192934" font-family="Times New Roman, Liberation Serif, serif" font-size="17" text-anchor="middle" font-weight="normal">Linear</text>
+    <text x="361" y="178.78" fill="#192934" font-family="Times New Roman, Liberation Serif, serif" font-size="17" text-anchor="middle" font-weight="normal">map</text>
+  </g>
+  <g id="text-norm">
+    <circle cx="451" cy="163" r="22" fill="#FFFFFF" stroke="#00685F" stroke-width="1.6" />
+    <text x="451" y="169.12" fill="#00685F" font-family="Times New Roman, Liberation Serif, serif" font-size="18" text-anchor="middle" font-weight="bold">L₂</text>
+  </g>
+  <g id="text-features">
+    <rect x="502" y="140" width="14" height="14" rx="0" fill="#2E837C" stroke="none" stroke-width="1.4" />
+    <rect x="518" y="140" width="14" height="14" rx="0" fill="#7AB0AC" stroke="none" stroke-width="1.4" />
+    <rect x="534" y="140" width="14" height="14" rx="0" fill="#EBF3F2" stroke="none" stroke-width="1.4" />
+    <rect x="550" y="140" width="14" height="14" rx="0" fill="#EBF3F2" stroke="none" stroke-width="1.4" />
+    <rect x="566" y="140" width="14" height="14" rx="0" fill="#C4DCDA" stroke="none" stroke-width="1.4" />
+    <rect x="582" y="140" width="14" height="14" rx="0" fill="#A1C7C4" stroke="none" stroke-width="1.4" />
+    <rect x="502" y="156" width="14" height="14" rx="0" fill="#EBF3F2" stroke="none" stroke-width="1.4" />
+    <rect x="518" y="156" width="14" height="14" rx="0" fill="#B8D5D2" stroke="none" stroke-width="1.4" />
+    <rect x="534" y="156" width="14" height="14" rx="0" fill="#87B8B4" stroke="none" stroke-width="1.4" />
+    <rect x="550" y="156" width="14" height="14" rx="0" fill="#B8D5D2" stroke="none" stroke-width="1.4" />
+    <rect x="566" y="156" width="14" height="14" rx="0" fill="#EBF3F2" stroke="none" stroke-width="1.4" />
+    <rect x="582" y="156" width="14" height="14" rx="0" fill="#247D75" stroke="none" stroke-width="1.4" />
+    <rect x="502" y="172" width="14" height="14" rx="0" fill="#EBF3F2" stroke="none" stroke-width="1.4" />
+    <rect x="518" y="172" width="14" height="14" rx="0" fill="#A3C9C5" stroke="none" stroke-width="1.4" />
+    <rect x="534" y="172" width="14" height="14" rx="0" fill="#7DB2AD" stroke="none" stroke-width="1.4" />
+    <rect x="550" y="172" width="14" height="14" rx="0" fill="#368881" stroke="none" stroke-width="1.4" />
+    <rect x="566" y="172" width="14" height="14" rx="0" fill="#A3C9C5" stroke="none" stroke-width="1.4" />
+    <rect x="582" y="172" width="14" height="14" rx="0" fill="#EBF3F2" stroke="none" stroke-width="1.4" />
+  </g>
+  <g id="edge-text-text-encoder">
+    <polyline points="158,163 187,163" fill="none" stroke="#192934" stroke-width="1.65" stroke-dasharray="none" data-source="text" data-target="text-encoder" data-arrow="end" data-phase="forward" />
+    <polygon points="187,163 180.0,159.3 180.0,166.7" fill="#192934" data-arrow="tip" />
+  </g>
+  <g id="edge-text-encoder-text-projection">
+    <polyline points="292,163 322,163" fill="none" stroke="#192934" stroke-width="1.65" stroke-dasharray="none" data-source="text-encoder" data-target="text-projection" data-arrow="end" data-phase="forward" />
+    <polygon points="322,163 315.0,159.3 315.0,166.7" fill="#192934" data-arrow="tip" />
+  </g>
+  <g id="edge-text-projection-text-norm">
+    <polyline points="400,163 428,163" fill="none" stroke="#192934" stroke-width="1.65" stroke-dasharray="none" data-source="text-projection" data-target="text-norm" data-arrow="end" data-phase="forward" />
+    <polygon points="428,163 421.0,159.3 421.0,166.7" fill="#192934" data-arrow="tip" />
+  </g>
+  <g id="edge-text-norm-text-features">
+    <polyline points="474,163 501,163" fill="none" stroke="#192934" stroke-width="1.65" stroke-dasharray="none" data-source="text-norm" data-target="text-features" data-arrow="end" data-phase="forward" />
+    <polygon points="501,163 494.0,159.3 494.0,166.7" fill="#192934" data-arrow="tip" />
+  </g>
+  <g id="edge-text-features-logits">
+    <polyline points="596,163 619,163 619,146 647,146" fill="none" stroke="#192934" stroke-width="1.65" stroke-dasharray="none" data-source="text-features" data-target="logits" data-arrow="end" data-phase="forward" />
+    <polygon points="647,146 640.0,142.3 640.0,149.7" fill="#192934" data-arrow="tip" />
+  </g>
+  <g id="pairing">
+    <line x1="32" y1="108" x2="32" y2="142" stroke="#A8BAC8" stroke-width="1.2" stroke-dasharray="none" />
+    <circle cx="32" cy="108" r="2" fill="#A8BAC8" stroke="none" stroke-width="1.6" />
+    <circle cx="32" cy="142" r="2" fill="#A8BAC8" stroke="none" stroke-width="1.6" />
+    <line x1="82" y1="108" x2="82" y2="142" stroke="#A8BAC8" stroke-width="1.2" stroke-dasharray="none" />
+    <circle cx="82" cy="108" r="2" fill="#A8BAC8" stroke="none" stroke-width="1.6" />
+    <circle cx="82" cy="142" r="2" fill="#A8BAC8" stroke="none" stroke-width="1.6" />
+    <line x1="132" y1="108" x2="132" y2="142" stroke="#A8BAC8" stroke-width="1.2" stroke-dasharray="none" />
+    <circle cx="132" cy="108" r="2" fill="#A8BAC8" stroke="none" stroke-width="1.6" />
+    <circle cx="132" cy="142" r="2" fill="#A8BAC8" stroke="none" stroke-width="1.6" />
+  </g>
+  <g id="logits">
+    <text x="693" y="62.44" fill="#00685F" font-family="Times New Roman, Liberation Serif, serif" font-size="16" text-anchor="middle" font-weight="bold">Text columns</text>
+    <rect x="649" y="76" width="27" height="27" rx="0" fill="#6F7E8A" stroke="none" stroke-width="1.4" />
+    <rect x="652" y="79" width="21" height="21" rx="0" fill="none" stroke="#FFFFFF" stroke-width="1.4" />
+    <rect x="648" y="75" width="29" height="29" rx="0" fill="none" stroke="#192934" stroke-width="1.4" />
+    <rect x="679" y="76" width="27" height="27" rx="0" fill="#B3BBC2" stroke="none" stroke-width="1.4" />
+    <rect x="709" y="76" width="27" height="27" rx="0" fill="#CFD4D8" stroke="none" stroke-width="1.4" />
+    <rect x="649" y="106" width="27" height="27" rx="0" fill="#D4D9DC" stroke="none" stroke-width="1.4" />
+    <rect x="679" y="106" width="27" height="27" rx="0" fill="#B3BBC2" stroke="none" stroke-width="1.4" />
+    <rect x="682" y="109" width="21" height="21" rx="0" fill="none" stroke="#FFFFFF" stroke-width="1.4" />
+    <rect x="678" y="105" width="29" height="29" rx="0" fill="none" stroke="#192934" stroke-width="1.4" />
+    <rect x="709" y="106" width="27" height="27" rx="0" fill="#7C8A94" stroke="none" stroke-width="1.4" />
+    <rect x="649" y="136" width="27" height="27" rx="0" fill="#E3E6E8" stroke="none" stroke-width="1.4" />
+    <rect x="679" y="136" width="27" height="27" rx="0" fill="#CDD2D6" stroke="none" stroke-width="1.4" />
+    <rect x="709" y="136" width="27" height="27" rx="0" fill="#788792" stroke="none" stroke-width="1.4" />
+    <rect x="712" y="139" width="21" height="21" rx="0" fill="none" stroke="#FFFFFF" stroke-width="1.4" />
+    <rect x="708" y="135" width="29" height="29" rx="0" fill="none" stroke="#192934" stroke-width="1.4" />
+    <text x="693" y="187.44" fill="#426888" font-family="Times New Roman, Liberation Serif, serif" font-size="16" text-anchor="middle" font-weight="bold">Image rows</text>
+  </g>
+  <g id="row-loss">
+    <rect x="787" y="59" width="100" height="36" rx="3" fill="#F0F4F6" stroke="#465A69" stroke-width="1.4" />
+    <text x="837" y="82.78" fill="#192934" font-family="Times New Roman, Liberation Serif, serif" font-size="17" text-anchor="middle" font-weight="normal">Row CE</text>
+  </g>
+  <g id="edge-logits-row-loss">
+    <polyline points="737,94 762,94 762,77 786,77" fill="none" stroke="#465A69" stroke-width="1.65" stroke-dasharray="5 3" data-source="logits" data-target="row-loss" data-arrow="end" data-phase="training" />
+    <polygon points="786,77 779.0,73.3 779.0,80.7" fill="#465A69" data-arrow="tip" />
+  </g>
+  <g id="column-loss">
+    <rect x="787" y="145" width="100" height="36" rx="3" fill="#F0F4F6" stroke="#465A69" stroke-width="1.4" />
+    <text x="837" y="168.78" fill="#192934" font-family="Times New Roman, Liberation Serif, serif" font-size="17" text-anchor="middle" font-weight="normal">Column CE</text>
+  </g>
+  <g id="edge-logits-column-loss">
+    <polyline points="737,146 762,146 762,163 786,163" fill="none" stroke="#465A69" stroke-width="1.65" stroke-dasharray="5 3" data-source="logits" data-target="column-loss" data-arrow="end" data-phase="training" />
+    <polygon points="786,163 779.0,159.3 779.0,166.7" fill="#465A69" data-arrow="tip" />
+  </g>
+  <g id="loss">
+    <circle cx="934" cy="120" r="29" fill="#E6F0EF" stroke="#00685F" stroke-width="1.6" />
+    <text x="934" y="125.78" fill="#00685F" font-family="Times New Roman, Liberation Serif, serif" font-size="17" text-anchor="middle" font-weight="bold">Mean</text>
+  </g>
+  <g id="edge-row-loss-loss">
+    <polyline points="888,77 934,77 934,90" fill="none" stroke="#465A69" stroke-width="1.65" stroke-dasharray="5 3" data-source="row-loss" data-target="loss" data-arrow="end" data-phase="training" />
+    <polygon points="934,90 937.7,83.0 930.3,83.0" fill="#465A69" data-arrow="tip" />
+  </g>
+  <g id="edge-column-loss-loss">
+    <polyline points="888,163 934,163 934,150" fill="none" stroke="#465A69" stroke-width="1.65" stroke-dasharray="5 3" data-source="column-loss" data-target="loss" data-arrow="end" data-phase="training" />
+    <polygon points="934,150 930.3,157.0 937.7,157.0" fill="#465A69" data-arrow="tip" />
+  </g>
+  <g id="legend">
+    <line x1="8" y1="205" x2="964" y2="205" stroke="#A8BAC8" stroke-width="1.1" stroke-dasharray="none" />
+    <text x="8" y="227.44" fill="#465A69" font-family="Times New Roman, Liberation Serif, serif" font-size="16" text-anchor="start" font-weight="bold">Synthetic example</text>
+    <rect x="200" y="216" width="11" height="12" rx="0" fill="#ECEEF0" stroke="none" stroke-width="1.4" />
+    <rect x="212" y="216" width="11" height="12" rx="0" fill="#D1D6DA" stroke="none" stroke-width="1.4" />
+    <rect x="224" y="216" width="11" height="12" rx="0" fill="#B5BDC3" stroke="none" stroke-width="1.4" />
+    <rect x="236" y="216" width="11" height="12" rx="0" fill="#99A4AC" stroke="none" stroke-width="1.4" />
+    <rect x="248" y="216" width="11" height="12" rx="0" fill="#7E8C96" stroke="none" stroke-width="1.4" />
+    <rect x="260" y="216" width="11" height="12" rx="0" fill="#627380" stroke="none" stroke-width="1.4" />
+    <text x="282" y="227.44" fill="#465A69" font-family="Times New Roman, Liberation Serif, serif" font-size="16" text-anchor="start" font-weight="normal">Low to high</text>
+    <rect x="421" y="215" width="14" height="14" rx="0" fill="#FFFFFF" stroke="#192934" stroke-width="1.4" />
+    <text x="445" y="227.44" fill="#465A69" font-family="Times New Roman, Liberation Serif, serif" font-size="16" text-anchor="start" font-weight="normal">Paired target</text>
+    <line x1="596" y1="222" x2="633" y2="222" stroke="#465A69" stroke-width="1.6" stroke-dasharray="5 4" />
+    <text x="642" y="227.44" fill="#465A69" font-family="Times New Roman, Liberation Serif, serif" font-size="16" text-anchor="start" font-weight="normal">Training only</text>
+    <text x="964" y="227.44" fill="#465A69" font-family="Times New Roman, Liberation Serif, serif" font-size="16" text-anchor="end" font-weight="normal">CE = cross-entropy</text>
+  </g>
+</svg>
