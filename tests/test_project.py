@@ -1,4 +1,5 @@
 """Regression tests for non-destructive project creation and project-scoped handoff."""
+import json
 from pathlib import Path
 import subprocess
 import sys
@@ -40,6 +41,18 @@ class ProjectTest(unittest.TestCase):
         self.assertEqual((p / "en.tex").read_bytes(), b"keep author edits")
         self.assertIn("zh.tex", self.cli("resume", p))
         self.cli("track", p, "--en", "en.tex", "--zh", "zh.tex", fail=True)
+
+    def test_portable_manifest_and_duplicate_entry_on_resume(self):
+        p = self.parent
+        for lang in ("en", "zh"):
+            (p / lang).mkdir()
+            (p / lang / "main.tex").write_bytes(b"sample")
+        self.cli("track", p, "--en", "./" + str(Path("en/main.tex")), "--zh", str(Path("zh/main.tex")))
+        manifest = p / "project/entries.json"
+        self.assertEqual(json.loads(manifest.read_text("utf8")),
+                         {"English": "en/main.tex", "Chinese": "zh/main.tex"})
+        manifest.write_text('{"English":"en/main.tex","Chinese":"zh/../en/main.tex"}', encoding="utf8")
+        self.cli("resume", p, fail=True)
 
     def test_handoff_is_scoped_and_append_only(self):
         a, b = self.parent / "A", self.parent / "B"

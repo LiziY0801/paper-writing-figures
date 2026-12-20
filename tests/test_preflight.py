@@ -54,6 +54,17 @@ class Preflight(unittest.TestCase):
                     "citations only in en: ref2", "refs only in en: fig:one", "refs only in zh: eq:missing"):
             self.assertIn(key, problems)
 
+    def test_ignore_dormant_text_only_after_real_document_end(self):
+        self.write("English/main.tex", r"""
+            % \end{document}
+            \verb|\end{document}|
+            \input{sections/one}
+            \end{document}
+            \author{Example}\input{discarded}\ref{removed}\cite{old}
+        """)
+        result = self.run_cli("--source-only", "--anonymous", code=0)
+        self.assertEqual(result["checks"]["en"]["citations"], 2)
+
     def test_custom_entries_and_identity_hints(self):
         self.write("project/entries.json", '{"English":"英/a.tex","Chinese":"中/b.tex"}')
         self.write("英/a.tex", r"\author{Example}\url{https://github.com/author/project}")

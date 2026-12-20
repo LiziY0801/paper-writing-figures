@@ -55,6 +55,7 @@ def sources(root, main, anonymous, issues):
         newest = max(newest, path.stat().st_mtime_ns)
         text = path.read_text(encoding="utf-8-sig")
         text = SKIP.sub(lambda m: "\n" * m.group().count("\n"), text)
+        text = text.split(r"\end{document}", 1)[0]
         if anonymous:
             for hit in list(IDENTITY.finditer(text)) + list(CONTACT.finditer(text)):
                 issues.append(f"{name}:{text.count(chr(10), 0, hit.start())+1} review identity or link")

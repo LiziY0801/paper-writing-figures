@@ -67,6 +67,31 @@ class CitationCheck(unittest.TestCase):
         self.bib.write_text("% no entries yet\n", encoding="utf-8")
         self.assertEqual(self.check(0, "", "")["cited_keys"], 0)
 
+    def test_scan_ignores_linked_directories_and_cycles(self):
+        other = self.root / "other"
+        other.mkdir()
+        (other / "other.tex").write_text(r"\cite{unrelated}", encoding="utf8")
+        sections = self.en / "sections"
+        sections.mkdir()
+        (sections / "active.tex").write_text(r"\cite{sample}", encoding="utf8")
+        for name, dest in [("external", other), ("cycle", self.en)]:
+            link = sections / name
+            if sys.platform == "win32":
+                import _winapi
+
+                _winapi.CreateJunction(str(dest), str(link))
+                self.addCleanup(link.rmdir)
+            else:
+                link.symlink_to(dest, target_is_directory=True)
+                self.addCleanup(link.unlink)
+        # Avoid rglob() in the test helper itself when a junction points back to the root.
+        run = subprocess.run(
+            [sys.executable, SCRIPT, "--sources", self.csv, "--bib", self.bib, "--tex", self.en],
+            capture_output=True, text=True, timeout=10,
+        )
+        self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+        self.assertEqual(json.loads(run.stdout)["cited_keys"], 1)
+
     def test_escaped_percent_notes_and_examples(self):
         data = self.check(
             0,

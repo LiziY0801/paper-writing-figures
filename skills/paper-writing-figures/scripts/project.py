@@ -68,6 +68,7 @@ def track(root, en, zh):
             raise ValueError(f"Use an existing project-relative .tex entry: {name}")
     if (root / en).resolve() == (root / zh).resolve():
         raise ValueError("Supply two distinct entry points")
+    en, zh = Path(en).as_posix(), Path(zh).as_posix()
     folder = safe(root, "project")
     if folder.exists() and (not folder.is_dir() or any(folder.iterdir())):
         raise ValueError("Existing project/ records found. Use them in place.")
@@ -107,6 +108,7 @@ def entries(root):
     obj = json.loads(safe(root, "project/entries.json").read_text(encoding="utf-8-sig"))
     if not isinstance(obj, dict) or set(obj) != set(LANGUAGES):
         raise ValueError("Invalid project/entries.json")
+    paths = []
     for lang in LANGUAGES:
         name = obj[lang]
         if not isinstance(name, str) or Path(name).is_absolute() or Path(name).suffix != ".tex":
@@ -114,11 +116,14 @@ def entries(root):
         p = safe(root, name)
         if not p.is_file():
             raise ValueError(f"Missing {lang} source: {name}")
-        yield p
+        paths.append(p)
+    if paths[0].resolve() == paths[1].resolve():
+        raise ValueError("Supply two distinct entry points")
+    return paths
 
 
 def build(root, args):
-    paths = list(entries(root))
+    paths = entries(root)
     engine = args.engine
     if engine == "auto":
         engine = "tectonic" if shutil.which("tectonic") else "latexmk"
@@ -175,7 +180,7 @@ def main():
         elif a.command == "build":
             build(root, a)
         else:
-            paths = list(entries(root))
+            paths = entries(root)
             progress = safe(root, "project/progress.md")
             if a.command == "record":
                 fields = [a.done, a.evidence, a.pending, a.next]

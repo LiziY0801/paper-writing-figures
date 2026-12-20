@@ -2,8 +2,10 @@
 import argparse
 import csv
 import json
+import os
 from pathlib import Path
 import re
+import stat
 import sys
 
 REQUIRED = "title authors year venue url version page_or_section supported_claim".split()
@@ -21,6 +23,25 @@ EXAMPLES = re.compile(
 )
 
 
+def linked(path):
+    # os.walk can descend into Windows junctions even with followlinks=False.
+    info = path.lstat()
+    return stat.S_ISLNK(info.st_mode) or getattr(info, "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT
+
+
+def tex_files(root):
+    def fail(exc):
+        raise exc
+
+    for folder, dirs, files in os.walk(root, onerror=fail):
+        base = Path(folder)
+        dirs[:] = [d for d in dirs if not linked(base / d)]
+        for name in files:
+            path = base / name
+            if path.suffix.lower() == ".tex" and not linked(path) and path.is_file():
+                yield path
+
+
 def citations(paths, report):
     found = {}
     files = set()
@@ -28,7 +49,7 @@ def citations(paths, report):
         if path.is_file() and path.suffix.lower() == ".tex":
             files.add(path)
         elif path.is_dir():
-            matches = [p for p in path.rglob("*.tex") if p.is_file() and not p.is_symlink()]
+            matches = list(tex_files(path))
             if not matches:
                 raise ValueError(f"No .tex files in {path}")
             files.update(matches)
