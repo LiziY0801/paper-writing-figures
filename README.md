@@ -1,5 +1,7 @@
 # Paper Writing & Figures
 
+两套 Skill 都从首稿开始使用 LaTeX。先预览，确认或明确要求后同步中英文 `.tex`，交付可编辑源码和编译得到的 PDF。
+
 ## 单独安装论文写作 Skill
 
 [**Paper Writing**](skills/paper-writing/SKILL.md) 可以独立使用。适合讨论论文主线、逐段中英文改稿、核对文献和实验、同步 LaTeX。需要绘图时仍可使用 [Paper Writing & Figures](skills/paper-writing-figures/SKILL.md)。

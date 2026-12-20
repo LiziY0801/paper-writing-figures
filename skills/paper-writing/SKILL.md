@@ -2,7 +2,7 @@
 name: paper-writing
 description: >-
   Write, revise and review ML/NLP research papers from experimental evidence.
-  Use for 论文主线、逐段中英文对照、旧稿比较、遣词与衔接、文献核验、双语 LaTeX 同步,
+  Use for 论文主线、逐段中英文对照、旧稿比较、遣词与衔接、文献核验、从首稿开始的双语 LaTeX 写作,
   or updating manuscript claims after new results. For drawing or rendering figures
   select a figure tool instead. Works independently of any drawing package.
 ---
@@ -10,6 +10,14 @@ description: >-
 # Paper Writing
 
 先弄清作者本轮要完成什么。默认用中文讨论，英文写正文，按段给自然中文。作者指定其他语言、篇幅或交付方式时按其要求来。只读本轮指定课题需要的材料。
+
+## 论文源稿与排版
+
+**论文从第一段起使用 LaTeX，以 `.tex` 为准。** 先预览，经作者确认或明确要求后落稿。讨论方法、审稿或只看预览时保留文件。Markdown 和 HTML 仅用于讨论或辅助预览。
+
+- **开始落稿**　沿用现有工程和指定模板。新课题没有模板时，独立建立可编译的主文件、分节 `.tex` 和 BibTeX 文献库。同步维护英文正文与逐段中文对照。
+- **正文排版**　行内数学和行间公式使用 LaTeX，多行公式按需使用 `amsmath`。章节、图表和公式用 `\label`、`\ref`、`\eqref` 交叉引用，文献用引文命令和文献键。表格用原生 LaTeX，插图优先用矢量文件。
+- **交付**　提供可编辑源码和由该源码编译的 PDF。核对两版的公式对齐、编号、缺字、越界、图表及引用。若编译受阻，说明具体原因和未验证项。
 
 ## 跟随作者的写作节奏
 

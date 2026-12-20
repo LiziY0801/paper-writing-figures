@@ -2,7 +2,7 @@
 name: paper-writing-figures
 description: >-
   Draft, revise, or review evidence-based ML/NLP papers and their figures.
-  Use for research storytelling, 中英文论文逐段改写、审稿、图表设计、参考图分析、插图复审、双语 LaTeX,
+  Use for research storytelling, 中英文论文逐段改写、审稿、图表设计、参考图分析、插图复审、从首稿开始的双语 LaTeX 写作,
   paired binary outcome analysis, or editable SVG diagrams showing a population and example (F),
   rank changes (H), ACL-style single-column cases (竖版案例图), or compact two-column
   pipelines (紧凑横版 I), Matplotlib interval and rate plots, and column-width PDF proofs.
@@ -13,6 +13,14 @@ description: >-
 # Paper Writing & Figures
 
 Follow the requested scope and language. For a Chinese-speaking author collaborating on an English paper, discuss in Chinese, draft complete English paragraphs and provide natural Chinese counterparts. Keep evidence, symbols and qualifiers aligned.
+
+## 论文源稿与排版
+
+**论文从第一段起使用 LaTeX，以 `.tex` 为准。** 先预览，经作者确认或明确要求后落稿。讨论方法、审稿或只看预览时保留文件。Markdown 和 HTML 仅用于讨论或辅助预览。
+
+- **开始落稿**　沿用现有工程和指定模板。新课题没有模板时，独立建立可编译的主文件、分节 `.tex` 和 BibTeX 文献库。同步维护英文正文与逐段中文对照。
+- **正文排版**　行内数学和行间公式使用 LaTeX，多行公式按需使用 `amsmath`。章节、图表和公式用 `\label`、`\ref`、`\eqref` 交叉引用，文献用引文命令和文献键。表格用原生 LaTeX，插图优先用矢量文件。
+- **交付**　提供可编辑源码和由该源码编译的 PDF。核对两版的公式对齐、编号、缺字、越界、图表及引用。若编译受阻，说明具体原因和未验证项。
 
 ## 先确定本轮交付
 

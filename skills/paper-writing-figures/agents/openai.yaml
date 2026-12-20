@@ -1,4 +1,4 @@
 interface:
   display_name: "Paper Writing & Figures"
-  short_description: "Bilingual ML paper writing and editable research figures"
-  default_prompt: "Use $paper-writing-figures to turn my evidence into a bilingual paper section and an editable figure."
+  short_description: "Bilingual LaTeX papers and editable research figures"
+  default_prompt: "Use $paper-writing-figures to turn my evidence into a bilingual LaTeX section and an editable figure for review."

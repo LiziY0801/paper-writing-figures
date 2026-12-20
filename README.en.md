@@ -1,5 +1,7 @@
 # Paper Writing & Figures
 
+Both skills use LaTeX from the first draft. Preview edits before applying them unless the author requests direct changes. Keep the English and Chinese sources in sync and deliver editable files with the PDFs compiled from them.
+
 ## Standalone writing skill
 
 [**Paper Writing**](skills/paper-writing/SKILL.md) works independently for drafting, bilingual revision, citation checks and LaTeX updates. The [combined skill](skills/paper-writing-figures/SKILL.md) remains available for work with figures.
