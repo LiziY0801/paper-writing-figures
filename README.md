@@ -16,11 +16,44 @@ $paper-writing 只改这一段，先给我看。按完整英文、自然中文�
 
 [双语改稿示例](skills/paper-writing/references/worked-example.md) · [11 个写作提示词](skills/paper-writing/references/prompts.md) · [文献与证据模板](skills/paper-writing/assets)
 
+## 从起稿到投稿
+
+两个 Skill 都可以单独完成以下步骤。所有项目记录留在对应课题目录。
+
+| 场景 | 用法 |
+|---|---|
+| [起稿与换会话](skills/paper-writing/references/project.md) | 有模板沿用模板。没有模板时创建可编译的双语 LaTeX 工程。记录作者确认的段落、证据、待核事项和下一步。 |
+| [补实验](skills/paper-writing/references/results-update.md) | 对比前后两份主张表，先标出评测口径变化，再定位两版稿中的旧数字和相关段落。 |
+| [核对引用](skills/paper-writing/references/citation-check.md) | 比较文献总表、BibTeX、英中引文键和核验记录。回到原文判断是否支持具体论断。 |
+| [模拟审稿](skills/paper-writing/references/review.md) | 分别审读贡献、方法和实验，将修改分为改写、重算、补实验。 |
+| [投稿检查](skills/paper-writing/references/preflight.md) | 查交叉引用、编译日志和 PDF 页数，可选匿名检查。版面和当年会议要求仍需人工终读。 |
+
+在仓库根目录用空路径试运行。脚本需要 Python 3.9+，编译需要 Tectonic 或 latexmk 与 XeLaTeX。检查 PDF 需 PyMuPDF。只核对源码可用 `--source-only`。
+
+~~~sh
+python skills/paper-writing/scripts/project.py init PaperA
+python skills/paper-writing/scripts/project.py build PaperA
+python skills/paper-writing/scripts/project.py resume PaperA
+python skills/paper-writing/scripts/preflight.py PaperA --json
+~~~
+
 ## 写作与绘图综合 Skill
 
 **用同一份证据写论文、画图、检查结论。** 一个用于机器学习与自然语言处理论文的 Codex skill，支持中文讨论、英文正文和逐段中文对照。
 
 [English guide](README.en.md) · [16 条可复制提示词](skills/paper-writing-figures/references/prompts.md) · [94 篇读图笔记](skills/paper-writing-figures/references/atlas.csv) · [构图与复审](skills/paper-writing-figures/references/figure-review.md) · [参数化示例](examples)
+
+### 双路方法图与可编辑连线
+
+这张图根据 [CLIP 论文图 3](https://proceedings.mlr.press/v139/radford21a/radford21a.pdf#page=3) 重画训练过程。输入是合成的，方框标记配对目标。第二行中，最高分和目标落在不同的格子。虚线箭头连接只在训练时计算的损失。
+
+![CLIP 训练示意图](examples/method/clip-training.png)
+
+[方法图指南](skills/paper-writing-figures/references/method-diagrams.md) · [可编辑 SVG](skills/paper-writing-figures/assets/method/clip-training.svg) · [Draw.io 源文件](skills/paper-writing-figures/assets/method/clip-training.drawio) · [输入与路径定义](skills/paper-writing-figures/assets/method/clip-training.json)
+
+绘图流程借鉴 [draw-in-method](https://github.com/Haohaha-11/draw-in-method) 的方法。先按论文和代码定义计算路径，再核对图中模块、方向与训练支路。示例和实现独立编写。此导出器支持示例中的 SVG 图元子集。
+
+### 六张正文示例
 
 下面六张 SVG 根据五篇已发表论文重新绘制。DPR 和 CoT 展示论文中的实例或数据，CLIP、排名融合和自注意力三图用自构输入演算，均在图内标注。每张图都附有[论文出处、图表位置和数据说明](skills/paper-writing-figures/references/methods.md)。
 
@@ -94,7 +127,7 @@ $paper-writing-figures 按实际栏宽复审这张图。先不改文件，指出
 $skill-installer 请安装 https://github.com/LiziY0801/paper-writing-figures/tree/main/skills/paper-writing-figures
 ```
 
-也可以从 [Releases](https://github.com/LiziY0801/paper-writing-figures/releases) 下载独立技能包，解压后把含 `SKILL.md` 的 `paper-writing-figures` 文件夹放入本地技能目录。用新对话试运行。如果环境已有同名技能，先保留原有修改。
+上述安装命令对应主分支。需要历史版本时，可以从 [Releases](https://github.com/LiziY0801/paper-writing-figures/releases) 下载独立技能包，解压后把含 `SKILL.md` 的 `paper-writing-figures` 文件夹放入本地技能目录。用新对话试运行。如果环境已有同名技能，先保留原有修改。
 
 ## 试用
 

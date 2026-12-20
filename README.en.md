@@ -16,11 +16,42 @@ $paper-writing Revise this paragraph in English and Chinese. Compare it with the
 
 [Worked example](skills/paper-writing/references/worked-example.md) · [11 writing prompts](skills/paper-writing/references/prompts.md) · [Source and evidence templates](skills/paper-writing/assets)
 
+## From the first draft to submission
+
+Both skills include the same helpers. Each paper keeps its own records.
+
+| Task | What to expect |
+|---|---|
+| [Start or resume](skills/paper-writing/references/project.md) | Keep an existing template or start a bilingual LaTeX project. Record approved text, evidence, open issues and the next step. |
+| [Refresh results](skills/paper-writing/references/results-update.md) | Compare two claim tables, flag changed protocols and locate affected passages in both drafts. |
+| [Verify citations](skills/paper-writing/references/citation-check.md) | Reconcile source records, BibTeX and bilingual citation keys. Check the original paper for actual support. |
+| [Review the draft](skills/paper-writing/references/review.md) | Read for novelty, reasoning and experimental evidence. Separate edits from recalculations and new experiments. |
+| [Check the submission](skills/paper-writing/references/preflight.md) | Inspect references, logs, PDF page counts and optional anonymity signals. Check the final layout against the current venue rules. |
+
+Use an empty project path from the repository root. The scripts use Python 3.9+. Compilation needs Tectonic or latexmk with XeLaTeX. PDF checks need PyMuPDF. Use `--source-only` to inspect just the sources.
+
+~~~sh
+python skills/paper-writing/scripts/project.py init PaperA
+python skills/paper-writing/scripts/project.py build PaperA
+python skills/paper-writing/scripts/project.py resume PaperA
+python skills/paper-writing/scripts/preflight.py PaperA --json
+~~~
+
 ## Combined writing and figure skill
 
 [中文说明](README.md) · [Skill entry point](skills/paper-writing-figures/SKILL.md) · [Figure atlas](skills/paper-writing-figures/references/atlas.csv) · [Figure review](skills/paper-writing-figures/references/figure-review.md) · [16 prompts](skills/paper-writing-figures/references/prompts.md)
 
 A Codex skill for writing ML and NLP papers from evidence. Discuss a paper in Chinese, draft in English and compare the two versions paragraph by paragraph, or ask for English only. The detailed editorial guides and prompts are in Chinese. The scripts accept English labels and the atlas supports English search terms.
+
+## Editable method diagrams
+
+This original illustration follows [Figure 3 of the CLIP paper](https://proceedings.mlr.press/v139/radford21a/radford21a.pdf#page=3) using synthetic inputs. In the second row, the highest score falls outside the outlined target. Dashed arrows lead to the training losses.
+
+![CLIP training schematic](examples/method/clip-training.png)
+
+[Method guide](skills/paper-writing-figures/references/method-diagrams.md) · [Editable SVG](skills/paper-writing-figures/assets/method/clip-training.svg) · [Draw.io source](skills/paper-writing-figures/assets/method/clip-training.drawio) · [Inputs and paths](skills/paper-writing-figures/assets/method/clip-training.json)
+
+Inspired by [draw-in-method](https://github.com/Haohaha-11/draw-in-method), the workflow starts with a computational graph and checks directed connections and training paths against it. The implementation and example are original. The exporter supports the SVG subset used here.
 
 ## Install and try it
 
@@ -30,7 +61,7 @@ Send this in a Codex environment with [Skill Installer](https://github.com/opena
 $skill-installer Install https://github.com/LiziY0801/paper-writing-figures/tree/main/skills/paper-writing-figures
 ```
 
-Alternatively, unpack the standalone skill from [Releases](https://github.com/LiziY0801/paper-writing-figures/releases) into your skills directory. Keep the folder containing SKILL.md intact. Start a new conversation and try a request like this one.
+The installer above uses the main branch. For an earlier version, unpack a package from [Releases](https://github.com/LiziY0801/paper-writing-figures/releases) into your skills directory. Keep the folder containing SKILL.md intact. Start a new conversation and try a request like this one.
 
 ```text
 $paper-writing-figures Draft one results paragraph from the attached paired outcomes.
