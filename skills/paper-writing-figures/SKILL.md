@@ -22,6 +22,8 @@ Follow the requested scope and language. For a Chinese-speaking author collabora
 - **正文排版**　行内数学和行间公式使用 LaTeX，多行公式按需使用 `amsmath`。章节、图表和公式用 `\label`、`\ref`、`\eqref` 交叉引用，文献用引文命令和文献键。表格用原生 LaTeX，插图优先用矢量文件。
 - **交付**　提供可编辑源码和由该源码编译的 PDF。核对两版的公式对齐、编号、缺字、越界、图表及引用。若编译受阻，说明具体原因和未验证项。
 
+- **新课题或换会话**　按[建稿与交接指南](references/project.md)使用 [project.py](scripts/project.py)。已有模板沿用原工程。没有模板时可初始化双语稿和共享文献库。按课题记录认可的段落、证据、待核事项和下一段起点。
+
 ## 先确定本轮交付
 
 Read only the relevant materials for the selected project. Identify the active draft, comparison version, code or logs, and bibliography as needed. A question about an edit calls for an explanation. A request to see a draft calls for a preview. When asked to edit files, preserve a recoverable original, change the requested scope and check the resulting files. A named venue does not establish a mandatory structure. Verify current venue requirements from official instructions when they matter.
