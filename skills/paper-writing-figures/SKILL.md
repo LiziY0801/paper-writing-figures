@@ -21,8 +21,8 @@ Follow the requested scope and language. For a Chinese-speaking author collabora
 - **开始落稿**　沿用现有工程和指定模板。新课题没有模板时，独立建立可编译的主文件、分节 `.tex` 和 BibTeX 文献库。同步维护英文正文与逐段中文对照。
 - **正文排版**　行内数学和行间公式使用 LaTeX，多行公式按需使用 `amsmath`。章节、图表和公式用 `\label`、`\ref`、`\eqref` 交叉引用，文献用引文命令和文献键。表格用原生 LaTeX，插图优先用矢量文件。
 - **交付**　提供可编辑源码和由该源码编译的 PDF。核对两版的公式对齐、编号、缺字、越界、图表及引用。若编译受阻，说明具体原因和未验证项。
-
 - **新课题或换会话**　按[建稿与交接指南](references/project.md)使用 [project.py](scripts/project.py)。已有模板沿用原工程。没有模板时可初始化双语稿和共享文献库。按课题记录认可的段落、证据、待核事项和下一段起点。
+- **补实验**　保存旧主张表，按[结果更新指南](references/results-update.md)运行 [claims_check.py](scripts/claims_check.py)。先核对评测口径，再追踪有标记的句子、旧数值和派生结论。
 
 ## 先确定本轮交付
 
