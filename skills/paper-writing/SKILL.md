@@ -20,6 +20,7 @@ description: >-
 - **交付**　提供可编辑源码和由该源码编译的 PDF。核对两版的公式对齐、编号、缺字、越界、图表及引用。若编译受阻，说明具体原因和未验证项。
 - **新课题或换会话**　按[建稿与交接指南](references/project.md)使用 [project.py](scripts/project.py)。已有模板沿用原工程。没有模板时可初始化双语稿和共享文献库。按课题记录认可的段落、证据、待核事项和下一段起点。
 - **补实验**　保存旧主张表，按[结果更新指南](references/results-update.md)运行 [claims_check.py](scripts/claims_check.py)。先核对评测口径，再追踪有标记的句子、旧数值和派生结论。
+- **核对引文**　按[原文与文献总表核查指南](references/citation-check.md)逐条定位原文。用 [citation_check.py](scripts/citation_check.py) 对照文献表、BibTeX 和两版引用。只有读过对应原文才能标记已核。
 
 ## 跟随作者的写作节奏
 
